@@ -1,0 +1,48 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 160 160"
+>
+  <circle
+    cx="80"
+    cy="80"
+    r="75"
+    fill="#102d26"
+    stroke="#c6a66b"
+    stroke-width="2"
+  />
+
+  <circle
+    cx="80"
+    cy="80"
+    r="66"
+    fill="none"
+    stroke="#c6a66b"
+    stroke-width="1"
+  />
+
+  <path
+    d="M48 36 H112 V86 Q112 110 80 126 Q48 110 48 86 Z"
+    fill="none"
+    stroke="#c6a66b"
+    stroke-width="2"
+  />
+
+  <text
+    x="80"
+    y="82"
+    text-anchor="middle"
+    font-family="Georgia, serif"
+    font-size="36"
+    fill="#e6d1a6"
+  >
+    SR
+  </text>
+
+  <path
+    d="M60 94 Q70 89 80 97 Q90 89 100 94
+       V106 Q90 101 80 109 Q70 101 60 106 Z"
+    fill="none"
+    stroke="#c6a66b"
+    stroke-width="1.5"
+  />
+</svg>

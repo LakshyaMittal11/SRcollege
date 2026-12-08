@@ -1,0 +1,86 @@
+/* Large Desktop */
+
+@media (min-width: 1920px) {
+  :root {
+    --container-width: 1600px;
+    --navbar-height: 96px;
+    --section-padding: 150px;
+  }
+}
+
+/* Laptop */
+
+@media (max-width: 1279px) {
+  :root {
+    --navbar-height: 80px;
+    --section-padding: 100px;
+    --page-padding: 40px;
+  }
+}
+
+/* Tablet */
+
+@media (max-width: 1023px) {
+  :root {
+    --navbar-height: 76px;
+    --section-padding: 80px;
+    --page-padding: 28px;
+    --glass-blur: 12px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 767px) {
+  :root {
+    --navbar-height: 68px;
+    --section-padding: 64px;
+    --page-padding: 20px;
+    --glass-blur: 8px;
+  }
+
+  .section-heading {
+    margin-bottom: 16px;
+  }
+
+  .section-label {
+    font-size: 0.65rem;
+    margin-bottom: 14px;
+  }
+
+  .btn {
+    padding: 12px 22px;
+    font-size: 0.85rem;
+  }
+}
+
+/* Small Mobile */
+
+@media (max-width: 479px) {
+  :root {
+    --navbar-height: 64px;
+    --section-padding: 56px;
+    --page-padding: 16px;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 9vw, 2.8rem);
+  }
+
+  h2 {
+    font-size: clamp(1.8rem, 7vw, 2.5rem);
+  }
+
+  .glass {
+    border-radius: var(--radius-md);
+  }
+}
+
+/* Touch Devices */
+
+@media (hover: none), (pointer: coarse) {
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+}

@@ -1,0 +1,478 @@
+/* ==========================================
+   CINEMATIC CAMPUS JOURNEY
+========================================== */
+
+.cinematic-journey {
+  position: relative;
+  width: 100%;
+  background: #10251f;
+}
+
+.cinematic-stage {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* ==========================================
+   FULL SCREEN SLIDES
+========================================== */
+
+.cinematic-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.cinematic-slide:not(:first-child) {
+  visibility: hidden;
+  opacity: 0;
+}
+
+/* ==========================================
+   PHOTOGRAPH MASK
+========================================== */
+
+.cinematic-mask {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #10251f;
+}
+
+.journey-photograph {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform;
+  user-select: none;
+}
+
+.journey-image-placeholder {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    #183e32,
+    #10251f
+  );
+}
+
+/* ==========================================
+   CINEMATIC IMAGE OVERLAY
+========================================== */
+
+.cinematic-overlay {
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(8, 23, 18, 0.8) 0%,
+      rgba(8, 23, 18, 0.35) 48%,
+      transparent 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(8, 23, 18, 0.8),
+      transparent 40%
+    );
+}
+
+/* ==========================================
+   GLASSMORPHISM CONTENT
+========================================== */
+
+.cinematic-content {
+  position: absolute;
+  left: 7%;
+  bottom: 19%;
+
+  width: min(650px, 86%);
+
+  padding: clamp(24px, 3vw, 48px);
+
+  color: #fff;
+
+  background: rgba(15, 35, 28, 0.38);
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  border: 1px solid rgba(255, 255, 255, 0.18);
+
+  border-radius: 24px;
+
+  box-shadow:
+    0 20px 80px rgba(0, 0, 0, 0.2);
+}
+
+/* ==========================================
+   SECTION LABEL
+========================================== */
+
+.cinematic-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin-bottom: 22px;
+
+  color: #e6d1a6;
+
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+.cinematic-dot {
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+  background: #d4b67d;
+
+  box-shadow:
+    0 0 18px rgba(212, 182, 125, 0.7);
+}
+
+/* ==========================================
+   PREMIUM TYPOGRAPHY
+========================================== */
+
+.cinematic-title {
+  margin: 0;
+
+  font-family:
+    var(--font-heading, Georgia),
+    serif;
+
+  font-size: clamp(42px, 5.3vw, 88px);
+
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -2px;
+
+  color: #f7f5ee;
+
+  text-wrap: balance;
+}
+
+.cinematic-description {
+  max-width: 520px;
+
+  margin: 24px 0 30px;
+
+  font-size: clamp(14px, 1.2vw, 18px);
+
+  line-height: 1.8;
+
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* ==========================================
+   PREMIUM CTA BUTTON
+========================================== */
+
+.cinematic-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+
+  padding: 15px 24px;
+
+  border-radius: 50px;
+
+  background: #e1c58e;
+  color: #10251f;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  text-decoration: none;
+
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+
+.cinematic-link:hover {
+  background: #f4e3bd;
+  transform: translateY(-3px);
+}
+
+.cinematic-link svg {
+  transition: transform 0.3s ease;
+}
+
+.cinematic-link:hover svg {
+  transform: translate(3px, -3px);
+}
+
+/* ==========================================
+   CHAPTER NUMBER
+========================================== */
+
+.cinematic-number {
+  position: absolute;
+
+  top: 20%;
+  right: 7%;
+
+  color: #fff;
+
+  font-family: Georgia, serif;
+
+  font-size: clamp(45px, 7vw, 110px);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.cinematic-number span {
+  display: block;
+
+  margin-top: 10px;
+
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 4px;
+
+  text-align: right;
+  opacity: 0.65;
+}
+
+/* ==========================================
+   BOTTOM SCROLL CONTROLS
+========================================== */
+
+.cinematic-bottom {
+  position: absolute;
+
+  bottom: 5%;
+  left: 7%;
+  right: 7%;
+
+  z-index: 20;
+
+  display: flex;
+  align-items: center;
+  gap: 32px;
+
+  color: #fff;
+
+  pointer-events: none;
+}
+
+.cinematic-scroll {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.cinematic-scroll svg {
+  animation: cinematic-bounce 1.8s infinite;
+}
+
+@keyframes cinematic-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(7px);
+  }
+}
+
+.cinematic-progress {
+  flex: 1;
+
+  height: 2px;
+
+  background: rgba(255, 255, 255, 0.25);
+
+  overflow: hidden;
+}
+
+.cinematic-progress-fill {
+  width: 100%;
+  height: 100%;
+
+  background: #e1c58e;
+
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.cinematic-bottom-label {
+  font-size: 10px;
+  letter-spacing: 3px;
+  white-space: nowrap;
+}
+
+.cinematic-photo-credit {
+  position: absolute;
+  right: 7%;
+  bottom: 1.5%;
+
+  z-index: 20;
+
+  color: rgba(255, 255, 255, 0.65);
+
+  font-size: 10px;
+}
+
+/* ==========================================
+   TABLET & MOBILE
+========================================== */
+
+@media (max-width: 1023px) {
+  .cinematic-stage {
+    height: auto;
+    overflow: visible;
+  }
+
+  .cinematic-slide,
+  .cinematic-slide:not(:first-child) {
+    position: relative;
+
+    min-height: 720px;
+    min-height: 90svh;
+
+    visibility: visible;
+    opacity: 1;
+
+    display: flex;
+    align-items: flex-end;
+
+    padding: 120px 6% 65px;
+  }
+
+  .cinematic-content {
+    position: relative;
+
+    left: auto;
+    bottom: auto;
+
+    width: 100%;
+    max-width: 650px;
+
+    padding: 30px;
+  }
+
+  .cinematic-title {
+    font-size: clamp(40px, 7vw, 65px);
+  }
+
+  .cinematic-number {
+    top: 120px;
+    right: 6%;
+
+    font-size: 65px;
+  }
+
+  .cinematic-bottom {
+    display: none;
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 480px) {
+  .cinematic-slide,
+  .cinematic-slide:not(:first-child) {
+    padding: 100px 5% 35px;
+
+    min-height: 680px;
+    min-height: 95svh;
+  }
+
+  .cinematic-content {
+    padding: 24px;
+
+    border-radius: 18px;
+  }
+
+  .cinematic-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+
+    margin-bottom: 15px;
+  }
+
+  .cinematic-title {
+    font-size: clamp(36px, 10vw, 48px);
+
+    letter-spacing: -1px;
+  }
+
+  .cinematic-description {
+    margin: 18px 0 22px;
+
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .cinematic-link {
+    padding: 13px 20px;
+
+    font-size: 12px;
+  }
+
+  .cinematic-number {
+    font-size: 48px;
+    top: 100px;
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-stage {
+    height: auto;
+    overflow: visible;
+  }
+
+  .cinematic-slide,
+  .cinematic-slide:not(:first-child) {
+    position: relative;
+
+    min-height: 700px;
+
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .cinematic-bottom {
+    display: none;
+  }
+
+  .cinematic-scroll svg {
+    animation: none;
+  }
+
+  .cinematic-link,
+  .cinematic-link svg {
+    transition: none;
+  }
+
+  .journey-photograph {
+    will-change: auto;
+  }
+}

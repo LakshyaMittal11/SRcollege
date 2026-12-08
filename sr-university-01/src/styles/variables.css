@@ -1,0 +1,54 @@
+:root {
+  /* Brand colors */
+  --primary: #102d26;
+  --primary-light: #233d35;
+  --primary-dark: #081c16;
+
+  --accent: #c6a66b;
+  --accent-light: #e6d1a6;
+
+  /* Background */
+  --bg-primary: #f5f1e8;
+  --bg-secondary: #ebe7dc;
+  --bg-dark: #102d26;
+
+  /* Text colors */
+  --text-primary: #172b24;
+  --text-secondary: #64716b;
+  --text-light: #ffffff;
+  --text-muted: #a9b8af;
+
+  /* Typography */
+  --font-heading: "Playfair Display", Georgia, serif;
+  --font-body: "Manrope", Arial, sans-serif;
+
+  /* Glassmorphism */
+  --glass-bg: rgba(255, 255, 255, 0.10);
+  --glass-border: rgba(255, 255, 255, 0.20);
+  --glass-blur: 18px;
+
+  /* Border radius */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+
+  /* Shadows */
+  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.15);
+
+  /* Layout */
+  --container-width: 1440px;
+  --navbar-height: 88px;
+  --section-padding: clamp(64px, 8vw, 140px);
+  --page-padding: clamp(16px, 5vw, 80px);
+
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.4s ease;
+
+  /* Z-index */
+  --z-navbar: 100;
+  --z-progress: 200;
+  --z-preloader: 1000;
+}

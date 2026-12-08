@@ -1,122 +1,280 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import {
+  useState,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+} from "react";
+
+// ==========================================
+// GSAP
+// ==========================================
+
+import {
+  ScrollTrigger,
+} from "./animations/gsapConfig";
+
+// ==========================================
+// COMPONENTS
+// ==========================================
+
+import Navbar from "./components/Navbar";
+import Preloader from "./components/Preloader";
+import ScrollProgress from "./components/ScrollProgress";
+import Footer from "./components/Footer";
+
+// ==========================================
+// WEBSITE SECTIONS
+// ==========================================
+
+import GateEntrance from "./sections/GateEntrance";
+import CampusJourney from "./sections/CampusJourney";
+import About from "./sections/About";
+import Academic from "./sections/Academic";
+import Departments from "./sections/Departments";
+import Hospital from "./sections/Hospital";
+import Facilities from "./sections/Facilities";
+import Admissions from "./sections/Admissions";
+import NewsEvent from "./sections/NewsEvent";
+import Gallery from "./sections/Gallery";
+import Contact from "./sections/Contact";
+
+// ==========================================
+// GLOBAL APP STYLES
+// ==========================================
+
+import "./App.css";
+
+// ==========================================
+// APP COMPONENT
+// ==========================================
 
 function App() {
-  const [count, setCount] = useState(0)
+
+  const [loading, setLoading] = useState(true);
+
+  // ========================================
+  // PRELOADER COMPLETE
+  // ========================================
+
+  const handlePreloaderComplete = useCallback(() => {
+
+    setLoading(false);
+
+  }, []);
+
+  // ========================================
+  // RESET SCROLL POSITION ON PAGE RELOAD
+  // ========================================
+
+  useLayoutEffect(() => {
+
+    const previousRestoration =
+      window.history.scrollRestoration;
+
+    window.history.scrollRestoration = "manual";
+
+    // Remove previous section hash
+
+    if (window.location.hash) {
+
+      window.history.replaceState(
+        window.history.state,
+        "",
+        window.location.pathname +
+          window.location.search
+      );
+
+    }
+
+    // Start website from the 3D gate entrance
+
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "instant",
+    });
+
+    // Cleanup
+
+    return () => {
+
+      window.history.scrollRestoration =
+        previousRestoration;
+
+    };
+
+  }, []);
+
+  // ========================================
+  // REFRESH SCROLLTRIGGER AFTER PRELOADER
+  // ========================================
+
+  useEffect(() => {
+
+    if (loading) return;
+
+    let secondFrame;
+
+    const firstFrame = requestAnimationFrame(() => {
+
+      secondFrame = requestAnimationFrame(() => {
+
+        // Reset scroll position
+
+        window.scrollTo({
+          top: 0,
+          left: 0,
+          behavior: "instant",
+        });
+
+        // Sort all GSAP scroll triggers
+
+        ScrollTrigger.sort();
+
+        // Recalculate trigger positions
+
+        ScrollTrigger.refresh();
+
+        // Update current scroll progress
+
+        ScrollTrigger.update();
+
+      });
+
+    });
+
+    // Cleanup animation frames
+
+    return () => {
+
+      cancelAnimationFrame(firstFrame);
+
+      if (secondFrame !== undefined) {
+
+        cancelAnimationFrame(secondFrame);
+
+      }
+
+    };
+
+  }, [loading]);
+
+  // ========================================
+  // WEBSITE UI
+  // ========================================
 
   return (
+
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
 
-      <div className="ticks"></div>
+      {/* ==================================
+          PRELOADER
+      ================================== */}
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+      {loading && (
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+        <Preloader
+          onComplete={handlePreloaderComplete}
+        />
+
+      )}
+
+      {/* ==================================
+          NAVIGATION
+      ================================== */}
+
+      <Navbar />
+
+      {/* ==================================
+          SCROLL PROGRESS
+      ================================== */}
+
+      <ScrollProgress />
+
+      {/* ==================================
+          MAIN WEBSITE
+      ================================== */}
+
+      <main id="main-content">
+
+        {/* =================================
+            01. 3D GATE ENTRANCE
+        ================================= */}
+
+        <GateEntrance />
+
+        {/* =================================
+            02. CAMPUS JOURNEY
+        ================================= */}
+
+        <CampusJourney />
+
+        {/* =================================
+            03. ABOUT UNIVERSITY
+        ================================= */}
+
+        <About />
+
+        {/* =================================
+            04. ACADEMIC SECTION
+        ================================= */}
+
+        <Academic />
+
+        {/* =================================
+            05. DEPARTMENTS
+        ================================= */}
+
+        <Departments />
+
+        {/* =================================
+            06. HOSPITAL
+        ================================= */}
+
+        <Hospital />
+
+        {/* =================================
+            07. FACILITIES
+        ================================= */}
+
+        <Facilities />
+
+        {/* =================================
+            08. ADMISSIONS
+        ================================= */}
+
+        <Admissions />
+
+        {/* =================================
+            09. NEWS AND EVENTS
+        ================================= */}
+
+        <NewsEvent />
+
+        {/* =================================
+            10. PHOTO GALLERY
+        ================================= */}
+
+        <Gallery />
+
+        {/* =================================
+            11. CONTACT & GOOGLE MAPS
+        ================================= */}
+
+        <Contact />
+
+      </main>
+
+      {/* ==================================
+          12. PREMIUM ANIMATED FOOTER
+      ================================== */}
+
+      <Footer />
+
     </>
-  )
+
+  );
+
 }
 
-export default App
+export default App;
