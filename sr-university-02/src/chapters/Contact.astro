@@ -1,4 +1,7 @@
+
 ---
+import ContactScene from "../three/contact/ContactScene.jsx";
+
 const college = {
   name: "S.R. Medical College & Hospital",
 
@@ -19,39 +22,61 @@ const mapUrl =
 
 const directionsUrl =
   `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
+
+const connections = [
+  {
+    number: "01",
+    label: "Call",
+    title: "A voice. A connection.",
+    description: college.phone,
+    action: "Call the college",
+    href: "tel:+919412280842",
+    icon: "phone",
+  },
+
+  {
+    number: "02",
+    label: "Email",
+    title: "Start a conversation.",
+    description: college.email,
+    action: "Write an email",
+    href: `mailto:${college.email}`,
+    icon: "email",
+  },
+
+  {
+    number: "03",
+    label: "Location",
+    title: "Find your way.",
+    description: college.address,
+    action: "Get directions",
+    href: directionsUrl,
+    icon: "location",
+  },
+
+  {
+    number: "04",
+    label: "Admission",
+    title: "Your next chapter.",
+    description:
+      "Connect with our admission team and explore your future in medical education.",
+    action: "Prepare an enquiry",
+    href: "#enquiry-form",
+    icon: "admission",
+  },
+];
 ---
 
 <section id="contact" class="contact-section">
 
-  <!-- Ambient Background -->
-
-  <div
-    class="contact-orb"
-    aria-hidden="true"
-  ></div>
-
-  <div
-    class="contact-background"
-    aria-hidden="true"
-  >
-    SR
-  </div>
-
-  <!-- Section Header -->
+  <!-- ======================================
+       HEADER
+  ======================================= -->
 
   <header class="contact-header">
-
-    <span>
-      ━━━━ THE NEXT STEP
-    </span>
-
-    <span>
-      GET IN TOUCH
-    </span>
-
+    <span>━━━━ THE NEXT STEP</span>
+    <span>GET IN TOUCH</span>
   </header>
-
-  <!-- Main Heading -->
 
   <div class="contact-title">
 
@@ -60,48 +85,83 @@ const directionsUrl =
     </span>
 
     <h2 class="contact-heading">
-
       Your future starts
-
       <em>with a conversation.</em>
-
     </h2>
 
     <p class="contact-intro">
-
       Have questions about medical education,
       admissions or our campus? Connect with us
       and take the next step in your journey.
-
     </p>
 
   </div>
 
-  <!-- Contact Layout -->
+  <!-- ======================================
+       LIVING MEDICAL PORTAL
+  ======================================= -->
 
-  <div class="contact-layout">
+  <div class="portal-experience">
 
-    <!-- Contact Information -->
+    <div class="portal-top">
 
-    <div class="contact-information">
+      <div>
+        <span class="portal-label">
+          SR / CONNECTION SYSTEM
+        </span>
 
-      <span class="eyebrow">
-        WE ARE HERE TO HELP
-      </span>
+        <h3>Everything is connected.</h3>
+      </div>
 
-      <h3>
+      <div class="portal-status">
+        <span></span>
+        INTERACTIVE EXPERIENCE
+      </div>
 
-        Visit our
+    </div>
 
-        <em>campus.</em>
+    <div
+      class="portal-stage"
+      tabindex="0"
+      aria-label="Interactive contact navigation. Use left and right arrow keys to change connection."
+    >
 
-      </h3>
+      <!-- 3D WEBGL SCENE -->
 
-      <!-- Address -->
+      <div class="portal-canvas">
 
-      <article class="contact-item">
+        <ContactScene client:only="react" />
 
-        <div class="contact-icon">
+      </div>
+
+      <!-- Decorative orbital tracks -->
+
+      <div class="portal-orbit orbit-a"></div>
+      <div class="portal-orbit orbit-b"></div>
+
+      <div class="portal-pulse"></div>
+
+      <!-- Draggable circular control -->
+
+      <div class="portal-rotor" aria-hidden="true">
+
+        <span class="rotor-handle"></span>
+
+      </div>
+
+      <!-- Interactive contact nodes -->
+
+      {connections.map((item, index) => (
+
+        <button
+          type="button"
+          class:list={[
+            "portal-node",
+            { "is-active": index === 0 },
+          ]}
+          aria-pressed={index === 0 ? "true" : "false"}
+          aria-controls={`connection-${item.number}`}
+        >
 
           <svg
             viewBox="0 0 24 24"
@@ -111,18 +171,140 @@ const directionsUrl =
             aria-hidden="true"
           >
 
-            <path
-              d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"
-            />
+            {item.icon === "phone" ? (
 
-            <circle cx="12" cy="10" r="2.5" />
+              <path d="M8 3H5a2 2 0 0 0-2 2c0 9 7 16 16 16a2 2 0 0 0 2-2v-3l-5-2-2 3a13 13 0 0 1-7-7l3-2-2-5Z" />
+
+            ) : item.icon === "email" ? (
+
+              <g>
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="m3 7 9 6 9-6" />
+              </g>
+
+            ) : item.icon === "location" ? (
+
+              <g>
+                <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" />
+                <circle cx="12" cy="10" r="2.5" />
+              </g>
+
+            ) : (
+
+              <g>
+                <path d="m2 9 10-5 10 5-10 5Z" />
+                <path d="M6 11v6l6 3 6-3v-6" />
+              </g>
+
+            )}
 
           </svg>
 
-        </div>
+          <span>{item.label}</span>
+
+        </button>
+
+      ))}
+
+    </div>
+
+    <div class="portal-controls">
+
+      <button
+        type="button"
+        class="portal-prev"
+        aria-label="Previous contact option"
+      >
+        ←
+      </button>
+
+      <div>
+        <span class="connection-indicator">
+          01 / 04
+        </span>
+
+        <small>
+          ROTATE · EXPLORE · CONNECT
+        </small>
+      </div>
+
+      <button
+        type="button"
+        class="portal-next"
+        aria-label="Next contact option"
+      >
+        →
+      </button>
+
+    </div>
+
+    <!-- Dynamic connection panels -->
+
+    <div class="connection-panels" aria-live="polite">
+
+      {connections.map((item) => (
+
+        <article
+          class="connection-panel"
+          id={`connection-${item.number}`}
+        >
+
+          <div>
+
+            <span class="portal-label">
+              CONNECTION / {item.number}
+            </span>
+
+            <h3>{item.title}</h3>
+
+            <p>{item.description}</p>
+
+          </div>
+
+          <a
+            href={item.href}
+            target={item.icon === "location" ? "_blank" : undefined}
+            rel={item.icon === "location" ? "noopener noreferrer" : undefined}
+          >
+            {item.action}
+            <span>↗</span>
+          </a>
+
+        </article>
+
+      ))}
+
+    </div>
+
+    <div class="portal-bottom">
+      <span>KNOWLEDGE. COMPASSION. CONNECTION.</span>
+      <span>SR / 2026</span>
+    </div>
+
+  </div>
+
+  <!-- ======================================
+       CONTACT INFORMATION + FORM
+  ======================================= -->
+
+  <div class="contact-layout">
+
+    <div class="contact-information">
+
+      <span class="eyebrow">
+        WE ARE HERE TO HELP
+      </span>
+
+      <h3>
+        Visit our
+        <em>campus.</em>
+      </h3>
+
+      <article class="contact-item">
+
+        <span class="contact-index">01</span>
 
         <div>
-
           <span class="contact-label">
             CAMPUS ADDRESS
           </span>
@@ -136,97 +318,42 @@ const directionsUrl =
           >
             Get Directions ↗
           </a>
-
         </div>
 
       </article>
 
-      <!-- Phone -->
-
       <article class="contact-item">
 
-        <div class="contact-icon">
-
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.5"
-            aria-hidden="true"
-          >
-
-            <path
-              d="M8 3H5a2 2 0 0 0-2 2c0 9 7 16 16 16a2 2 0 0 0 2-2v-3l-5-2-2 3a13 13 0 0 1-7-7l3-2-2-5Z"
-            />
-
-          </svg>
-
-        </div>
+        <span class="contact-index">02</span>
 
         <div>
-
           <span class="contact-label">
             CALL US
           </span>
 
           <p>
-
             <a href="tel:+919412280842">
-
               {college.phone}
-
             </a>
-
           </p>
-
         </div>
 
       </article>
 
-      <!-- Email -->
-
       <article class="contact-item">
 
-        <div class="contact-icon">
-
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.5"
-            aria-hidden="true"
-          >
-
-            <rect
-              x="3"
-              y="5"
-              width="18"
-              height="14"
-              rx="2"
-            />
-
-            <path d="m3 7 9 6 9-6" />
-
-          </svg>
-
-        </div>
+        <span class="contact-index">03</span>
 
         <div>
-
           <span class="contact-label">
             EMAIL US
           </span>
 
           <p>
-
             <a href={`mailto:${college.email}`}>
-
               {college.email}
-
             </a>
-
           </p>
-
         </div>
 
       </article>
@@ -242,11 +369,14 @@ const directionsUrl =
 
     </div>
 
-    <!-- Glassmorphism Enquiry Form -->
+    <!-- ====================================
+         SMART ENQUIRY FORM
+    ===================================== -->
 
     <form
       id="enquiry-form"
       class="contact-form"
+      data-email={college.email}
     >
 
       <div class="form-heading">
@@ -258,17 +388,33 @@ const directionsUrl =
         <h3>Admission Enquiry</h3>
 
         <p>
-
           Share your details to prepare
           an enquiry for our admission team.
-
         </p>
 
       </div>
 
-      <div class="form-grid">
+      <!-- Live completion meter -->
 
-        <!-- Name -->
+      <div class="form-completion">
+
+        <div class="completion-heading">
+
+          <span>ENQUIRY COMPLETION</span>
+
+          <span class="form-percentage">0%</span>
+
+        </div>
+
+        <div class="form-progress">
+
+          <span class="form-progress-fill"></span>
+
+        </div>
+
+      </div>
+
+      <div class="form-grid">
 
         <div class="form-field">
 
@@ -287,9 +433,9 @@ const directionsUrl =
             Full Name *
           </label>
 
-        </div>
+          <span class="field-energy"></span>
 
-        <!-- Phone -->
+        </div>
 
         <div class="form-field">
 
@@ -299,7 +445,7 @@ const directionsUrl =
             name="mobile"
             placeholder=" "
             autocomplete="tel"
-            pattern="[0-9+() \-]{10,18}"
+            pattern="[0-9+\(\) \-]{10,18}"
             maxlength="18"
             required
           />
@@ -308,9 +454,9 @@ const directionsUrl =
             Mobile Number *
           </label>
 
-        </div>
+          <span class="field-energy"></span>
 
-        <!-- Email -->
+        </div>
 
         <div class="form-field full-width">
 
@@ -328,9 +474,9 @@ const directionsUrl =
             Email Address *
           </label>
 
-        </div>
+          <span class="field-energy"></span>
 
-        <!-- Subject -->
+        </div>
 
         <div class="form-field full-width select-field">
 
@@ -366,9 +512,9 @@ const directionsUrl =
 
           </select>
 
-        </div>
+          <span class="field-energy"></span>
 
-        <!-- Message -->
+        </div>
 
         <div class="form-field full-width">
 
@@ -385,11 +531,11 @@ const directionsUrl =
             Your Message *
           </label>
 
+          <span class="field-energy"></span>
+
         </div>
 
       </div>
-
-      <!-- Consent -->
 
       <label class="consent-field">
 
@@ -400,15 +546,11 @@ const directionsUrl =
         />
 
         <span>
-
           I agree to share these details
           with the college for my enquiry.
-
         </span>
 
       </label>
-
-      <!-- Submit Button -->
 
       <button
         type="submit"
@@ -419,20 +561,16 @@ const directionsUrl =
 
           Prepare Enquiry
 
-          <span aria-hidden="true">
-            ↗
-          </span>
+          <span aria-hidden="true">↗</span>
 
         </span>
 
       </button>
 
       <p class="form-note">
-
         This form opens your email application.
         Your enquiry is sent only when you send
         the email yourself.
-
       </p>
 
       <p
@@ -447,7 +585,9 @@ const directionsUrl =
 
   </div>
 
-  <!-- Google Map -->
+  <!-- ======================================
+       CAMPUS LOCATION
+  ======================================= -->
 
   <div class="map-heading">
 
@@ -469,9 +609,7 @@ const directionsUrl =
       rel="noopener noreferrer"
       class="map-link"
     >
-
       Open Google Maps ↗
-
     </a>
 
   </div>
@@ -488,58 +626,60 @@ const directionsUrl =
 
   </div>
 
+  <div class="contact-closing">
+
+    <span>THE JOURNEY DOES NOT END HERE.</span>
+
+    <p>
+      It begins
+      <em>with you.</em>
+    </p>
+
+  </div>
+
 </section>
 
 <script>
 
   import {
-    initializeContact
+    initializeContact,
   } from "../animations/contactAnimation.js";
 
   const section =
     document.querySelector("#contact");
 
   const form =
-    document.querySelector("#enquiry-form");
+    section?.querySelector("#enquiry-form");
 
   const status =
-    document.querySelector("#form-status");
+    section?.querySelector("#form-status");
 
-  let cleanup = null;
+  let cleanup: (() => void) | null = null;
 
   let disposed = false;
 
-  // =========================================
-  // INITIALIZE ANIMATIONS
-  // =========================================
-
   async function initialize() {
-
     await document.fonts.ready;
 
     if (disposed || !section) return;
 
     cleanup = initializeContact(section);
-
   }
 
   initialize();
 
-  // =========================================
-  // ENQUIRY FORM
-  // =========================================
+  // ========================================
+  // EXISTING EMAIL FUNCTIONALITY
+  // ========================================
 
-  function handleSubmit(event) {
-
+  function handleSubmit(event: Event) {
     event.preventDefault();
 
     if (!(form instanceof HTMLFormElement)) {
       return;
     }
 
-    if (!form.reportValidity()) {
-      return;
-    }
+    if (!form.reportValidity()) return;
 
     const formData = new FormData(form);
 
@@ -560,17 +700,14 @@ const directionsUrl =
 
     if (!fullName || !message) {
 
-      if (status) {
-
+      if (status instanceof HTMLElement) {
         status.hidden = false;
 
         status.textContent =
           "Please enter your name and message.";
-
       }
 
       return;
-
     }
 
     const emailBody = [
@@ -583,23 +720,20 @@ const directionsUrl =
     ].join("\n");
 
     const mailtoUrl =
-      "mailto:info@srmedicalcollege.in" +
+      `mailto:${form.dataset.email}` +
       "?subject=" +
       encodeURIComponent(subject) +
       "&body=" +
       encodeURIComponent(emailBody);
 
-    if (status) {
-
+    if (status instanceof HTMLElement) {
       status.hidden = false;
 
       status.textContent =
         "Your enquiry is prepared. Please send it from your email application.";
-
     }
 
     window.location.href = mailtoUrl;
-
   }
 
   form?.addEventListener(
@@ -607,11 +741,8 @@ const directionsUrl =
     handleSubmit
   );
 
-  // =========================================
-  // CLEANUP
-  // =========================================
-
   function destroy() {
+    if (disposed) return;
 
     disposed = true;
 
@@ -622,6 +753,10 @@ const directionsUrl =
       handleSubmit
     );
 
+    document.removeEventListener(
+      "astro:before-swap",
+      destroy
+    );
   }
 
   document.addEventListener(
@@ -631,18 +766,7 @@ const directionsUrl =
   );
 
   if (import.meta.hot) {
-
-    import.meta.hot.dispose(() => {
-
-      document.removeEventListener(
-        "astro:before-swap",
-        destroy
-      );
-
-      destroy();
-
-    });
-
+    import.meta.hot.dispose(destroy);
   }
 
 </script>
@@ -654,156 +778,575 @@ const directionsUrl =
   ======================================== */
 
   .contact-section {
+    --contact-primary: #10154f;
+    --contact-accent: #737fe0;
+    --contact-muted: #626781;
+    --contact-pearl: #fcf9f3;
 
     position: relative;
     isolation: isolate;
     overflow: hidden;
 
-    padding: 120px 7vw 100px;
+    padding: 120px 7vw 70px;
 
-    background: #f8e9d2;
+    background:
+      radial-gradient(
+        ellipse at 90% 10%,
+        #d6d9f4,
+        transparent 40%
+      ),
+      #fcf9f3;
 
-    color: #651e32;
+    color: var(--contact-primary);
 
     scroll-margin-top: 90px;
-
   }
 
-  .contact-orb {
-
-    position: absolute;
-    top: 10%;
-    right: -20%;
-
-    width: 80vw;
-    height: 80vw;
-
-    border-radius: 50%;
-
-    background: radial-gradient(
-      circle,
-      rgba(196, 154, 128, 0.4),
-      transparent 65%
-    );
-
-    pointer-events: none;
-    z-index: -1;
-
+  .contact-section [hidden] {
+    display: none !important;
   }
-
-  .contact-background {
-
-    position: absolute;
-    top: 0;
-    right: -4vw;
-
-    font-family: var(--font-heading);
-    font-size: 40vw;
-    line-height: 1;
-
-    color: rgba(101, 30, 50, 0.035);
-
-    pointer-events: none;
-    z-index: -1;
-
-  }
-
-  /* ========================================
-     HEADER
-  ======================================== */
 
   .contact-header {
-
     display: flex;
     justify-content: space-between;
     gap: 20px;
 
     font-size: 11px;
     letter-spacing: 0.18em;
-
   }
 
   .eyebrow {
-
     font-size: 11px;
     font-weight: 600;
-    letter-spacing: 0.2em;
-    color: #956e59;
-
+    letter-spacing: 0.18em;
+    color: #2834a0;
   }
 
   .contact-title {
-
+    max-width: 1150px;
+    margin: 90px auto 70px;
     text-align: center;
-
-    max-width: 1100px;
-
-    margin: 100px auto 90px;
-
-    perspective: 1000px;
-
   }
 
   .contact-heading {
-
     font-family: var(--font-heading);
 
     font-size: clamp(48px, 7vw, 110px);
 
     font-weight: 400;
-
     line-height: 1.05;
-
     letter-spacing: -0.045em;
 
     margin: 25px 0;
-
   }
 
   .contact-heading em {
-
     display: block;
-    color: #956e59;
+    color: #2834a0;
     font-weight: 400;
-
   }
 
   .contact-intro {
-
     max-width: 650px;
     margin: auto;
 
     font-size: 17px;
     line-height: 1.8;
-
-    color: rgba(101, 30, 50, 0.75);
-
+    color: var(--contact-muted);
   }
 
   /* ========================================
-     CONTACT GRID
+     LIVING MEDICAL PORTAL
+  ======================================== */
+
+  .portal-experience {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    max-width: 1500px;
+    margin: auto;
+    padding: 35px;
+
+    border-radius: 35px;
+
+    color: #fcf9f3;
+
+    background:
+      radial-gradient(
+        ellipse at 50% 40%,
+        #2834a0,
+        #10154f 45%,
+        #080b30 80%
+      );
+
+    border: 1px solid #737fe0;
+
+    box-shadow:
+      0 35px 100px rgba(16, 21, 79, 0.18);
+  }
+
+  .portal-experience::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background-image:
+      linear-gradient(
+        rgba(170, 181, 255, 0.035) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        90deg,
+        rgba(170, 181, 255, 0.035) 1px,
+        transparent 1px
+      );
+
+    background-size: 45px 45px;
+
+    pointer-events: none;
+  }
+
+  .portal-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .portal-label {
+    color: #aab5ff;
+
+    font-size: 10px;
+    letter-spacing: 0.16em;
+  }
+
+  .portal-top h3 {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    font-size: clamp(25px, 4vw, 48px);
+    margin-top: 12px;
+  }
+
+  .portal-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #d6d9f4;
+
+    font-size: 9px;
+    letter-spacing: 0.12em;
+  }
+
+  .portal-status span {
+    width: 7px;
+    height: 7px;
+
+    background: #aab5ff;
+    border-radius: 50%;
+
+    box-shadow: 0 0 15px #aab5ff;
+  }
+
+  /* ========================================
+     THREE.JS CANVAS
+  ======================================== */
+
+  .portal-stage {
+    position: relative;
+
+    height: clamp(440px, 65vh, 680px);
+
+    isolation: isolate;
+
+    touch-action: pan-y;
+  }
+
+  .portal-canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .portal-canvas :global(canvas) {
+    display: block;
+  }
+
+  .portal-canvas :global(.portal-fallback) {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    display: grid;
+    place-items: center;
+
+    width: 160px;
+    height: 160px;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+      circle at 35% 30%,
+      #aab5ff,
+      #2834a0
+    );
+
+    color: #fcf9f3;
+
+    font-size: 65px;
+
+    box-shadow: 0 0 70px #737fe0;
+  }
+
+  /* ========================================
+     ORBITAL INTERFACE
+  ======================================== */
+
+  .portal-orbit {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: min(80%, 700px);
+    height: 55%;
+
+    border: 1px solid rgba(170, 181, 255, 0.18);
+
+    border-radius: 50%;
+
+    pointer-events: none;
+  }
+
+  .orbit-a {
+    transform:
+      translate(-50%, -50%)
+      rotate(-15deg);
+  }
+
+  .orbit-b {
+    transform:
+      translate(-50%, -50%)
+      rotate(15deg);
+
+    border-style: dashed;
+  }
+
+  .portal-pulse {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: 180px;
+    height: 180px;
+
+    margin: -90px;
+
+    border-radius: 50%;
+
+    border: 2px solid #aab5ff;
+
+    box-shadow: 0 0 30px #737fe0;
+
+    opacity: 0;
+
+    pointer-events: none;
+  }
+
+  .portal-rotor {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: 250px;
+    height: 250px;
+
+    margin: -125px;
+
+    border: 1px dashed rgba(170, 181, 255, 0.3);
+
+    border-radius: 50%;
+
+    cursor: grab;
+
+    z-index: 5;
+  }
+
+  .portal-rotor:active {
+    cursor: grabbing;
+  }
+
+  .rotor-handle {
+    position: absolute;
+
+    top: 50%;
+    right: -5px;
+
+    width: 10px;
+    height: 10px;
+
+    border-radius: 50%;
+
+    background: #aab5ff;
+
+    box-shadow: 0 0 20px #aab5ff;
+  }
+
+  /* ========================================
+     INTERACTIVE ORBITAL NODES
+  ======================================== */
+
+  .portal-node {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: 100px;
+    height: 100px;
+
+    margin: -50px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    border: 1px solid rgba(170, 181, 255, 0.45);
+
+    border-radius: 50%;
+
+    background: rgba(16, 21, 79, 0.94);
+
+    color: #d6d9f4;
+
+    cursor: pointer;
+
+    z-index: 20;
+
+    box-shadow:
+      0 0 25px rgba(115, 127, 224, 0.15);
+
+    transition:
+      background 0.3s ease,
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  .portal-node:nth-of-type(1) {
+    transform: translateY(150px);
+  }
+
+  .portal-node:nth-of-type(2) {
+    transform: translateX(240px);
+  }
+
+  .portal-node:nth-of-type(3) {
+    transform: translateY(-150px);
+  }
+
+  .portal-node:nth-of-type(4) {
+    transform: translateX(-240px);
+  }
+
+  .portal-node svg {
+    width: 27px;
+    height: 27px;
+  }
+
+  .portal-node span {
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .portal-node.is-active {
+    color: #fcf9f3;
+
+    background: #2834a0;
+
+    border-color: #d6d9f4;
+
+    box-shadow:
+      0 0 30px rgba(170, 181, 255, 0.45);
+  }
+
+  .portal-node:focus-visible,
+  .portal-controls button:focus-visible {
+    outline: 2px solid #fcf9f3;
+    outline-offset: 5px;
+  }
+
+  /* ========================================
+     PORTAL CONTROLS
+  ======================================== */
+
+  .portal-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 25px;
+
+    margin: 10px 0 30px;
+  }
+
+  .portal-controls button {
+    width: 45px;
+    height: 45px;
+
+    border: 1px solid #737fe0;
+
+    border-radius: 50%;
+
+    background: transparent;
+
+    color: #fcf9f3;
+
+    font-size: 20px;
+
+    cursor: pointer;
+  }
+
+  .portal-controls button:hover {
+    background: #2834a0;
+  }
+
+  .portal-controls > div {
+    display: grid;
+    gap: 6px;
+    text-align: center;
+  }
+
+  .connection-indicator {
+    font-family: var(--font-display);
+
+    font-size: 13px;
+
+    color: #fcf9f3;
+  }
+
+  .portal-controls small {
+    font-size: 8px;
+
+    letter-spacing: 0.15em;
+
+    color: #aab5ff;
+  }
+
+  /* ========================================
+     CONNECTION PANELS
+  ======================================== */
+
+  .connection-panels {
+    min-height: 190px;
+  }
+
+  .connection-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 25px;
+
+    padding: 30px;
+
+    border: 1px solid rgba(170, 181, 255, 0.2);
+
+    border-radius: 20px;
+
+    background: rgba(214, 217, 244, 0.06);
+
+    margin-bottom: 10px;
+  }
+
+  .connection-panel h3 {
+    font-family: var(--font-heading);
+
+    font-size: clamp(28px, 4vw, 48px);
+
+    font-weight: 400;
+
+    margin: 12px 0;
+  }
+
+  .connection-panel p {
+    max-width: 650px;
+
+    color: #d6d9f4;
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+    overflow-wrap: anywhere;
+  }
+
+  .connection-panel a {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 15px;
+
+    flex-shrink: 0;
+
+    padding: 16px 24px;
+
+    background: #fcf9f3;
+
+    color: #10154f;
+
+    border-radius: 40px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    text-decoration: none;
+  }
+
+  .portal-bottom {
+    display: flex;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-top: 20px;
+
+    color: #aab5ff;
+
+    font-size: 9px;
+
+    letter-spacing: 0.12em;
+  }
+
+  /* ========================================
+     CONTACT INFORMATION
   ======================================== */
 
   .contact-layout {
-
     display: grid;
 
     grid-template-columns:
       minmax(0, 0.85fr)
       minmax(0, 1.15fr);
 
-    align-items: start;
-
     gap: 6vw;
 
     max-width: 1400px;
 
-    margin: auto;
-
+    margin: 120px auto 0;
   }
 
   .contact-information h3 {
-
     font-family: var(--font-heading);
 
     font-size: clamp(42px, 5vw, 75px);
@@ -812,78 +1355,53 @@ const directionsUrl =
 
     line-height: 1.1;
 
-    margin: 20px 0 45px;
-
+    margin: 20px 0 35px;
   }
 
   .contact-information h3 em {
-
     display: block;
-
-    color: #956e59;
-
+    color: #2834a0;
     font-weight: 400;
-
   }
 
-  /* ========================================
-     CONTACT ITEMS
-  ======================================== */
-
   .contact-item {
-
     display: flex;
     align-items: flex-start;
+
     gap: 20px;
 
     padding: 25px 0;
 
     border-bottom:
-      1px solid rgba(101, 30, 50, 0.15);
-
+      1px solid rgba(16, 21, 79, 0.15);
   }
 
-  .contact-icon {
+  .contact-index {
+    display: grid;
+    place-items: center;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 50px;
-    height: 50px;
+    width: 48px;
+    height: 48px;
 
     flex-shrink: 0;
 
     border-radius: 50%;
 
-    background: rgba(255, 255, 255, 0.3);
+    background: #d6d9f4;
 
-    border:
-      1px solid rgba(101, 30, 50, 0.15);
+    font-family: var(--font-display);
 
-  }
-
-  .contact-icon svg {
-
-    width: 23px;
-    height: 23px;
-
+    font-size: 13px;
   }
 
   .contact-label {
-
     font-size: 10px;
-
     font-weight: 600;
-
     letter-spacing: 0.15em;
-
-    color: #956e59;
-
+    color: #2834a0;
   }
 
   .contact-item p {
-
     margin: 10px 0;
 
     font-size: 16px;
@@ -891,96 +1409,67 @@ const directionsUrl =
     line-height: 1.75;
 
     overflow-wrap: anywhere;
-
   }
 
   .contact-item a {
-
     color: inherit;
-
     text-decoration: none;
-
   }
 
   .contact-item a:hover {
-
     text-decoration: underline;
-
-  }
-
-  .contact-item div > a {
-
-    font-size: 12px;
-
-    font-weight: 600;
-
   }
 
   .contact-message {
-
     display: flex;
     align-items: center;
+
     gap: 12px;
 
-    margin-top: 35px;
+    margin-top: 30px;
 
     font-size: 13px;
 
-    color: #956e59;
-
+    color: #626781;
   }
 
   .message-dot {
-
     width: 8px;
     height: 8px;
 
     flex-shrink: 0;
 
+    background: #2834a0;
+
     border-radius: 50%;
-
-    background: #956e59;
-
   }
 
   /* ========================================
-     GLASSMORPHISM FORM
+     SMART CONTACT FORM
   ======================================== */
 
   .contact-form {
-
     position: relative;
 
     padding: 40px;
 
     border-radius: 30px;
 
-    background: linear-gradient(
-      145deg,
-      rgba(255, 255, 255, 0.5),
-      rgba(255, 255, 255, 0.18)
-    );
+    background: rgba(255, 255, 255, 0.6);
 
-    backdrop-filter: blur(16px);
-
-    -webkit-backdrop-filter: blur(16px);
-
-    border:
-      1px solid rgba(255, 255, 255, 0.75);
+    border: 1px solid rgba(16, 21, 79, 0.12);
 
     box-shadow:
-      0 25px 65px rgba(101, 30, 50, 0.08);
+      0 25px 65px rgba(16, 21, 79, 0.08);
 
+    scroll-margin-top: 100px;
   }
 
   .form-heading {
-
-    margin-bottom: 35px;
-
+    margin-bottom: 25px;
   }
 
   .form-heading h3 {
-
     font-family: var(--font-heading);
 
     font-size: clamp(30px, 3.5vw, 50px);
@@ -988,17 +1477,58 @@ const directionsUrl =
     font-weight: 400;
 
     margin: 12px 0;
-
   }
 
   .form-heading p {
-
     font-size: 14px;
-
     line-height: 1.7;
+    color: #626781;
+  }
 
-    color: rgba(101, 30, 50, 0.7);
+  /* Live completion meter */
 
+  .form-completion {
+    margin-bottom: 30px;
+  }
+
+  .completion-heading {
+    display: flex;
+    justify-content: space-between;
+
+    margin-bottom: 10px;
+
+    font-size: 10px;
+
+    letter-spacing: 0.12em;
+
+    color: #2834a0;
+  }
+
+  .form-progress {
+    height: 4px;
+
+    background: #d6d9f4;
+
+    border-radius: 10px;
+
+    overflow: hidden;
+  }
+
+  .form-progress-fill {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    transform: scaleX(0);
+
+    transform-origin: left center;
+
+    background: linear-gradient(
+      90deg,
+      #2834a0,
+      #737fe0
+    );
   }
 
   /* ========================================
@@ -1006,154 +1536,128 @@ const directionsUrl =
   ======================================== */
 
   .form-grid {
-
     display: grid;
 
     grid-template-columns:
       repeat(2, minmax(0, 1fr));
 
     gap: 20px;
-
   }
 
   .form-field {
-
     position: relative;
-
     min-width: 0;
-
   }
 
   .full-width {
-
     grid-column: 1 / -1;
-
   }
 
   .form-field input,
   .form-field textarea,
   .form-field select {
-
     display: block;
 
     width: 100%;
 
-    min-height: 60px;
+    min-height: 62px;
 
-    padding: 22px 16px 10px;
+    padding: 23px 16px 10px;
 
     font: inherit;
 
     font-size: 15px;
 
-    color: #651e32;
+    color: #10154f;
 
-    background: rgba(255, 255, 255, 0.3);
+    background: rgba(214, 217, 244, 0.15);
 
-    border:
-      1px solid rgba(101, 30, 50, 0.2);
+    border: 1px solid rgba(16, 21, 79, 0.18);
 
     border-radius: 12px;
 
     outline: none;
-
-    transition:
-      border-color 0.3s ease,
-      background 0.3s ease,
-      box-shadow 0.3s ease;
-
   }
 
   .form-field textarea {
-
     min-height: 140px;
 
     resize: vertical;
-
-    padding-top: 25px;
-
   }
 
   .form-field input:focus,
   .form-field textarea:focus,
   .form-field select:focus {
+    border-color: #2834a0;
 
-    border-color: #651e32;
+    background: #fff;
 
-    background: rgba(255, 255, 255, 0.65);
-
-    box-shadow:
-      0 0 0 3px rgba(101, 30, 50, 0.08);
-
+    box-shadow: 0 0 0 3px rgba(115, 127, 224, 0.12);
   }
 
-  /* ========================================
-     FLOATING LABELS
-  ======================================== */
-
   .form-field label {
-
     position: absolute;
 
-    top: 20px;
+    top: 21px;
     left: 16px;
 
     font-size: 14px;
 
-    color: rgba(101, 30, 50, 0.7);
+    color: #626781;
 
     pointer-events: none;
 
     transition:
       top 0.25s ease,
-      font-size 0.25s ease,
-      color 0.25s ease;
-
+      font-size 0.25s ease;
   }
 
   .form-field input:focus + label,
   .form-field input:not(:placeholder-shown) + label,
   .form-field textarea:focus + label,
   .form-field textarea:not(:placeholder-shown) + label {
-
     top: 7px;
 
     font-size: 10px;
 
-    color: #651e32;
-
+    color: #2834a0;
   }
 
   .select-field label {
-
     top: 7px;
-
     font-size: 10px;
-
   }
 
-  .select-field select {
+  .field-energy {
+    position: absolute;
 
-    cursor: pointer;
+    left: 12px;
+    right: 12px;
+    bottom: 0;
 
-  }
+    height: 2px;
 
-  .select-field option {
+    background: linear-gradient(
+      90deg,
+      #2834a0,
+      #aab5ff
+    );
 
-    background: #f8e9d2;
+    transform: scaleX(0);
 
-    color: #651e32;
+    transform-origin: left center;
 
+    pointer-events: none;
   }
 
   /* ========================================
-     CONSENT
+     CONSENT AND SUBMIT
   ======================================== */
 
   .consent-field {
-
     display: flex;
     align-items: flex-start;
+
     gap: 10px;
 
     margin: 25px 0;
@@ -1163,28 +1667,18 @@ const directionsUrl =
     line-height: 1.6;
 
     cursor: pointer;
-
   }
 
   .consent-field input {
-
-    accent-color: #651e32;
+    accent-color: #2834a0;
 
     width: 16px;
     height: 16px;
 
     flex-shrink: 0;
-
-    margin-top: 2px;
-
   }
 
-  /* ========================================
-     SUBMIT BUTTON
-  ======================================== */
-
   .contact-submit {
-
     width: 100%;
 
     padding: 0;
@@ -1198,79 +1692,56 @@ const directionsUrl =
     cursor: pointer;
 
     font: inherit;
-
   }
 
   .submit-inner {
-
     display: flex;
     align-items: center;
     justify-content: space-between;
 
     width: 100%;
 
-    padding: 19px 25px;
+    padding: 20px 25px;
 
     border-radius: 50px;
 
-    background: #651e32;
+    background: #10154f;
 
-    color: #f8e9d2;
+    color: #fcf9f3;
 
     font-size: 14px;
 
     font-weight: 600;
 
     transition: background 0.3s ease;
-
-  }
-
-  .submit-inner > span {
-
-    font-size: 20px;
-
   }
 
   .contact-submit:hover .submit-inner {
-
-    background: #291019;
-
-  }
-
-  .contact-submit:focus-visible {
-
-    outline: 2px solid #651e32;
-
-    outline-offset: 5px;
-
+    background: #2834a0;
   }
 
   .form-note {
-
     margin-top: 15px;
 
     font-size: 11px;
 
-    line-height: 1.6;
+    line-height: 1.7;
 
-    color: rgba(101, 30, 50, 0.7);
-
+    color: #626781;
   }
 
   .form-status {
-
     margin-top: 15px;
 
     padding: 15px;
 
     border-radius: 10px;
 
-    background: rgba(101, 30, 50, 0.08);
+    background: #d6d9f4;
 
     font-size: 13px;
 
     line-height: 1.6;
-
   }
 
   /* ========================================
@@ -1278,7 +1749,6 @@ const directionsUrl =
   ======================================== */
 
   .map-heading {
-
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
@@ -1286,11 +1756,9 @@ const directionsUrl =
     gap: 25px;
 
     margin: 110px 0 30px;
-
   }
 
   .map-heading h3 {
-
     font-family: var(--font-heading);
 
     font-size: clamp(30px, 4vw, 60px);
@@ -1298,53 +1766,70 @@ const directionsUrl =
     font-weight: 400;
 
     margin-top: 15px;
-
   }
 
   .map-link {
+    color: #10154f;
 
     font-size: 13px;
-
-    color: #651e32;
 
     text-decoration: none;
 
     white-space: nowrap;
-
-  }
-
-  .map-link:hover {
-
-    text-decoration: underline;
-
   }
 
   .contact-map {
-
     width: 100%;
-
     height: 450px;
 
     border-radius: 25px;
 
     overflow: hidden;
 
-    background: #dfcdb8;
+    background: #d6d9f4;
 
-    border:
-      1px solid rgba(101, 30, 50, 0.12);
-
+    border: 1px solid rgba(16, 21, 79, 0.12);
   }
 
   .contact-map iframe {
-
     display: block;
 
     width: 100%;
     height: 100%;
 
     border: 0;
+  }
 
+  /* ========================================
+     FINAL STATEMENT
+  ======================================== */
+
+  .contact-closing {
+    text-align: center;
+
+    padding: 90px 0 20px;
+  }
+
+  .contact-closing > span {
+    font-size: 10px;
+
+    letter-spacing: 0.2em;
+
+    color: #626781;
+  }
+
+  .contact-closing p {
+    font-family: var(--font-heading);
+
+    font-size: clamp(45px, 8vw, 115px);
+
+    line-height: 1.1;
+
+    margin-top: 25px;
+  }
+
+  .contact-closing em {
+    color: #2834a0;
   }
 
   /* ========================================
@@ -1354,35 +1839,40 @@ const directionsUrl =
   @media (max-width: 900px) {
 
     .contact-section {
-
-      padding: 100px 6vw 70px;
-
+      padding: 100px 6vw 60px;
     }
 
     .contact-title {
-
-      margin: 65px auto 55px;
-
+      margin: 60px auto 50px;
     }
 
     .contact-layout {
-
       grid-template-columns: 1fr;
 
       gap: 50px;
 
+      margin-top: 80px;
+    }
+
+    .portal-experience {
+      padding: 25px;
     }
 
     .contact-form {
-
       padding: 30px;
-
     }
 
-    .map-heading {
+    .portal-rotor {
+      display: none;
+    }
 
-      margin-top: 80px;
+    .connection-panel {
+      flex-direction: column;
+      align-items: flex-start;
+    }
 
+    .connection-panels {
+      min-height: 260px;
     }
 
   }
@@ -1394,86 +1884,172 @@ const directionsUrl =
   @media (max-width: 650px) {
 
     .contact-header {
-
       font-size: 9px;
-
     }
 
     .contact-heading {
-
       font-size: clamp(42px, 10vw, 70px);
-
     }
 
     .contact-intro {
-
       font-size: 15px;
+    }
 
+    .portal-experience {
+      padding: 16px;
+      border-radius: 22px;
+    }
+
+    .portal-top {
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .portal-stage {
+      height: 400px;
+    }
+
+    .portal-node {
+      width: 66px;
+      height: 66px;
+
+      margin: -33px;
+
+      gap: 5px;
+    }
+
+    .portal-node svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .portal-node span {
+      font-size: 9px;
+    }
+
+    .portal-node:nth-of-type(1) {
+      transform: translateY(125px);
+    }
+
+    .portal-node:nth-of-type(2) {
+      transform: translateX(85px);
+    }
+
+    .portal-node:nth-of-type(3) {
+      transform: translateY(-125px);
+    }
+
+    .portal-node:nth-of-type(4) {
+      transform: translateX(-85px);
+    }
+
+    .portal-controls {
+      gap: 15px;
+    }
+
+    .portal-controls small {
+      font-size: 7px;
+    }
+
+    .connection-panel {
+      padding: 20px;
+    }
+
+    .connection-panel a {
+      padding: 14px 18px;
+    }
+
+    .portal-bottom {
+      font-size: 7px;
     }
 
     .contact-form {
-
       padding: 22px;
 
       border-radius: 20px;
-
-      backdrop-filter: blur(8px);
-
     }
 
     .form-grid {
-
       grid-template-columns: 1fr;
 
       gap: 15px;
-
-    }
-
-    .contact-item {
-
-      gap: 15px;
-
     }
 
     .contact-item p {
-
       font-size: 14px;
-
-    }
-
-    .contact-icon {
-
-      width: 42px;
-      height: 42px;
-
     }
 
     .map-heading {
+      flex-direction: column;
 
       align-items: flex-start;
 
-      flex-direction: column;
-
+      margin-top: 70px;
     }
 
     .contact-map {
-
       height: 330px;
+    }
 
+    .contact-closing {
+      padding-top: 65px;
     }
 
   }
 
+  /* ========================================
+     REDUCED MOTION
+  ======================================== */
+
   @media (prefers-reduced-motion: reduce) {
 
-    .form-field input,
-    .form-field textarea,
-    .form-field select,
+    .portal-rotor,
+    .portal-pulse {
+      display: none;
+    }
+
+    .portal-stage {
+      height: auto;
+
+      display: grid;
+
+      grid-template-columns: repeat(2, 1fr);
+
+      gap: 12px;
+
+      padding-top: 280px;
+    }
+
+    .portal-canvas {
+      height: 260px;
+    }
+
+    .portal-orbit {
+      display: none;
+    }
+
+    .portal-node {
+      position: relative;
+
+      top: auto;
+      left: auto;
+
+      width: 100%;
+      height: 75px;
+
+      margin: 0;
+
+      border-radius: 15px;
+
+      transform: none !important;
+
+      opacity: 1 !important;
+    }
+
     .form-field label,
-    .submit-inner {
-
+    .submit-inner,
+    .portal-node {
       transition: none;
-
     }
 
   }

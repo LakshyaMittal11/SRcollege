@@ -1,3 +1,4 @@
+
 ---
 const admissionSteps = [
   {
@@ -48,27 +49,162 @@ const questions = [
       "Contact the college administration to enquire about campus visits and available arrangements.",
   },
 ];
+
+const careerCards = [
+  {
+    number: "01",
+    label: "THE FOUNDATION",
+    title: "Knowledge",
+    description:
+      "Build a strong foundation in medical sciences and understand the complexity of the human body.",
+    detail:
+      "Develop curiosity, scientific thinking and the discipline required for medical learning.",
+    icon: "book",
+  },
+  {
+    number: "02",
+    label: "THE DISCOVERY",
+    title: "Research",
+    description:
+      "Explore scientific questions and discover the importance of evidence-based medicine.",
+    detail:
+      "Learn to observe, question and understand the relationship between science and healthcare.",
+    icon: "research",
+  },
+  {
+    number: "03",
+    label: "THE RESPONSIBILITY",
+    title: "Clinical Care",
+    description:
+      "Understand the responsibility of caring for patients with knowledge and compassion.",
+    detail:
+      "Develop communication, clinical understanding and respect for every patient.",
+    icon: "heart",
+  },
+  {
+    number: "04",
+    label: "THE PURPOSE",
+    title: "Service",
+    description:
+      "Discover how medical professionals contribute to healthier communities.",
+    detail:
+      "Carry the values of empathy, responsibility and lifelong learning into your future.",
+    icon: "cross",
+  },
+];
+
+const particles = Array.from(
+  { length: 18 },
+  (_, index) => ({
+    left: 5 + ((index * 37) % 90),
+    top: 3 + ((index * 23) % 94),
+    size: 15 + ((index * 7) % 30),
+    type: index % 3,
+  })
+);
 ---
 
 <section id="admissions" class="future-section">
 
+  <!-- ======================================
+       MEDICAL BACKGROUND
+  ======================================= -->
+
   <div class="future-orb" aria-hidden="true"></div>
+
+  <div class="future-grid" aria-hidden="true"></div>
 
   <div class="future-background-number" aria-hidden="true">
     05
   </div>
 
-  <!-- Chapter Header -->
+  <div class="medical-universe" aria-hidden="true">
+
+    {particles.map((particle) => (
+      <span
+        class="medical-particle"
+        style={`
+          left: ${particle.left}%;
+          top: ${particle.top}%;
+          width: ${particle.size}px;
+          height: ${particle.size}px;
+        `}
+      >
+
+        {particle.type === 0 ? (
+          <svg viewBox="0 0 40 40">
+            <path d="M20 5 V35 M5 20 H35" />
+          </svg>
+        ) : particle.type === 1 ? (
+          <svg viewBox="0 0 40 40">
+            <circle cx="20" cy="20" r="13" />
+            <circle cx="20" cy="20" r="4" />
+            <path d="M20 2 V8 M20 32 V38 M2 20 H8 M32 20 H38" />
+          </svg>
+        ) : (
+          <svg viewBox="0 0 40 40">
+            <path d="M10 3 C35 12 5 28 30 37 M30 3 C5 12 35 28 10 37" />
+            <path d="M12 9 H28 M15 15 H25 M15 25 H25 M12 31 H28" />
+          </svg>
+        )}
+
+      </span>
+    ))}
+
+  </div>
+
+  <!-- ======================================
+       CHAPTER HEADER
+  ======================================= -->
 
   <header class="future-header">
-
     <span>━━━━ CHAPTER 05 — THE FUTURE</span>
-
     <span>05 / 05</span>
-
   </header>
 
-  <!-- Main Heading -->
+  <!-- ======================================
+       MORPHING MEDICAL SYMBOL
+  ======================================= -->
+
+  <div class="symbol-container" aria-hidden="true">
+
+    <div class="medical-orbit orbit-one"></div>
+    <div class="medical-orbit orbit-two"></div>
+    <div class="medical-orbit orbit-three"></div>
+
+    <svg class="morph-svg" viewBox="0 0 100 100">
+
+      <defs>
+
+        <path
+          id="future-cross-shape"
+          d="M40 12 H60 V40 H88 V60 H60 V88 H40 V60 H12 V40 H40 Z"
+        />
+
+        <path
+          id="future-heartbeat-shape"
+          d="M5 47 H25 L35 22 L49 76 L62 36 L72 47 H95 V53 H68 L63 47 L48 91 L34 40 L29 53 H5 Z"
+        />
+
+        <path
+          id="future-graduation-shape"
+          d="M5 35 L50 12 L95 35 L80 43 V70 L50 87 L20 70 V43 Z M20 43 L50 58 L80 43 L50 28 Z"
+        />
+
+      </defs>
+
+      <path
+        class="medical-morph"
+        d="M40 12 H60 V40 H88 V60 H60 V88 H40 V60 H12 V40 H40 Z"
+      />
+
+    </svg>
+
+  </div>
+
+  <!-- ======================================
+       MAIN TITLE
+  ======================================= -->
 
   <div class="future-title">
 
@@ -77,24 +213,21 @@ const questions = [
     </span>
 
     <h2 class="future-heading">
-
       Your dream.
-
       <em>Your white coat.</em>
-
     </h2>
 
     <p class="future-intro">
-
       Every great journey begins with a decision.
       Take the first step towards a future shaped
       by knowledge, courage and compassion.
-
     </p>
 
   </div>
 
-  <!-- Cinematic Image -->
+  <!-- ======================================
+       MEDICAL SCANNER HERO
+  ======================================= -->
 
   <div class="future-hero">
 
@@ -109,13 +242,27 @@ const questions = [
 
     <div class="future-overlay"></div>
 
+    <div class="scanner-grid" aria-hidden="true"></div>
+
+    <div class="medical-scanner" aria-hidden="true">
+      <span></span>
+    </div>
+
+    <div class="scanner-corner corner-tl"></div>
+    <div class="scanner-corner corner-tr"></div>
+    <div class="scanner-corner corner-bl"></div>
+    <div class="scanner-corner corner-br"></div>
+
+    <div class="scanner-status">
+      <span class="status-dot"></span>
+      FUTURE IN FOCUS
+    </div>
+
     <div class="future-glass-panel">
 
       <span>YOUR JOURNEY STARTS HERE</span>
 
-      <h3>
-        Become the difference.
-      </h3>
+      <h3>Become the difference.</h3>
 
       <p>
         Learn with purpose.
@@ -123,22 +270,25 @@ const questions = [
         Lead with responsibility.
       </p>
 
-      <a
-        href="#contact"
-        class="magnetic-button"
-      >
+      <a href="#contact" class="magnetic-button">
+
+        <span class="button-ripple" aria-hidden="true"></span>
 
         <span class="magnetic-inner">
-          Admission Enquiry ↗
+          Admission Enquiry <span>↗</span>
         </span>
 
       </a>
 
     </div>
 
+    <span class="hero-index">SR / MEDICAL SCIENCES</span>
+
   </div>
 
-  <!-- About College -->
+  <!-- ======================================
+       ABOUT INSTITUTION
+  ======================================= -->
 
   <div class="about-college future-reveal">
 
@@ -149,11 +299,8 @@ const questions = [
       </span>
 
       <h2>
-
         Education with
-
         <em>purpose.</em>
-
       </h2>
 
     </div>
@@ -161,27 +308,25 @@ const questions = [
     <div class="about-description">
 
       <p>
-
         S.R. Medical College & Hospital brings
         together medical education and healthcare
         with a commitment to learning and service.
-
       </p>
 
       <p>
-
         Our story celebrates the journey of future
         healthcare professionals, from their first
         lessons to their responsibility towards
         patients and society.
-
       </p>
 
     </div>
 
   </div>
 
-  <!-- Vision and Mission -->
+  <!-- ======================================
+       VISION AND MISSION
+  ======================================= -->
 
   <div class="values-grid">
 
@@ -194,11 +339,9 @@ const questions = [
       <h3>Inspire excellence.</h3>
 
       <p>
-
         Encourage excellence in medical education,
         healthcare, research and compassionate
         service to society.
-
       </p>
 
     </article>
@@ -212,18 +355,169 @@ const questions = [
       <h3>Educate. Heal. Serve.</h3>
 
       <p>
-
         Support the development of knowledgeable,
         responsible and compassionate healthcare
         professionals.
-
       </p>
 
     </article>
 
   </div>
 
-  <!-- Admission Roadmap -->
+  <!-- ======================================
+       INTERACTIVE CAREER EXPLORER
+  ======================================= -->
+
+  <div class="career-section">
+
+    <div class="career-heading future-reveal">
+
+      <div>
+
+        <span class="eyebrow">
+          EXPLORE YOUR POTENTIAL
+        </span>
+
+        <h2>
+          More than
+          <em>a degree.</em>
+        </h2>
+
+      </div>
+
+      <div class="career-controls">
+
+        <span>EXPLORE THE JOURNEY</span>
+
+        <div class="career-buttons">
+
+          <button
+            type="button"
+            class="career-prev"
+            aria-label="Previous career card"
+          >
+            ←
+          </button>
+
+          <button
+            type="button"
+            class="career-next"
+            aria-label="Next career card"
+          >
+            →
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="career-viewport">
+
+      <div class="career-track">
+
+        {careerCards.map((card) => (
+
+          <article class="career-card">
+
+            <div class="career-card-top">
+
+              <span>{card.number} / 04</span>
+
+              <span class="career-icon">
+
+                <svg
+                  viewBox="0 0 48 48"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  aria-hidden="true"
+                >
+
+                  {card.icon === "book" ? (
+
+                    <path d="M24 10 C16 5 8 6 4 9 V38 C12 34 18 35 24 40 C30 35 36 34 44 38 V9 C36 6 30 6 24 10 V40" />
+
+                  ) : card.icon === "research" ? (
+
+                    <g>
+                      <path d="M17 5 H31 M20 5 V20 L7 39 Q5 43 11 43 H37 Q43 43 41 39 L28 20 V5 M14 30 H34" />
+                      <circle cx="20" cy="35" r="2" />
+                      <circle cx="28" cy="38" r="2" />
+                    </g>
+
+                  ) : card.icon === "heart" ? (
+
+                    <g>
+                      <path d="M24 42 L6 24 C-4 10 14 0 24 13 C34 0 52 10 42 24 Z" />
+                      <path d="M6 24 H16 L21 15 L27 32 L32 24 H42" />
+                    </g>
+
+                  ) : (
+
+                    <path d="M17 4 H31 V17 H44 V31 H31 V44 H17 V31 H4 V17 H17 Z" />
+
+                  )}
+
+                </svg>
+
+              </span>
+
+            </div>
+
+            <div class="career-card-content">
+
+              <span class="eyebrow">{card.label}</span>
+
+              <h3>{card.title}</h3>
+
+              <p>{card.description}</p>
+
+              <p
+                class="career-extra"
+                id={`career-detail-${card.number}`}
+              >
+                {card.detail}
+              </p>
+
+            </div>
+
+            <button
+              type="button"
+              class="career-expand"
+              aria-expanded="false"
+              aria-controls={`career-detail-${card.number}`}
+            >
+              <span>Explore more</span>
+              <span class="expand-icon">+</span>
+            </button>
+
+          </article>
+
+        ))}
+
+      </div>
+
+    </div>
+
+    <div class="career-footer">
+
+      <div class="career-progress">
+        <span class="career-progress-fill"></span>
+      </div>
+
+      <span class="career-instruction">
+        EXPLORE ALL FOUR CHAPTERS
+      </span>
+
+    </div>
+
+  </div>
+
+  <!-- ======================================
+       ADMISSION ROADMAP
+  ======================================= -->
 
   <div class="roadmap-heading future-reveal">
 
@@ -232,12 +526,13 @@ const questions = [
     </span>
 
     <h2>
-
       Every step
-
       <em>has a purpose.</em>
-
     </h2>
+
+    <p>
+      Four steps towards your future in medicine.
+    </p>
 
   </div>
 
@@ -260,12 +555,29 @@ const questions = [
         d="M50 0 V800"
       />
 
-      <circle
-        class="journey-dot"
-        cx="50"
-        cy="0"
-        r="6"
-      />
+      <g class="journey-capsule">
+
+        <rect
+          x="-13"
+          y="-7"
+          width="26"
+          height="14"
+          rx="7"
+          fill="#FCF9F3"
+        />
+
+        <path
+          d="M0 -7 H6 A7 7 0 0 1 6 7 H0 Z"
+          fill="#737FE0"
+        />
+
+        <path
+          d="M0 -6 V6"
+          stroke="#2834A0"
+          stroke-width="1"
+        />
+
+      </g>
 
     </svg>
 
@@ -280,9 +592,17 @@ const questions = [
 
         <article class="roadmap-card">
 
-          <span class="roadmap-number">
-            {step.number}
-          </span>
+          <div class="roadmap-card-top">
+
+            <span class="roadmap-number">
+              {step.number}
+            </span>
+
+            <span class="roadmap-label">
+              ADMISSION STEP
+            </span>
+
+          </div>
 
           <h3>{step.title}</h3>
 
@@ -301,7 +621,9 @@ const questions = [
 
   </div>
 
-  <!-- FAQ -->
+  <!-- ======================================
+       FAQ
+  ======================================= -->
 
   <div class="faq-section">
 
@@ -312,18 +634,13 @@ const questions = [
       </span>
 
       <h2>
-
         Before you
-
         <em>begin.</em>
-
       </h2>
 
       <p>
-
         Find answers to common questions
         about the admission journey.
-
       </p>
 
     </div>
@@ -337,26 +654,19 @@ const questions = [
           <summary>
 
             <span class="faq-number">
-
               {String(index + 1).padStart(2, "0")}
-
             </span>
 
             <span>{item.question}</span>
 
-            <span
-              class="faq-icon"
-              aria-hidden="true"
-            >
+            <span class="faq-icon" aria-hidden="true">
               +
             </span>
 
           </summary>
 
           <div class="faq-answer">
-
             <p>{item.answer}</p>
-
           </div>
 
         </details>
@@ -367,36 +677,38 @@ const questions = [
 
   </div>
 
-  <!-- Final Statement -->
+  <!-- ======================================
+       FINAL STATEMENT
+  ======================================= -->
 
   <div class="future-closing future-reveal">
+
+    <div class="closing-decoration" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
 
     <span class="eyebrow">
       THE END OF ONE CHAPTER
     </span>
 
     <h2>
-
       Not the end.
-
       <em>Just the beginning.</em>
-
     </h2>
 
     <p>
-
       The future of healthcare begins
       with people who choose to care.
-
     </p>
 
-    <a
-      href="#contact"
-      class="magnetic-button"
-    >
+    <a href="#contact" class="magnetic-button">
+
+      <span class="button-ripple" aria-hidden="true"></span>
 
       <span class="magnetic-inner">
-        Start Your Journey ↗
+        Start Your Journey <span>↗</span>
       </span>
 
     </a>
@@ -408,13 +720,12 @@ const questions = [
 <script>
 
   import {
-    initializeFuture
+    initializeFuture,
   } from "../animations/futureAnimation.js";
 
-  const section =
-    document.querySelector("#admissions");
+  const section = document.querySelector("#admissions");
 
-  let cleanup = null;
+  let cleanup: (() => void) | null = null;
 
   let disposed = false;
 
@@ -432,9 +743,16 @@ const questions = [
 
   function destroy() {
 
+    if (disposed) return;
+
     disposed = true;
 
     cleanup?.();
+
+    document.removeEventListener(
+      "astro:before-swap",
+      destroy
+    );
 
   }
 
@@ -445,18 +763,7 @@ const questions = [
   );
 
   if (import.meta.hot) {
-
-    import.meta.hot.dispose(() => {
-
-      document.removeEventListener(
-        "astro:before-swap",
-        destroy
-      );
-
-      destroy();
-
-    });
-
+    import.meta.hot.dispose(destroy);
   }
 
 </script>
@@ -464,291 +771,563 @@ const questions = [
 <style>
 
   /* ========================================
-     MAIN SECTION
+     ROYAL SAPPHIRE THEME
   ======================================== */
 
   .future-section {
+    --future-dark: #080b30;
+    --future-primary: #10154f;
+    --future-royal: #2834a0;
+    --future-accent: #aab5ff;
+    --future-pearl: #fcf9f3;
+    --future-muted: #c4c9e8;
 
     position: relative;
     isolation: isolate;
     overflow: hidden;
     padding: 120px 7vw 80px;
-    background: #291019;
-    color: #f8e9d2;
 
+    background: linear-gradient(
+      155deg,
+      #10154f 0%,
+      #080b30 45%,
+      #151c60 100%
+    );
+
+    color: var(--future-pearl);
   }
 
   .future-orb {
-
     position: absolute;
-    top: 10%;
-    left: -20%;
-    width: 90vw;
-    height: 90vw;
+    top: 8%;
+    left: -25%;
+    width: 100vw;
+    height: 100vw;
     border-radius: 50%;
 
     background: radial-gradient(
       circle,
-      rgba(160, 65, 90, 0.28),
+      rgba(115, 127, 224, 0.22),
       transparent 65%
     );
 
     pointer-events: none;
-    z-index: -1;
+    z-index: -2;
+  }
 
+  .future-grid {
+    position: absolute;
+    inset: 0;
+
+    background-image:
+      linear-gradient(
+        rgba(170, 181, 255, 0.035) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        90deg,
+        rgba(170, 181, 255, 0.035) 1px,
+        transparent 1px
+      );
+
+    background-size: 70px 70px;
+
+    z-index: -2;
+    pointer-events: none;
   }
 
   .future-background-number {
-
     position: absolute;
+    top: 10px;
     right: -3vw;
-    top: 20px;
+
     font-family: var(--font-heading);
     font-size: 40vw;
     line-height: 1;
-    color: rgba(248, 233, 210, 0.025);
-    z-index: -1;
-    pointer-events: none;
 
+    color: rgba(214, 217, 244, 0.035);
+
+    pointer-events: none;
+    z-index: -1;
   }
 
   /* ========================================
-     HEADER AND TITLE
+     FLOATING MEDICAL PARTICLES
+  ======================================== */
+
+  .medical-universe {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+  }
+
+  .medical-particle {
+    position: absolute;
+    color: var(--future-accent);
+    opacity: 0.16;
+  }
+
+  .medical-particle svg {
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.2;
+  }
+
+  /* ========================================
+     CHAPTER HEADER
   ======================================== */
 
   .future-header {
-
     display: flex;
     justify-content: space-between;
     gap: 20px;
+
+    font-family: var(--font-display);
     font-size: 11px;
     letter-spacing: 0.16em;
-    color: #c49a80;
 
-  }
-
-  .future-title {
-
-    max-width: 1100px;
-    margin: 100px auto 70px;
-    text-align: center;
-    perspective: 1000px;
-
+    color: var(--future-accent);
   }
 
   .eyebrow {
-
+    display: block;
     font-size: 11px;
     letter-spacing: 0.2em;
-    color: #c49a80;
+    color: var(--future-accent);
     font-weight: 600;
-
-  }
-
-  .future-heading {
-
-    font-family: var(--font-heading);
-    font-size: clamp(55px, 8vw, 125px);
-    font-weight: 400;
-    line-height: 1.02;
-    letter-spacing: -0.045em;
-    margin: 25px 0;
-
-  }
-
-  .future-heading em {
-
-    display: block;
-    color: #c49a80;
-    font-weight: 400;
-
-  }
-
-  .future-intro {
-
-    max-width: 650px;
-    margin: auto;
-    font-size: 17px;
-    line-height: 1.8;
-    color: rgba(248, 233, 210, 0.75);
-
   }
 
   /* ========================================
-     CINEMATIC HERO
+     MORPHING MEDICAL SYMBOL
+  ======================================== */
+
+  .symbol-container {
+    position: relative;
+
+    display: grid;
+    place-items: center;
+
+    width: 160px;
+    height: 160px;
+
+    margin: 65px auto 0;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+      circle,
+      rgba(115, 127, 224, 0.2),
+      transparent 70%
+    );
+  }
+
+  .morph-svg {
+    width: 58px;
+    height: 58px;
+
+    overflow: visible;
+
+    filter: drop-shadow(
+      0 0 15px rgba(170, 181, 255, 0.45)
+    );
+  }
+
+  .medical-morph {
+    fill: #d6d9f4;
+    stroke: #aab5ff;
+    stroke-width: 0.8;
+    fill-rule: evenodd;
+  }
+
+  .medical-orbit {
+    position: absolute;
+    border: 1px solid rgba(170, 181, 255, 0.25);
+    border-radius: 50%;
+  }
+
+  .orbit-one {
+    inset: 5px;
+  }
+
+  .orbit-two {
+    inset: 20px;
+    border-style: dashed;
+  }
+
+  .orbit-three {
+    inset: 35px;
+    border-color: rgba(170, 181, 255, 0.12);
+  }
+
+  .medical-orbit::after {
+    content: "";
+    position: absolute;
+
+    top: 50%;
+    left: -3px;
+
+    width: 6px;
+    height: 6px;
+
+    background: #d6d9f4;
+    border-radius: 50%;
+
+    box-shadow: 0 0 15px #aab5ff;
+  }
+
+  /* ========================================
+     MAIN TITLE
+  ======================================== */
+
+  .future-title {
+    max-width: 1100px;
+    margin: 30px auto 75px;
+    text-align: center;
+    perspective: 1000px;
+  }
+
+  .future-heading {
+    font-family: var(--font-heading);
+    font-size: clamp(55px, 8vw, 125px);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.045em;
+    margin: 25px 0;
+  }
+
+  .future-heading em {
+    display: block;
+    color: var(--future-accent);
+    font-weight: 400;
+  }
+
+  .future-intro {
+    max-width: 650px;
+    margin: auto;
+
+    font-size: 17px;
+    line-height: 1.8;
+
+    color: var(--future-muted);
+  }
+
+  /* ========================================
+     MEDICAL SCANNER HERO
   ======================================== */
 
   .future-hero {
-
     position: relative;
     height: min(80svh, 850px);
     min-height: 550px;
-    overflow: hidden;
-    border-radius: 220px 220px 30px 30px;
-    background: #492330;
 
+    overflow: hidden;
+    isolation: isolate;
+
+    border-radius: 180px 180px 30px 30px;
+
+    background: #151d61;
+
+    border: 1px solid rgba(170, 181, 255, 0.25);
   }
 
   .future-hero > img {
-
     position: absolute;
+
     top: -6%;
     left: 0;
+
     width: 100%;
     height: 112%;
-    object-fit: cover;
 
+    object-fit: cover;
   }
 
   .future-overlay {
-
     position: absolute;
     inset: 0;
 
     background: linear-gradient(
-      transparent 20%,
-      rgba(41, 16, 25, 0.15) 45%,
-      rgba(41, 16, 25, 0.8)
+      transparent 15%,
+      rgba(8, 11, 48, 0.12) 40%,
+      rgba(8, 11, 48, 0.85)
     );
 
+    pointer-events: none;
+  }
+
+  .scanner-grid {
+    position: absolute;
+    inset: 0;
+
+    background-image:
+      linear-gradient(
+        rgba(170, 181, 255, 0.1) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        90deg,
+        rgba(170, 181, 255, 0.1) 1px,
+        transparent 1px
+      );
+
+    background-size: 35px 35px;
+    pointer-events: none;
+    opacity: 0.4;
+  }
+
+  .medical-scanner {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 2px;
+
+    background: #d6d9f4;
+
+    box-shadow:
+      0 0 20px #aab5ff,
+      0 0 50px #737fe0;
+
+    opacity: 0;
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  .medical-scanner span {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100px;
+
+    background: linear-gradient(
+      transparent,
+      rgba(170, 181, 255, 0.24)
+    );
+  }
+
+  .scanner-corner {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border-color: var(--future-accent);
+    border-style: solid;
+    pointer-events: none;
+  }
+
+  .corner-tl {
+    top: 18%;
+    left: 5%;
+    border-width: 2px 0 0 2px;
+  }
+
+  .corner-tr {
+    top: 18%;
+    right: 5%;
+    border-width: 2px 2px 0 0;
+  }
+
+  .corner-bl {
+    bottom: 5%;
+    left: 2%;
+    border-width: 0 0 2px 2px;
+  }
+
+  .corner-br {
+    bottom: 5%;
+    right: 2%;
+    border-width: 0 2px 2px 0;
+  }
+
+  .scanner-status {
+    position: absolute;
+    top: 9%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 10px 16px;
+
+    border: 1px solid rgba(214, 217, 244, 0.3);
+    border-radius: 30px;
+
+    background: rgba(8, 11, 48, 0.65);
+
+    color: #d6d9f4;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    white-space: nowrap;
+  }
+
+  .status-dot {
+    width: 6px;
+    height: 6px;
+
+    background: #aab5ff;
+    border-radius: 50%;
+
+    box-shadow: 0 0 12px #aab5ff;
+  }
+
+  .hero-index {
+    position: absolute;
+    bottom: 35px;
+    right: 35px;
+
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: #d6d9f4;
   }
 
   /* ========================================
-     GLASSMORPHISM PANEL
+     GLASS PANEL
   ======================================== */
 
   .future-glass-panel {
-
     position: absolute;
+
     bottom: 30px;
     left: 30px;
+
     max-width: 550px;
     padding: 35px;
+
     border-radius: 25px;
 
-    background: rgba(41, 16, 25, 0.55);
+    background: rgba(8, 11, 48, 0.65);
 
-    border: 1px solid rgba(248, 233, 210, 0.25);
+    border: 1px solid rgba(214, 217, 244, 0.25);
 
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
-
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
   }
 
   .future-glass-panel > span {
-
     font-size: 10px;
     letter-spacing: 0.16em;
-    color: #c49a80;
-
+    color: var(--future-accent);
   }
 
   .future-glass-panel h3 {
-
     font-family: var(--font-heading);
     font-size: clamp(35px, 4vw, 65px);
     font-weight: 400;
     line-height: 1.1;
     margin: 15px 0;
-
   }
 
   .future-glass-panel p {
-
     font-size: 15px;
     line-height: 1.8;
-    color: rgba(248, 233, 210, 0.8);
-
+    color: var(--future-muted);
   }
 
   /* ========================================
-     MAGNETIC BUTTON
+     MAGNETIC RIPPLE BUTTON
   ======================================== */
 
   .magnetic-button {
+    position: relative;
 
     display: inline-flex;
     margin-top: 25px;
-    text-decoration: none;
-    border-radius: 50px;
-    color: #651e32;
 
+    border-radius: 50px;
+    text-decoration: none;
+
+    color: #10154f;
   }
 
   .magnetic-inner {
+    position: relative;
+    z-index: 1;
 
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 17px 28px;
-    background: #f8e9d2;
-    border-radius: 50px;
-    font-size: 13px;
-    font-weight: 600;
-    transition: background 0.3s ease;
+    gap: 18px;
 
+    padding: 17px 28px;
+
+    background: #fcf9f3;
+    border-radius: 50px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    transition: background 0.3s ease;
+  }
+
+  .button-ripple {
+    position: absolute;
+    inset: 0;
+
+    border: 1px solid #aab5ff;
+    border-radius: 50px;
+
+    opacity: 0;
+    pointer-events: none;
   }
 
   .magnetic-button:hover .magnetic-inner {
-
-    background: #c49a80;
-
+    background: #aab5ff;
   }
 
   .magnetic-button:focus-visible {
-
-    outline: 2px solid #c49a80;
-    outline-offset: 5px;
-
+    outline: 2px solid #aab5ff;
+    outline-offset: 6px;
   }
 
   /* ========================================
-     ABOUT COLLEGE
+     INSTITUTION
   ======================================== */
 
   .about-college {
-
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: center;
+
     gap: 7vw;
     margin: 130px 0 60px;
-
   }
 
   .about-college h2,
+  .career-heading h2,
   .roadmap-heading h2,
   .faq-heading h2,
   .future-closing h2 {
-
     font-family: var(--font-heading);
     font-size: clamp(45px, 6vw, 90px);
     font-weight: 400;
     line-height: 1.08;
     margin: 20px 0;
-
   }
 
   .about-college em,
+  .career-heading em,
   .roadmap-heading em,
   .faq-heading em,
   .future-closing em {
-
     display: block;
-    color: #c49a80;
+    color: var(--future-accent);
     font-weight: 400;
-
   }
 
   .about-description p {
-
     font-size: 17px;
     line-height: 1.85;
-    color: rgba(248, 233, 210, 0.75);
+    color: var(--future-muted);
     margin-bottom: 20px;
-
   }
 
   /* ========================================
@@ -756,128 +1335,384 @@ const questions = [
   ======================================== */
 
   .values-grid {
-
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 25px;
-
   }
 
   .value-card,
   .roadmap-card {
-
     position: relative;
+
     padding: 35px;
     border-radius: 25px;
 
     background: linear-gradient(
       145deg,
-      rgba(248, 233, 210, 0.09),
-      rgba(248, 233, 210, 0.025)
+      rgba(115, 127, 224, 0.15),
+      rgba(214, 217, 244, 0.035)
     );
 
-    border: 1px solid rgba(248, 233, 210, 0.15);
-
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-
+    border: 1px solid rgba(170, 181, 255, 0.18);
   }
 
   .value-number {
-
     display: block;
+
     font-family: var(--font-heading);
     font-size: 55px;
-    color: #c49a80;
-    margin-bottom: 25px;
+    color: var(--future-accent);
 
+    margin-bottom: 25px;
   }
 
   .value-card h3,
   .roadmap-card h3 {
-
     font-family: var(--font-heading);
     font-size: clamp(28px, 3vw, 45px);
     font-weight: 400;
     line-height: 1.15;
     margin: 15px 0;
-
   }
 
   .value-card p,
   .roadmap-card p {
-
     font-size: 15px;
     line-height: 1.8;
-    color: rgba(248, 233, 210, 0.75);
-
+    color: var(--future-muted);
   }
 
   /* ========================================
-     ROADMAP
+     INTERACTIVE CAREER CAROUSEL
+  ======================================== */
+
+  .career-section {
+    margin: 140px 0 100px;
+  }
+
+  .career-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 25px;
+
+    margin-bottom: 45px;
+  }
+
+  .career-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 15px;
+  }
+
+  .career-controls > span {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--future-accent);
+  }
+
+  .career-buttons {
+    display: flex;
+    gap: 12px;
+  }
+
+  .career-buttons button {
+    display: grid;
+    place-items: center;
+
+    width: 50px;
+    height: 50px;
+
+    border-radius: 50%;
+    border: 1px solid rgba(170, 181, 255, 0.4);
+
+    background: transparent;
+    color: #fcf9f3;
+
+    font-size: 22px;
+    cursor: pointer;
+
+    transition:
+      background 0.3s ease,
+      color 0.3s ease;
+  }
+
+  .career-buttons button:hover {
+    background: #d6d9f4;
+    color: #10154f;
+  }
+
+  .career-buttons button:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+
+  .career-viewport {
+    width: 100%;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+
+    padding-bottom: 15px;
+  }
+
+  .career-viewport.is-draggable {
+    overflow: hidden;
+    scroll-snap-type: none;
+  }
+
+  .career-track {
+    position: relative;
+
+    display: flex;
+    align-items: stretch;
+
+    width: max-content;
+    gap: 20px;
+  }
+
+  .career-card {
+    position: relative;
+
+    flex: 0 0 350px;
+    width: 350px;
+    min-height: 430px;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 30px;
+
+    border: 1px solid rgba(170, 181, 255, 0.2);
+    border-radius: 28px;
+
+    background: linear-gradient(
+      145deg,
+      #2834a0,
+      #12174e 80%
+    );
+
+    scroll-snap-align: start;
+
+    overflow: hidden;
+  }
+
+  .career-card:nth-child(even) {
+    background: linear-gradient(
+      145deg,
+      #252b68,
+      #10154f
+    );
+  }
+
+  .career-card.is-expanded {
+    flex-basis: 480px;
+    width: 480px;
+
+    background: linear-gradient(
+      145deg,
+      #3744b0,
+      #151c60
+    );
+  }
+
+  .career-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .career-card-top > span:first-child {
+    font-family: var(--font-display);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    color: var(--future-accent);
+  }
+
+  .career-icon {
+    display: grid;
+    place-items: center;
+
+    width: 85px;
+    height: 85px;
+
+    border-radius: 50%;
+    border: 1px solid rgba(170, 181, 255, 0.25);
+
+    background: rgba(214, 217, 244, 0.07);
+    color: #d6d9f4;
+  }
+
+  .career-icon svg {
+    width: 38px;
+    height: 38px;
+  }
+
+  .career-card-content {
+    margin-top: 45px;
+    flex: 1;
+  }
+
+  .career-card h3 {
+    font-family: var(--font-heading);
+    font-size: 45px;
+    font-weight: 400;
+    line-height: 1.1;
+    margin: 15px 0;
+  }
+
+  .career-card p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #d6d9f4;
+  }
+
+  .career-extra {
+    display: none;
+    margin-top: 20px;
+    padding-top: 20px;
+
+    border-top: 1px solid rgba(170, 181, 255, 0.2);
+  }
+
+  .career-card.is-expanded .career-extra {
+    display: block;
+  }
+
+  .career-expand {
+    display: none;
+
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    margin-top: 30px;
+    padding: 15px 0 0;
+
+    background: transparent;
+    color: #fcf9f3;
+
+    border: none;
+    border-top: 1px solid rgba(170, 181, 255, 0.25);
+
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .is-draggable .career-expand {
+    display: flex;
+  }
+
+  .expand-icon {
+    font-size: 24px;
+    font-weight: 300;
+    transition: transform 0.3s ease;
+  }
+
+  .career-card.is-expanded .expand-icon {
+    transform: rotate(45deg);
+  }
+
+  .career-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 30px;
+    margin-top: 20px;
+  }
+
+  .career-progress {
+    flex: 1;
+    height: 2px;
+
+    background: rgba(170, 181, 255, 0.15);
+    overflow: hidden;
+  }
+
+  .career-progress-fill {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    transform: scaleX(0);
+    transform-origin: left center;
+
+    background: #aab5ff;
+  }
+
+  .career-instruction {
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    color: var(--future-accent);
+  }
+
+  /* ========================================
+     MEDICAL ROADMAP
   ======================================== */
 
   .roadmap-heading {
-
     text-align: center;
     margin: 130px auto 70px;
+  }
 
+  .roadmap-heading p {
+    color: var(--future-muted);
+    font-size: 15px;
+    line-height: 1.8;
   }
 
   .roadmap {
-
     position: relative;
     max-width: 1100px;
     margin: auto;
     padding: 25px 0;
-
   }
 
   .roadmap-svg {
-
     position: absolute;
     top: 0;
     left: 50%;
+
     width: 70px;
     height: 100%;
+
     transform: translateX(-50%);
+
     overflow: visible;
     pointer-events: none;
-
   }
 
   .journey-background,
   .journey-path {
-
     fill: none;
     stroke-width: 2;
     vector-effect: non-scaling-stroke;
-
   }
 
   .journey-background {
-
-    stroke: rgba(248, 233, 210, 0.15);
-
+    stroke: rgba(170, 181, 255, 0.18);
+    stroke-dasharray: 5 7;
   }
 
   .journey-path {
-
-    stroke: #c49a80;
-
+    stroke: #aab5ff;
   }
 
-  .journey-dot {
-
-    fill: #f8e9d2;
-    stroke: #c49a80;
-    stroke-width: 2;
-
+  .journey-capsule {
+    filter: drop-shadow(
+      0 0 6px #737fe0
+    );
   }
 
   .roadmap-row {
-
     position: relative;
+
     display: grid;
 
     grid-template-columns:
@@ -886,49 +1721,55 @@ const questions = [
       minmax(0, 1fr);
 
     align-items: center;
-    margin-bottom: 35px;
 
+    margin-bottom: 35px;
   }
 
   .roadmap-row:last-child {
-
     margin-bottom: 0;
-
   }
 
   .roadmap-card {
-
     grid-column: 1;
     grid-row: 1;
-
   }
 
   .roadmap-row.reverse .roadmap-card {
-
     grid-column: 3;
+  }
 
+  .roadmap-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
   }
 
   .roadmap-number {
-
     font-family: var(--font-heading);
-    font-size: 42px;
-    color: #c49a80;
+    font-size: 48px;
+    color: var(--future-accent);
+  }
 
+  .roadmap-label {
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    color: var(--future-accent);
   }
 
   .roadmap-marker {
-
     grid-column: 2;
     grid-row: 1;
     justify-self: center;
+
     width: 12px;
     height: 12px;
-    border-radius: 50%;
-    background: #291019;
-    border: 2px solid #c49a80;
-    z-index: 1;
 
+    border-radius: 50%;
+    border: 2px solid #aab5ff;
+
+    background: #10154f;
+    z-index: 1;
   }
 
   /* ========================================
@@ -936,7 +1777,6 @@ const questions = [
   ======================================== */
 
   .faq-section {
-
     display: grid;
 
     grid-template-columns:
@@ -945,115 +1785,136 @@ const questions = [
 
     gap: 6vw;
     margin-top: 140px;
-
   }
 
   .faq-heading p {
-
     font-size: 16px;
     line-height: 1.8;
-    color: rgba(248, 233, 210, 0.7);
-
+    color: var(--future-muted);
   }
 
   .faq-list {
-
     display: flex;
     flex-direction: column;
     gap: 15px;
-
   }
 
   .faq-item {
-
-    border: 1px solid rgba(248, 233, 210, 0.15);
+    border: 1px solid rgba(170, 181, 255, 0.18);
     border-radius: 18px;
-    background: rgba(248, 233, 210, 0.05);
 
+    background: rgba(214, 217, 244, 0.045);
+  }
+
+  .faq-item[open] {
+    border-color: rgba(170, 181, 255, 0.5);
+    background: rgba(115, 127, 224, 0.1);
   }
 
   .faq-item summary {
-
     display: flex;
     align-items: center;
+
     gap: 15px;
     padding: 23px;
+
     cursor: pointer;
     list-style: none;
     font-size: 16px;
-
   }
 
   .faq-item summary::-webkit-details-marker {
-
     display: none;
-
   }
 
   .faq-item summary:focus-visible {
-
-    outline: 2px solid #c49a80;
+    outline: 2px solid #aab5ff;
     outline-offset: 3px;
     border-radius: 18px;
-
   }
 
   .faq-number {
-
     font-size: 12px;
-    color: #c49a80;
-
+    color: var(--future-accent);
   }
 
   .faq-icon {
-
     margin-left: auto;
-    font-size: 26px;
-    color: #c49a80;
-    transition: transform 0.35s ease;
 
+    font-size: 26px;
+    color: var(--future-accent);
+
+    transition: transform 0.35s ease;
   }
 
   .faq-item[open] .faq-icon {
-
     transform: rotate(45deg);
-
   }
 
   .faq-answer {
-
     padding: 0 25px 25px 48px;
-
   }
 
   .faq-answer p {
-
     font-size: 15px;
     line-height: 1.8;
-    color: rgba(248, 233, 210, 0.75);
-
+    color: var(--future-muted);
   }
 
   /* ========================================
-     FINAL STATEMENT
+     CLOSING STATEMENT
   ======================================== */
 
   .future-closing {
+    position: relative;
+    isolation: isolate;
 
     text-align: center;
-    max-width: 1000px;
-    margin: 130px auto 20px;
-    padding-top: 90px;
-    border-top: 1px solid rgba(248, 233, 210, 0.15);
 
+    max-width: 1100px;
+    margin: 130px auto 20px;
+    padding: 100px 20px;
+
+    border-top: 1px solid rgba(170, 181, 255, 0.15);
   }
 
   .future-closing p {
-
     font-size: 17px;
     line-height: 1.8;
-    color: rgba(248, 233, 210, 0.7);
+    color: var(--future-muted);
+  }
 
+  .closing-decoration {
+    position: absolute;
+    inset: 0;
+
+    display: grid;
+    place-items: center;
+
+    pointer-events: none;
+    z-index: -1;
+
+    overflow: hidden;
+  }
+
+  .closing-decoration span {
+    position: absolute;
+
+    width: 320px;
+    height: 320px;
+
+    border-radius: 50%;
+    border: 1px solid rgba(170, 181, 255, 0.08);
+  }
+
+  .closing-decoration span:nth-child(2) {
+    width: 420px;
+    height: 420px;
+  }
+
+  .closing-decoration span:nth-child(3) {
+    width: 520px;
+    height: 520px;
   }
 
   /* ========================================
@@ -1063,47 +1924,43 @@ const questions = [
   @media (max-width: 900px) {
 
     .future-section {
-
       padding: 100px 6vw 60px;
-
     }
 
     .future-title {
-
-      margin: 70px auto 50px;
-
+      margin: 30px auto 50px;
     }
 
     .future-hero {
-
       height: 650px;
       min-height: 0;
       border-radius: 100px 100px 25px 25px;
-
     }
 
     .about-college,
     .faq-section {
-
       grid-template-columns: 1fr;
       gap: 25px;
-
     }
 
     .roadmap-row {
-
       grid-template-columns:
         minmax(0, 1fr)
         60px
         minmax(0, 1fr);
-
     }
 
     .value-card,
     .roadmap-card {
-
       padding: 25px;
+    }
 
+    .career-extra {
+      display: block;
+    }
+
+    .career-progress {
+      display: none;
     }
 
   }
@@ -1115,110 +1972,171 @@ const questions = [
   @media (max-width: 650px) {
 
     .future-header {
-
       font-size: 9px;
+      letter-spacing: 0.08em;
+    }
 
+    .symbol-container {
+      width: 130px;
+      height: 130px;
+      margin-top: 45px;
     }
 
     .future-heading {
-
       font-size: clamp(45px, 11vw, 75px);
-
     }
 
     .future-intro {
-
       font-size: 15px;
-
     }
 
     .future-hero {
-
       height: 550px;
       border-radius: 60px 60px 20px 20px;
-
     }
 
     .future-glass-panel {
-
       left: 15px;
       right: 15px;
       bottom: 15px;
       padding: 22px;
-      backdrop-filter: blur(10px);
+    }
 
+    .hero-index {
+      display: none;
     }
 
     .values-grid {
-
       grid-template-columns: 1fr;
+    }
 
+    .career-heading {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .career-controls {
+      width: 100%;
+
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .career-card {
+      flex-basis: min(78vw, 320px);
+      width: min(78vw, 320px);
+      min-height: 450px;
+      padding: 25px;
+    }
+
+    .career-card h3 {
+      font-size: 38px;
+    }
+
+    .career-icon {
+      width: 65px;
+      height: 65px;
+    }
+
+    .career-icon svg {
+      width: 30px;
+      height: 30px;
+    }
+
+    .career-card-content {
+      margin-top: 30px;
+    }
+
+    .career-instruction {
+      font-size: 8px;
     }
 
     .roadmap-svg {
-
       left: 8px;
       width: 30px;
-
     }
 
     .roadmap-row {
+      grid-template-columns:
+        16px minmax(0, 1fr);
 
-      grid-template-columns: 16px minmax(0, 1fr);
       gap: 20px;
-
     }
 
     .roadmap-card,
     .roadmap-row.reverse .roadmap-card {
-
       grid-column: 2;
-
     }
 
     .roadmap-marker {
-
       grid-column: 1;
-
     }
 
     .about-college,
+    .career-section,
     .roadmap-heading,
     .faq-section,
     .future-closing {
-
       margin-top: 80px;
-
     }
 
     .faq-item summary {
-
       padding: 18px;
       font-size: 14px;
-
     }
 
     .future-closing {
+      padding: 60px 0;
+    }
 
-      padding-top: 60px;
-
+    .medical-particle:nth-child(n + 10) {
+      display: none;
     }
 
   }
 
-  @media (prefers-reduced-motion: reduce) {
+  /* ========================================
+     TOUCH DEVICE FALLBACK
+  ======================================== */
 
-    .magnetic-inner,
-    .faq-icon {
+  @media (hover: none), (pointer: coarse) {
 
-      transition: none;
-
+    .career-extra {
+      display: block;
     }
 
-    .journey-dot {
-
+    .career-progress {
       display: none;
+    }
 
+  }
+
+  /* ========================================
+     REDUCED MOTION
+  ======================================== */
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .medical-scanner,
+    .scanner-grid,
+    .journey-capsule,
+    .medical-universe {
+      display: none;
+    }
+
+    .career-extra {
+      display: block;
+    }
+
+    .career-progress {
+      display: none;
+    }
+
+    .magnetic-inner,
+    .faq-icon,
+    .expand-icon {
+      transition: none;
     }
 
   }

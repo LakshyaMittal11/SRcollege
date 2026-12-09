@@ -2,7 +2,16 @@
 import "../styles/global.css";
 
 import Navbar from "../components/layout/Navbar.astro";
+
 import Preloader from "../components/common/Preloader.astro";
+
+import CustomCursor from "../components/common/CustomCursor.astro";
+
+import MedicalEnvironment from "../components/common/MedicalEnvironment.astro";
+
+// ==========================================
+// PAGE PROPS
+// ==========================================
 
 interface Props {
   title?: string;
@@ -11,7 +20,9 @@ interface Props {
 
 const {
   title = "S.R. Medical College & Hospital",
-  description = "A journey of knowledge, compassion and medical excellence.",
+
+  description =
+    "A journey of knowledge, compassion and medical excellence.",
 } = Astro.props;
 ---
 
@@ -35,7 +46,7 @@ const {
 
     <meta
       name="theme-color"
-      content="#651e32"
+      content="#10154f"
     />
 
     <link
@@ -50,27 +61,27 @@ const {
 
   <body>
 
-    <!-- ======================================
-         CINEMATIC PRELOADER
-    ======================================= -->
+    <!-- CINEMATIC PRELOADER -->
 
     <Preloader />
 
-    <!-- ======================================
-         GLOBAL NAVBAR
-    ======================================= -->
+    <!-- GLOBAL NAVBAR -->
 
     <Navbar />
 
-    <!-- ======================================
-         PAGE CONTENT
-    ======================================= -->
+    <!-- PAGE CONTENT -->
 
     <slot />
 
-    <!-- ======================================
-         GLOBAL ANIMATION SYSTEM
-    ======================================= -->
+    <!-- PERSISTENT MEDICAL ENVIRONMENT -->
+
+    <MedicalEnvironment />
+
+    <!-- PREMIUM CUSTOM CURSOR -->
+
+    <CustomCursor />
+
+    <!-- GLOBAL ANIMATION SYSTEM -->
 
     <script>
 
@@ -110,7 +121,10 @@ const {
 
       function startScrolling() {
 
-        if (disposed || scrollingStarted) {
+        if (
+          disposed ||
+          scrollingStarted
+        ) {
 
           return;
 
@@ -120,6 +134,14 @@ const {
 
         cleanupSmoothScroll =
           initSmoothScroll();
+
+        if (import.meta.env.DEV) {
+
+          console.log(
+            "GLOBAL SMOOTH SCROLL INITIALIZED"
+          );
+
+        }
 
       }
 
@@ -136,20 +158,19 @@ const {
       // START AFTER PRELOADER COMPLETES
       // ======================================
 
-      if (!preloader || preloader.hidden) {
+      if (
+        !preloader ||
+        preloader.hidden
+      ) {
 
         startScrolling();
 
       } else {
 
         window.addEventListener(
-
           "preloader:complete",
-
           startScrolling,
-
           { once: true }
-
         );
 
       }
@@ -167,6 +188,10 @@ const {
         });
 
         console.log(
+          "ROYAL SAPPHIRE GLOBAL LAYOUT READY"
+        );
+
+        console.log(
           "ANIMATION DEBUGGING ENABLED"
         );
 
@@ -182,27 +207,15 @@ const {
 
         disposed = true;
 
-        // Remove preloader listener
-
         window.removeEventListener(
-
           "preloader:complete",
-
           startScrolling
-
         );
-
-        // Remove page transition listener
 
         document.removeEventListener(
-
           "astro:before-swap",
-
           destroy
-
         );
-
-        // Destroy Lenis smooth scrolling
 
         cleanupSmoothScroll();
 
@@ -210,20 +223,13 @@ const {
 
         scrollingStarted = false;
 
-        // Destroy ScrollTrigger manager
-
         destroyAnimationLifecycle();
-
-        // Remove development debugging
 
         if (import.meta.env.DEV) {
 
           Reflect.deleteProperty(
-
             window,
-
             "debugScrollTriggers"
-
           );
 
         }
@@ -235,17 +241,13 @@ const {
       // ======================================
 
       document.addEventListener(
-
         "astro:before-swap",
-
         destroy,
-
         { once: true }
-
       );
 
       // ======================================
-      // HOT MODULE REPLACEMENT CLEANUP
+      // HOT MODULE REPLACEMENT
       // ======================================
 
       if (import.meta.hot) {

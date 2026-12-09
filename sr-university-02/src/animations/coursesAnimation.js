@@ -1,104 +1,116 @@
-import gsap from "gsap";
-
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { SplitText } from "gsap/SplitText";
-import { Flip } from "gsap/Flip";
-
-gsap.registerPlugin(
+import {
+  gsap,
   ScrollTrigger,
   SplitText,
-  Flip
-);
+  Flip,
+  Draggable,
+  InertiaPlugin,
+  DrawSVGPlugin,
+} from "./gsap.js";
+
+import {
+  requestScrollRefresh,
+} from "./scrollTriggerManager.js";
+
+// ==========================================
+// ACTIVE SECTIONS
+// ==========================================
+
+const activeSections = new WeakMap();
+
+// ==========================================
+// INITIALIZE COURSES
+// ==========================================
 
 export function initializeCourses(section) {
 
   if (!section) return () => {};
 
+  if (activeSections.has(section)) {
+    return activeSections.get(section);
+  }
+
   const mm = gsap.matchMedia();
 
-  const tabs = Array.from(
-    section.querySelectorAll(".course-tab")
-  );
+  const select = (selector) =>
+    section.querySelector(selector);
 
-  const panels = Array.from(
-    section.querySelectorAll(".course-panel")
-  );
-
-  const indicator =
-    section.querySelector(".tab-indicator");
-
-  const tabContainer =
-    section.querySelector(".course-tabs");
+  const selectAll = (selector) =>
+    Array.from(section.querySelectorAll(selector));
 
   const reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
   );
 
-  let activeIndex = 0;
-
-  let indicatorAnimation = null;
-
-  let panelAnimation = null;
-
-  let refreshFrame = 0;
+  const cleanups = [];
 
   let disposed = false;
 
-  const cleanups = [];
-
   // ========================================
-  // REFRESH SCROLL TRIGGER
+  // EVENT LISTENER HELPER
   // ========================================
 
-  function refreshLayout() {
+  function listen(target, event, handler) {
 
-    cancelAnimationFrame(refreshFrame);
+    if (!target) return;
 
-    refreshFrame = requestAnimationFrame(() => {
+    target.addEventListener(event, handler);
 
-      if (!disposed) {
-
-        ScrollTrigger.refresh();
-
-      }
-
+    cleanups.push(() => {
+      target.removeEventListener(event, handler);
     });
 
   }
 
   // ========================================
-  // TAB INDICATOR POSITION
+  // COURSE TABS
   // ========================================
+
+  const tabs = selectAll(".course-tab");
+
+  const panels = selectAll(".course-panel");
+
+  const indicator = select(".tab-indicator");
+
+  const tabContainer = select(".course-tabs");
+
+  let activeIndex = Math.max(
+    0,
+    tabs.findIndex((tab) =>
+      tab.classList.contains("active")
+    )
+  );
+
+  let indicatorAnimation = null;
+
+  let panelAnimation = null;
 
   function positionIndicator(tab) {
 
     if (!indicator || !tab) return;
 
-    indicator.style.left =
-      `${tab.offsetLeft}px`;
-
-    indicator.style.top =
-      `${tab.offsetTop}px`;
-
-    indicator.style.width =
-      `${tab.offsetWidth}px`;
-
-    indicator.style.height =
-      `${tab.offsetHeight}px`;
+    gsap.set(indicator, {
+      left: tab.offsetLeft,
+      top: tab.offsetTop,
+      width: tab.offsetWidth,
+      height: tab.offsetHeight,
+    });
 
   }
 
   // ========================================
-  // INTERACTIVE COURSE TABS
+  // ACTIVATE TAB
   // ========================================
 
   function activateTab(index, focus = false) {
 
     if (
-      index < 0 ||
-      index >= tabs.length ||
+      disposed ||
+      !tabs[index] ||
       !panels[index]
-    ) return;
+    ) {
+      return;
+    }
 
     if (index === activeIndex) {
 
@@ -112,18 +124,6 @@ export function initializeCourses(section) {
 
     panelAnimation?.kill();
 
-    if (indicator) {
-
-      gsap.set(indicator, {
-
-        clearProps: "transform",
-
-      });
-
-    }
-
-    // Save previous indicator position
-
     const previousState =
       indicator && !reducedMotion.matches
         ? Flip.getState(indicator)
@@ -131,68 +131,58 @@ export function initializeCourses(section) {
 
     activeIndex = index;
 
-    // Update selected tab
-
     tabs.forEach((tab, tabIndex) => {
 
-      const isActive = tabIndex === index;
+      const active = tabIndex === index;
 
-      tab.classList.toggle(
-        "active",
-        isActive
-      );
+      tab.classList.toggle("active", active);
 
       tab.setAttribute(
         "aria-selected",
-        String(isActive)
+        String(active)
       );
 
-      tab.tabIndex = isActive ? 0 : -1;
+      tab.tabIndex = active ? 0 : -1;
 
     });
-
-    // Show selected panel
 
     panels.forEach((panel, panelIndex) => {
 
       panel.hidden = panelIndex !== index;
 
       gsap.set(panel, {
-
-        clearProps: "opacity,transform,visibility",
-
+        clearProps: "opacity,visibility,transform",
       });
 
     });
 
-    positionIndicator(tabs[index]);
+    if (indicator) {
 
-    // ======================================
-    // GSAP FLIP ANIMATION
-    // ======================================
+      gsap.set(indicator, {
+        clearProps: "transform",
+      });
+
+      positionIndicator(tabs[index]);
+
+    }
+
+    // FLIP indicator animation
 
     if (previousState) {
 
       indicatorAnimation = Flip.from(
         previousState,
         {
-
-          duration: 0.5,
-
+          duration: 0.55,
           ease: "power3.inOut",
-
           scale: true,
-
           absolute: false,
-
         }
       );
 
     }
 
-    // ======================================
-    // PANEL CONTENT REVEAL
-    // ======================================
+    // Panel transition
 
     if (!reducedMotion.matches) {
 
@@ -201,54 +191,39 @@ export function initializeCourses(section) {
         panels[index],
 
         {
-
-          opacity: 0,
-
-          y: 15,
-
+          autoAlpha: 0,
+          y: 18,
         },
 
         {
-
-          opacity: 1,
-
+          autoAlpha: 1,
           y: 0,
-
-          duration: 0.45,
-
-          ease: "power3.out",
-
-          clearProps: "opacity,transform",
-
+          duration: 0.55,
+          ease: "premium",
+          clearProps: "opacity,visibility,transform",
         }
 
       );
 
     }
 
-    if (focus) {
+    if (focus) tabs[index].focus();
 
-      tabs[index].focus();
-
-    }
-
-    refreshLayout();
+    requestScrollRefresh();
 
   }
 
   // ========================================
-  // TAB EVENTS
+  // TAB KEYBOARD AND CLICK EVENTS
   // ========================================
 
   tabs.forEach((tab, index) => {
 
-    function handleClick() {
-
+    listen(tab, "click", () => {
       activateTab(index);
+    });
 
-    }
-
-    function handleKeyDown(event) {
+    listen(tab, "keydown", (event) => {
 
       let nextIndex = index;
 
@@ -291,37 +266,11 @@ export function initializeCourses(section) {
 
       activateTab(nextIndex, true);
 
-    }
-
-    tab.addEventListener(
-      "click",
-      handleClick
-    );
-
-    tab.addEventListener(
-      "keydown",
-      handleKeyDown
-    );
-
-    cleanups.push(() => {
-
-      tab.removeEventListener(
-        "click",
-        handleClick
-      );
-
-      tab.removeEventListener(
-        "keydown",
-        handleKeyDown
-      );
-
     });
 
   });
 
-  // Initial indicator position
-
-  positionIndicator(tabs[0]);
+  positionIndicator(tabs[activeIndex]);
 
   // ========================================
   // RESPONSIVE TAB INDICATOR
@@ -336,14 +285,14 @@ export function initializeCourses(section) {
 
     resizeObserver = new ResizeObserver(() => {
 
+      if (disposed) return;
+
       indicatorAnimation?.kill();
 
       if (indicator) {
 
         gsap.set(indicator, {
-
           clearProps: "transform",
-
         });
 
       }
@@ -366,282 +315,57 @@ export function initializeCourses(section) {
 
     () => {
 
-      const heading =
-        section.querySelector(".courses-heading");
+      const splits = [];
 
-      const intro =
-        section.querySelector(".courses-intro");
-
-      const media =
-        section.querySelector(".course-media");
-
-      const image =
-        media.querySelector("img");
-
-      const content =
-        section.querySelector(".course-content");
-
-      const stats =
-        section.querySelectorAll(".course-stat");
-
-      const departmentCards =
-        section.querySelectorAll(
-          ".department-wrapper"
-        );
-
-      const curriculumItems =
-        section.querySelectorAll(
-          ".curriculum-item"
-        );
+      const counterCleanups = [];
 
       // ====================================
-      // SPLIT TEXT HEADING
+      // HEADING SPLIT TEXT
       // ====================================
 
-      const split = SplitText.create(heading, {
+      const headings = selectAll(
 
-        type: "words",
-
-        aria: "auto",
-
-      });
-
-      const headingTimeline = gsap.timeline({
-
-        scrollTrigger: {
-
-          trigger: heading,
-
-          start: "top 85%",
-
-          once: true,
-
-        },
-
-      });
-
-      headingTimeline.from(split.words, {
-
-        opacity: 0,
-
-        y: 65,
-
-        rotateX: -30,
-
-        stagger: 0.09,
-
-        duration: 1.1,
-
-        ease: "power4.out",
-
-      });
-
-      headingTimeline.from(intro, {
-
-        opacity: 0,
-
-        y: 25,
-
-        duration: 0.8,
-
-        ease: "power3.out",
-
-      }, "-=0.5");
-
-      // ====================================
-      // CINEMATIC IMAGE REVEAL
-      // ====================================
-
-      gsap.fromTo(
-
-        media,
-
-        {
-
-          clipPath:
-            "inset(0% 100% 0% 0% round 25px)",
-
-        },
-
-        {
-
-          clipPath:
-            "inset(0% 0% 0% 0% round 25px)",
-
-          duration: 1.5,
-
-          ease: "power4.inOut",
-
-          scrollTrigger: {
-
-            trigger: media,
-
-            start: "top 85%",
-
-            once: true,
-
-          },
-
-        }
+        ".courses-heading, " +
+        ".details-heading h2, " +
+        ".curriculum-heading h2, " +
+        ".departments-heading h2, " +
+        ".closing-content h2"
 
       );
 
-      // ====================================
-      // IMAGE PARALLAX
-      // ====================================
+      headings.forEach((heading) => {
 
-      gsap.fromTo(
+        const split = SplitText.create(
+          heading,
+          {
+            type: "words",
+            aria: "auto",
+          }
+        );
 
-        image,
+        splits.push(split);
 
-        {
-
-          yPercent: -5,
-
-        },
-
-        {
-
-          yPercent: 5,
-
-          ease: "none",
-
-          scrollTrigger: {
-
-            trigger: media,
-
-            start: "top bottom",
-
-            end: "bottom top",
-
-            scrub: 1.2,
-
-          },
-
-        }
-
-      );
-
-      // ====================================
-      // COURSE CONTENT REVEAL
-      // ====================================
-
-      gsap.from(
-
-        content.querySelectorAll(
-          ".course-eyebrow, h3, .course-description, .course-action"
-        ),
-
-        {
+        gsap.from(split.words, {
 
           opacity: 0,
 
-          y: 35,
+          y: 45,
 
-          stagger: 0.12,
+          rotationX: -25,
 
-          duration: 0.9,
+          duration: 0.95,
 
-          ease: "power3.out",
+          stagger: 0.065,
 
-          scrollTrigger: {
-
-            trigger: content,
-
-            start: "top 85%",
-
-            once: true,
-
-          },
-
-        }
-
-      );
-
-      // ====================================
-      // GLASS STAT CARDS
-      // ====================================
-
-      gsap.from(stats, {
-
-        opacity: 0,
-
-        y: 35,
-
-        stagger: 0.12,
-
-        duration: 0.8,
-
-        ease: "power3.out",
-
-        scrollTrigger: {
-
-          trigger: section.querySelector(
-            ".course-stats"
-          ),
-
-          start: "top 90%",
-
-          once: true,
-
-        },
-
-      });
-
-      // ====================================
-      // ANIMATED COUNTERS
-      // ====================================
-
-      const counterElements =
-        section.querySelectorAll("[data-count]");
-
-      counterElements.forEach((element) => {
-
-        const finalValue = Number(
-          element.dataset.count
-        );
-
-        const decimals = Number(
-          element.dataset.decimals || 0
-        );
-
-        if (!Number.isFinite(finalValue)) return;
-
-        const counter = {
-
-          value: 0,
-
-        };
-
-        gsap.to(counter, {
-
-          value: finalValue,
-
-          duration: 1.8,
-
-          ease: "power2.out",
+          ease: "premium",
 
           scrollTrigger: {
 
-            trigger: element,
+            trigger: heading,
 
-            start: "top 90%",
+            start: "top 87%",
 
             once: true,
-
-          },
-
-          onUpdate: () => {
-
-            element.textContent =
-              counter.value.toFixed(decimals);
-
-          },
-
-          onComplete: () => {
-
-            element.textContent =
-              finalValue.toFixed(decimals);
 
           },
 
@@ -650,67 +374,330 @@ export function initializeCourses(section) {
       });
 
       // ====================================
-      // CURRICULUM TIMELINE
+      // INTRO REVEAL
       // ====================================
 
-      const timelineLine =
-        section.querySelector(
-          ".curriculum-line-fill"
-        );
+      const intro = select(".courses-intro");
 
-      gsap.fromTo(
+      if (intro) {
 
-        timelineLine,
+        gsap.from(intro, {
 
-        {
+          autoAlpha: 0,
 
-          scaleY: 0,
+          y: 25,
 
-          transformOrigin: "top center",
+          duration: 0.85,
 
-        },
-
-        {
-
-          scaleY: 1,
-
-          ease: "none",
+          ease: "premium",
 
           scrollTrigger: {
 
-            trigger: section.querySelector(
-              ".curriculum-timeline"
-            ),
+            trigger: intro,
 
-            start: "top 80%",
+            start: "top 90%",
 
-            end: "bottom 65%",
-
-            scrub: 1,
+            once: true,
 
           },
 
-        }
+        });
 
-      );
+      }
 
-      curriculumItems.forEach((item) => {
+      // ====================================
+      // CINEMATIC IMAGE MASK
+      // ====================================
 
-        gsap.from(
+      const media = select(".course-media");
 
-          item.querySelector(
-            ".curriculum-content"
-          ),
+      const image = media?.querySelector("img");
+
+      if (media) {
+
+        gsap.fromTo(
+
+          media,
 
           {
+            clipPath:
+              "inset(0% 100% 0% 0% round 25px)",
+          },
 
-            opacity: 0,
+          {
+            clipPath:
+              "inset(0% 0% 0% 0% round 25px)",
 
-            x: 35,
+            duration: 1.4,
 
-            duration: 0.9,
+            ease: "cinematic",
 
-            ease: "power3.out",
+            scrollTrigger: {
+
+              trigger: media,
+
+              start: "top 85%",
+
+              once: true,
+
+            },
+
+          }
+
+        );
+
+      }
+
+      // ====================================
+      // IMAGE PARALLAX
+      // ====================================
+
+      if (image && media) {
+
+        gsap.fromTo(
+
+          image,
+
+          {
+            yPercent: -5,
+          },
+
+          {
+            yPercent: 5,
+
+            ease: "none",
+
+            scrollTrigger: {
+
+              trigger: media,
+
+              start: "top bottom",
+
+              end: "bottom top",
+
+              scrub: 1,
+
+            },
+
+          }
+
+        );
+
+      }
+
+      // ====================================
+      // COURSE CONTENT REVEAL
+      // ====================================
+
+      const content = select(".course-content");
+
+      if (content) {
+
+        const elements =
+          content.querySelectorAll(
+
+            ".course-eyebrow, h3, " +
+            ".course-description, .course-action"
+
+          );
+
+        if (elements.length) {
+
+          gsap.from(elements, {
+
+            autoAlpha: 0,
+
+            y: 30,
+
+            stagger: 0.1,
+
+            duration: 0.85,
+
+            ease: "premium",
+
+            scrollTrigger: {
+
+              trigger: content,
+
+              start: "top 85%",
+
+              once: true,
+
+            },
+
+          });
+
+        }
+
+      }
+
+      // ====================================
+      // STAT CARDS
+      // ====================================
+
+      const stats = selectAll(".course-stat");
+
+      const statsContainer =
+        select(".course-stats");
+
+      if (stats.length && statsContainer) {
+
+        gsap.from(stats, {
+
+          autoAlpha: 0,
+
+          y: 30,
+
+          scale: 0.97,
+
+          duration: 0.75,
+
+          stagger: 0.12,
+
+          ease: "premium",
+
+          scrollTrigger: {
+
+            trigger: statsContainer,
+
+            start: "top 90%",
+
+            once: true,
+
+          },
+
+        });
+
+      }
+
+      // ====================================
+      // ANIMATED COUNTERS
+      // ====================================
+
+      selectAll("[data-count]").forEach(
+        (element) => {
+
+          const finalValue =
+            Number(element.dataset.count);
+
+          const decimals = Math.min(
+            10,
+            Math.max(
+              0,
+              Number(element.dataset.decimals || 0)
+            )
+          );
+
+          if (!Number.isFinite(finalValue)) return;
+
+          const originalText =
+            element.textContent;
+
+          const counter = {
+            value: 0,
+          };
+
+          gsap.to(counter, {
+
+            value: finalValue,
+
+            duration: 1.6,
+
+            ease: "power2.out",
+
+            scrollTrigger: {
+
+              trigger: element,
+
+              start: "top 90%",
+
+              once: true,
+
+            },
+
+            onUpdate() {
+
+              element.textContent =
+                counter.value.toFixed(decimals);
+
+            },
+
+            onComplete() {
+
+              element.textContent =
+                finalValue.toFixed(decimals);
+
+            },
+
+          });
+
+          counterCleanups.push(() => {
+
+            element.textContent = originalText;
+
+          });
+
+        }
+      );
+
+      // ====================================
+      // CURRICULUM PROGRESS LINE
+      // ====================================
+
+      const curriculum =
+        select(".curriculum-timeline");
+
+      const timelineLine =
+        select(".curriculum-line-fill");
+
+      if (curriculum && timelineLine) {
+
+        gsap.fromTo(
+
+          timelineLine,
+
+          {
+            scaleY: 0,
+            transformOrigin: "top center",
+          },
+
+          {
+            scaleY: 1,
+
+            ease: "none",
+
+            scrollTrigger: {
+
+              trigger: curriculum,
+
+              start: "top 80%",
+
+              end: "bottom 65%",
+
+              scrub: 0.8,
+
+            },
+
+          }
+
+        );
+
+      }
+
+      // ====================================
+      // CURRICULUM CARDS
+      // ====================================
+
+      selectAll(".curriculum-item").forEach(
+        (item) => {
+
+          const card =
+            item.querySelector(".curriculum-content");
+
+          const marker =
+            item.querySelector(".curriculum-marker");
+
+          const timeline = gsap.timeline({
 
             scrollTrigger: {
 
@@ -722,33 +709,65 @@ export function initializeCourses(section) {
 
             },
 
+          });
+
+          if (marker) {
+
+            timeline.from(marker, {
+
+              scale: 0.7,
+
+              opacity: 0,
+
+              duration: 0.6,
+
+              ease: "back.out(1.4)",
+
+            });
+
           }
 
-        );
+          if (card) {
 
-      });
+            timeline.from(card, {
+
+              autoAlpha: 0,
+
+              x: 25,
+
+              duration: 0.85,
+
+              ease: "premium",
+
+            }, 0.1);
+
+          }
+
+        }
+      );
 
       // ====================================
-      // DEPARTMENT CARDS
+      // DEPARTMENT GALLERY REVEAL
       // ====================================
 
-      departmentCards.forEach((card) => {
+      const departmentGrid =
+        select(".departments-grid");
 
-        gsap.from(card, {
+      if (departmentGrid) {
+
+        gsap.from(departmentGrid, {
 
           opacity: 0,
 
-          y: 50,
-
-          scale: 0.96,
+          y: 30,
 
           duration: 0.9,
 
-          ease: "power3.out",
+          ease: "premium",
 
           scrollTrigger: {
 
-            trigger: card,
+            trigger: departmentGrid,
 
             start: "top 90%",
 
@@ -758,20 +777,59 @@ export function initializeCourses(section) {
 
         });
 
-      });
+      }
+
+      // ====================================
+      // DRAW SVG MEDICAL SYMBOL
+      // ====================================
+
+      const closing = select(".courses-closing");
+
+      const shapes = selectAll(
+
+        ".closing-decoration circle, " +
+        ".closing-decoration path"
+
+      );
+
+      if (closing && shapes.length) {
+
+        gsap.from(shapes, {
+
+          drawSVG: "0%",
+
+          duration: 1.5,
+
+          stagger: 0.18,
+
+          ease: "power2.inOut",
+
+          scrollTrigger: {
+
+            trigger: closing,
+
+            start: "top 85%",
+
+            once: true,
+
+          },
+
+        });
+
+      }
+
+      // ====================================
+      // SCROLL CLEANUP
+      // ====================================
 
       return () => {
 
-        split.revert();
+        splits.forEach((split) => {
+          split.revert();
+        });
 
-        counterElements.forEach((element) => {
-
-          element.textContent = Number(
-            element.dataset.count
-          ).toFixed(
-            Number(element.dataset.decimals || 0)
-          );
-
+        counterCleanups.forEach((cleanup) => {
+          cleanup();
         });
 
       };
@@ -781,176 +839,446 @@ export function initializeCourses(section) {
   );
 
   // ========================================
-  // DEPARTMENT CARD MOUSE TILT
+  // DESKTOP DRAGGABLE DEPARTMENTS
   // ========================================
 
   mm.add(
 
-    "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
+    "(min-width: 901px)",
 
     () => {
 
-      const cards =
-        section.querySelectorAll(
-          ".department-card"
+      const viewport =
+        select(".department-viewport");
+
+      const controls =
+        select(".department-controls");
+
+      const previousButton =
+        select("[data-department-prev]");
+
+      const nextButton =
+        select("[data-department-next]");
+
+      if (
+        !viewport ||
+        !controls ||
+        !previousButton ||
+        !nextButton
+      ) {
+        return;
+      }
+
+      viewport.classList.add("gallery-enabled");
+
+      controls.hidden = false;
+
+      let drag = null;
+
+      let scrollTween = null;
+
+      // ====================================
+      // UPDATE GALLERY BUTTONS
+      // ====================================
+
+      function updateButtons() {
+
+        const maxScroll =
+          viewport.scrollWidth -
+          viewport.clientWidth;
+
+        previousButton.disabled =
+          viewport.scrollLeft <= 1;
+
+        nextButton.disabled =
+          viewport.scrollLeft >= maxScroll - 1;
+
+      }
+
+      // ====================================
+      // BUTTON SCROLL
+      // ====================================
+
+      function moveGallery(direction) {
+
+        scrollTween?.kill();
+
+        drag?.tween?.kill();
+
+        const card = viewport.querySelector(
+          ".department-wrapper"
         );
 
-      const tiltCleanups = [];
+        const distance =
+          (card?.offsetWidth ||
+            viewport.clientWidth) + 22;
 
-      cards.forEach((card) => {
+        const maxScroll = Math.max(
+          0,
+          viewport.scrollWidth -
+          viewport.clientWidth
+        );
 
-        const wrapper = card.parentElement;
+        const target = gsap.utils.clamp(
 
-        const rotateX = gsap.quickTo(
+          0,
 
-          card,
+          maxScroll,
 
-          "rotationX",
-
-          {
-
-            duration: 0.5,
-
-            ease: "power3.out",
-
-          }
+          viewport.scrollLeft +
+            direction * distance
 
         );
 
-        const rotateY = gsap.quickTo(
+        if (reducedMotion.matches) {
 
-          card,
+          viewport.scrollLeft = target;
 
-          "rotationY",
-
-          {
-
-            duration: 0.5,
-
-            ease: "power3.out",
-
-          }
-
-        );
-
-        function handleMove(event) {
-
-          const rect =
-            wrapper.getBoundingClientRect();
-
-          const x =
-            (event.clientX - rect.left) /
-            rect.width;
-
-          const y =
-            (event.clientY - rect.top) /
-            rect.height;
-
-          rotateX((0.5 - y) * 8);
-
-          rotateY((x - 0.5) * 8);
-
-          card.style.setProperty(
-
-            "--mouse-x",
-
-            `${x * 100}%`
-
-          );
-
-          card.style.setProperty(
-
-            "--mouse-y",
-
-            `${y * 100}%`
-
-          );
-
-          card.style.setProperty(
-
-            "--glow-opacity",
-
-            "1"
-
-          );
+          return;
 
         }
 
-        function handleLeave() {
+        scrollTween = gsap.to(viewport, {
 
-          rotateX(0);
+          scrollLeft: target,
 
-          rotateY(0);
+          duration: 0.65,
 
-          card.style.setProperty(
+          ease: "premium",
 
-            "--glow-opacity",
+          overwrite: "auto",
 
-            "0"
-
-          );
-
-        }
-
-        wrapper.addEventListener(
-
-          "pointermove",
-
-          handleMove
-
-        );
-
-        wrapper.addEventListener(
-
-          "pointerleave",
-
-          handleLeave
-
-        );
-
-        tiltCleanups.push(() => {
-
-          wrapper.removeEventListener(
-
-            "pointermove",
-
-            handleMove
-
-          );
-
-          wrapper.removeEventListener(
-
-            "pointerleave",
-
-            handleLeave
-
-          );
-
-          rotateX.tween.kill();
-
-          rotateY.tween.kill();
-
-          gsap.set(card, {
-
-            clearProps: "transform",
-
-          });
-
-          card.style.removeProperty("--mouse-x");
-
-          card.style.removeProperty("--mouse-y");
-
-          card.style.removeProperty("--glow-opacity");
+          onUpdate: updateButtons,
 
         });
 
-      });
+      }
+
+      const previous = () => moveGallery(-1);
+
+      const next = () => moveGallery(1);
+
+      previousButton.addEventListener(
+        "click",
+        previous
+      );
+
+      nextButton.addEventListener(
+        "click",
+        next
+      );
+
+      viewport.addEventListener(
+        "scroll",
+        updateButtons,
+        { passive: true }
+      );
+
+      const observer =
+        typeof ResizeObserver !== "undefined"
+          ? new ResizeObserver(updateButtons)
+          : null;
+
+      observer?.observe(viewport);
+
+      // ====================================
+      // DRAGGABLE + INERTIA
+      // ====================================
+
+      const dragMedia = gsap.matchMedia();
+
+      dragMedia.add(
+
+        "(hover: hover) and (pointer: fine) " +
+        "and (prefers-reduced-motion: no-preference)",
+
+        () => {
+
+          drag = Draggable.create(viewport, {
+
+            type: "scrollLeft",
+
+            inertia: true,
+
+            allowNativeTouchScrolling: true,
+
+            dragResistance: 0.08,
+
+            edgeResistance: 0.9,
+
+            onPress() {
+
+              scrollTween?.kill();
+
+            },
+
+            onDragStart() {
+
+              section.classList.add(
+                "department-dragging"
+              );
+
+            },
+
+            onDragEnd() {
+
+              section.classList.remove(
+                "department-dragging"
+              );
+
+            },
+
+            onThrowUpdate: updateButtons,
+
+          })[0];
+
+          return () => {
+
+            drag?.tween?.kill();
+
+            drag?.kill();
+
+            drag = null;
+
+            section.classList.remove(
+              "department-dragging"
+            );
+
+          };
+
+        }
+
+      );
+
+      updateButtons();
+
+      requestScrollRefresh();
+
+      // ====================================
+      // GALLERY CLEANUP
+      // ====================================
 
       return () => {
 
-        tiltCleanups.forEach(
-          (cleanup) => cleanup()
+        dragMedia.revert();
+
+        scrollTween?.kill();
+
+        observer?.disconnect();
+
+        previousButton.removeEventListener(
+          "click",
+          previous
         );
+
+        nextButton.removeEventListener(
+          "click",
+          next
+        );
+
+        viewport.removeEventListener(
+          "scroll",
+          updateButtons
+        );
+
+        viewport.scrollLeft = 0;
+
+        viewport.classList.remove(
+          "gallery-enabled"
+        );
+
+        controls.hidden = true;
+
+        if (!disposed) {
+          requestScrollRefresh();
+        }
+
+      };
+
+    }
+
+  );
+
+  // ========================================
+  // INTERACTIVE DEPARTMENT CARD TILT
+  // ========================================
+
+  mm.add(
+
+    "(hover: hover) and (pointer: fine) " +
+    "and (prefers-reduced-motion: no-preference)",
+
+    () => {
+
+      const tiltCleanups = [];
+
+      selectAll(".department-card").forEach(
+        (card) => {
+
+          const wrapper = card.parentElement;
+
+          if (!wrapper) return;
+
+          const rotateX = gsap.quickTo(
+
+            card,
+
+            "rotationX",
+
+            {
+              duration: 0.45,
+              ease: "power3.out",
+            }
+
+          );
+
+          const rotateY = gsap.quickTo(
+
+            card,
+
+            "rotationY",
+
+            {
+              duration: 0.45,
+              ease: "power3.out",
+            }
+
+          );
+
+          function handleLeave() {
+
+            rotateX(0);
+
+            rotateY(0);
+
+            card.style.setProperty(
+              "--glow-opacity",
+              "0"
+            );
+
+          }
+
+          function handleMove(event) {
+
+            if (
+              section.classList.contains(
+                "department-dragging"
+              ) ||
+              event.buttons
+            ) {
+
+              handleLeave();
+
+              return;
+
+            }
+
+            const rect =
+              wrapper.getBoundingClientRect();
+
+            if (!rect.width || !rect.height) return;
+
+            const x = gsap.utils.clamp(
+
+              0,
+
+              1,
+
+              (event.clientX - rect.left) /
+                rect.width
+
+            );
+
+            const y = gsap.utils.clamp(
+
+              0,
+
+              1,
+
+              (event.clientY - rect.top) /
+                rect.height
+
+            );
+
+            rotateX((0.5 - y) * 7);
+
+            rotateY((x - 0.5) * 7);
+
+            card.style.setProperty(
+              "--mouse-x",
+              `${x * 100}%`
+            );
+
+            card.style.setProperty(
+              "--mouse-y",
+              `${y * 100}%`
+            );
+
+            card.style.setProperty(
+              "--glow-opacity",
+              "1"
+            );
+
+          }
+
+          wrapper.addEventListener(
+            "pointermove",
+            handleMove
+          );
+
+          wrapper.addEventListener(
+            "pointerleave",
+            handleLeave
+          );
+
+          wrapper.addEventListener(
+            "pointerdown",
+            handleLeave
+          );
+
+          tiltCleanups.push(() => {
+
+            wrapper.removeEventListener(
+              "pointermove",
+              handleMove
+            );
+
+            wrapper.removeEventListener(
+              "pointerleave",
+              handleLeave
+            );
+
+            wrapper.removeEventListener(
+              "pointerdown",
+              handleLeave
+            );
+
+            rotateX.tween.kill();
+
+            rotateY.tween.kill();
+
+            gsap.set(card, {
+              clearProps: "transform",
+            });
+
+            card.style.removeProperty("--mouse-x");
+
+            card.style.removeProperty("--mouse-y");
+
+            card.style.removeProperty(
+              "--glow-opacity"
+            );
+
+          });
+
+        }
+      );
+
+      return () => {
+
+        tiltCleanups.forEach((cleanup) => {
+          cleanup();
+        });
 
       };
 
@@ -962,11 +1290,11 @@ export function initializeCourses(section) {
   // FINAL CLEANUP
   // ========================================
 
-  return () => {
+  function cleanup() {
+
+    if (disposed) return;
 
     disposed = true;
-
-    cancelAnimationFrame(refreshFrame);
 
     indicatorAnimation?.kill();
 
@@ -974,12 +1302,30 @@ export function initializeCourses(section) {
 
     resizeObserver?.disconnect();
 
-    cleanups.forEach(
-      (cleanup) => cleanup()
-    );
+    cleanups.forEach((destroy) => {
+      destroy();
+    });
 
     mm.revert();
 
-  };
+    activeSections.delete(section);
+
+  }
+
+  activeSections.set(section, cleanup);
+
+  requestScrollRefresh();
+
+  if (import.meta.env.DEV) {
+
+    console.log(
+      "ROYAL SAPPHIRE COURSES READY"
+    );
+
+  }
+
+  return cleanup;
 
 }
+
+export default initializeCourses;

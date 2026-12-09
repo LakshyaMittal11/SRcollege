@@ -1,40 +1,139 @@
-@import "@fontsource-variable/piazzolla";
-@import "@fontsource-variable/urbanist";
+/* ==========================================
+   FONT IMPORTS
+========================================== */
 
-/* =========================================
-   DESIGN TOKENS
-========================================= */
+@import "@fontsource-variable/bodoni-moda";
+@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/space-grotesk";
+
+/* ==========================================
+   ROYAL SAPPHIRE & PEARL — DESIGN TOKENS
+========================================== */
 
 :root {
-  /* Colors */
-  --color-primary: #651e32;
-  --color-primary-light: #85364b;
-  --color-cream: #f8e9d2;
-  --color-accent: #c49a80;
-  --color-dark: #291019;
+  /* PRIMARY COLORS */
 
+  --color-primary: #10154f;
+  --color-primary-light: #2834a0;
+  --color-primary-dark: #080b30;
+
+  /* SECONDARY COLORS */
+
+  --color-sapphire: #2834a0;
+  --color-periwinkle: #737fe0;
+  --color-lavender: #d6d9f4;
+  --color-pearl: #fcf9f3;
+
+  /* BACKGROUND COLORS */
+
+  --color-cream: #fcf9f3;
   --color-white: #ffffff;
-  --color-text: #291019;
-  --color-muted: #806b70;
-  --color-border: rgba(101, 30, 50, 0.15);
+  --color-dark: #080b30;
+  --color-background: #fcf9f3;
 
-  /* Typography */
-  --font-heading: "Piazzolla Variable", serif;
-  --font-body: "Urbanist Variable", sans-serif;
+  /* TEXT COLORS */
 
-  /* Layout */
+  --color-text: #10154f;
+  --color-muted: #626781;
+  --color-accent: #737fe0;
+  --color-accent-light: #aab5ff;
+
+  /* BORDERS */
+
+  --color-border: rgba(16, 21, 79, 0.15);
+
+  --border-light: rgba(16, 21, 79, 0.12);
+  --border-dark: rgba(214, 217, 244, 0.18);
+
+  /* TYPOGRAPHY */
+
+  --font-heading: "Bodoni Moda Variable", Georgia, serif;
+
+  --font-body: "Manrope Variable", sans-serif;
+
+  --font-display: "Space Grotesk Variable", sans-serif;
+
+  /* LAYOUT */
+
   --container-width: 1440px;
+
   --section-padding: clamp(60px, 9vw, 140px);
+
   --page-padding: clamp(20px, 5vw, 80px);
 
-  /* Transitions */
+  /* PREMIUM GRADIENTS */
+
+  --gradient-sapphire: linear-gradient(
+    135deg,
+    #080b30 0%,
+    #10154f 45%,
+    #2834a0 100%
+  );
+
+  --gradient-pearl: linear-gradient(
+    135deg,
+    #fcf9f3 0%,
+    #ffffff 50%,
+    #d6d9f4 100%
+  );
+
+  --gradient-glow: radial-gradient(
+    ellipse at 75% 40%,
+    rgba(115, 127, 224, 0.35),
+    transparent 65%
+  );
+
+  --gradient-metallic: linear-gradient(
+    110deg,
+    #737fe0 0%,
+    #d6d9f4 35%,
+    #ffffff 50%,
+    #aab5ff 100%
+  );
+
+  /* SHADOWS */
+
+  --shadow-soft:
+    0 12px 40px rgba(16, 21, 79, 0.08);
+
+  --shadow-premium:
+    0 24px 80px rgba(8, 11, 48, 0.18);
+
+  --shadow-glow:
+    0 0 60px rgba(115, 127, 224, 0.2);
+
+  /* TRANSITIONS */
+
   --transition-fast: 0.25s ease;
   --transition-normal: 0.5s ease;
+
+  /* ANIMATION EASING */
+
+  --ease-premium: cubic-bezier(
+    0.22, 1, 0.36, 1
+  );
+
+  --ease-cinematic: cubic-bezier(
+    0.76, 0, 0.24, 1
+  );
+
+  --ease-luxury: cubic-bezier(
+    0.65, 0, 0.35, 1
+  );
+
+  /* Z-INDEX SYSTEM */
+
+  --z-base: 1;
+  --z-overlay: 10;
+  --z-navbar: 100;
+  --z-menu: 200;
+  --z-cursor: 900;
+  --z-preloader: 1000;
 }
 
-/* =========================================
-   RESET
-========================================= */
+/* ==========================================
+   GLOBAL RESET
+========================================== */
 
 *,
 *::before,
@@ -47,15 +146,33 @@
   padding: 0;
 }
 
+/* ==========================================
+   HTML
+========================================== */
+
 html {
   width: 100%;
+  scroll-behavior: auto;
 }
+
+html.menu-open,
+html.is-loading {
+  overflow: hidden;
+}
+
+#navigation-menu {
+  overscroll-behavior: contain;
+}
+
+/* ==========================================
+   BODY
+========================================== */
 
 body {
   width: 100%;
   min-height: 100vh;
 
-  background: var(--color-cream);
+  background-color: var(--color-background);
   color: var(--color-text);
 
   font-family: var(--font-body);
@@ -67,9 +184,9 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* =========================================
+/* ==========================================
    TYPOGRAPHY
-========================================= */
+========================================== */
 
 h1,
 h2,
@@ -106,6 +223,10 @@ a {
   text-decoration: none;
 }
 
+/* ==========================================
+   FORM ELEMENTS
+========================================== */
+
 button,
 input,
 textarea,
@@ -118,14 +239,17 @@ button {
 }
 
 button:focus-visible,
-a:focus-visible {
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 5px;
 }
 
-/* =========================================
-   MEDIA
-========================================= */
+/* ==========================================
+   MEDIA ELEMENTS
+========================================== */
 
 img,
 video {
@@ -137,13 +261,14 @@ canvas {
   display: block;
 }
 
-/* =========================================
-   REUSABLE CLASSES
-========================================= */
+/* ==========================================
+   REUSABLE LAYOUT CLASSES
+========================================== */
 
 .container {
   width: 100%;
   max-width: var(--container-width);
+
   margin-inline: auto;
   padding-inline: var(--page-padding);
 }
@@ -152,10 +277,16 @@ canvas {
   padding-block: var(--section-padding);
 }
 
+/* ==========================================
+   REUSABLE TYPOGRAPHY
+========================================== */
+
 .eyebrow {
-  font-family: var(--font-body);
+  font-family: var(--font-display);
+
   font-size: 12px;
   font-weight: 700;
+
   letter-spacing: 0.18em;
   text-transform: uppercase;
 }
@@ -164,25 +295,401 @@ canvas {
   color: var(--color-accent);
 }
 
-/* =========================================
-   TEXT SELECTION
-========================================= */
-
-::selection {
-  background: var(--color-primary);
-  color: var(--color-cream);
+.display-text {
+  font-family: var(--font-display);
+  letter-spacing: -0.045em;
 }
 
-/* =========================================
-   ACCESSIBILITY
-========================================= */
+.editorial-heading {
+  font-family: var(--font-heading);
+
+  font-size: clamp(3rem, 7vw, 8rem);
+  font-weight: 500;
+  line-height: 0.98;
+
+  letter-spacing: -0.045em;
+}
+
+.section-label {
+  font-family: var(--font-display);
+
+  font-size: 0.72rem;
+  font-weight: 600;
+
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* ==========================================
+   SECTION THEMES
+========================================== */
+
+.theme-sapphire {
+  background: var(--gradient-sapphire);
+  color: var(--color-pearl);
+}
+
+.theme-royal {
+  background: var(--color-sapphire);
+  color: var(--color-pearl);
+}
+
+.theme-pearl {
+  background: var(--color-pearl);
+  color: var(--color-primary);
+}
+
+.theme-lavender {
+  background: var(--color-lavender);
+  color: var(--color-primary);
+}
+
+.theme-dark {
+  background: var(--color-dark);
+  color: var(--color-pearl);
+}
+
+/* ==========================================
+   METALLIC TEXT EFFECT
+========================================== */
+
+.metallic-text {
+  background: var(--gradient-metallic);
+
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* ==========================================
+   PREMIUM GLASS EFFECT
+========================================== */
+
+.premium-glass {
+  background: rgba(255, 255, 255, 0.07);
+
+  border: 1px solid rgba(214, 217, 244, 0.2);
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  box-shadow: var(--shadow-soft);
+}
+
+/* ==========================================
+   IMAGE REVEAL
+========================================== */
+
+.image-reveal {
+  position: relative;
+
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.image-reveal img,
+.image-reveal video {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+/* ==========================================
+   TEXT REVEAL MASK
+========================================== */
+
+.text-reveal-mask {
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+/* ==========================================
+   PREMIUM BUTTON
+========================================== */
+
+.premium-button {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  min-height: 54px;
+  padding: 16px 30px;
+
+  border: 1px solid transparent;
+  border-radius: 100px;
+
+  background: var(--color-primary);
+  color: var(--color-pearl);
+
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 500;
+
+  text-decoration: none;
+
+  cursor: pointer;
+
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.premium-button-light {
+  background: var(--color-pearl);
+  color: var(--color-primary);
+}
+
+.premium-button-outline {
+  background: transparent;
+  color: inherit;
+  border-color: currentColor;
+}
+
+.premium-button:focus-visible {
+  outline: 2px solid var(--color-periwinkle);
+  outline-offset: 5px;
+}
+
+/* ==========================================
+   CINEMATIC GLOW
+========================================== */
+
+.cinematic-glow {
+  position: absolute;
+  inset: 0;
+
+  background: var(--gradient-glow);
+
+  pointer-events: none;
+}
+
+/* ==========================================
+   DECORATIVE CHAPTER NUMBERS
+========================================== */
+
+.chapter-number {
+  font-family: var(--font-display);
+
+  font-size: clamp(8rem, 22vw, 25rem);
+  font-weight: 500;
+
+  line-height: 0.85;
+  letter-spacing: -0.08em;
+
+  opacity: 0.06;
+
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ==========================================
+   ACCESSIBILITY — SCREEN READER
+========================================== */
+
+.sr-only {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  padding: 0;
+  margin: -1px;
+
+  overflow: hidden;
+
+  clip-path: inset(50%);
+
+  white-space: nowrap;
+
+  border: 0;
+}
+
+/* ==========================================
+   TEXT SELECTION
+========================================== */
+
+::selection {
+  background: var(--color-sapphire);
+  color: var(--color-pearl);
+}
+
+/* ==========================================
+   CUSTOM SCROLLBAR
+========================================== */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-pearl);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-sapphire);
+  border-radius: 10px;
+}
+
+/* ==========================================
+   TABLET RESPONSIVE
+========================================== */
+
+@media (max-width: 900px) {
+  :root {
+    --section-padding: clamp(50px, 8vw, 90px);
+    --page-padding: 30px;
+  }
+
+  .editorial-heading {
+    font-size: clamp(2.8rem, 8vw, 5rem);
+  }
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 480px) {
+  :root {
+    --section-padding: 50px;
+    --page-padding: 20px;
+  }
+
+  h1 {
+    font-size: clamp(36px, 10vw, 48px);
+  }
+
+  h2 {
+    font-size: clamp(30px, 8vw, 40px);
+  }
+
+  .editorial-heading {
+    font-size: clamp(2.4rem, 10vw, 3.5rem);
+  }
+
+  .premium-button {
+    min-height: 48px;
+    padding: 13px 22px;
+  }
+
+  .premium-glass {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION SUPPORT
+========================================== */
 
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     scroll-behavior: auto !important;
+
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+
+  .premium-button {
+    transition: none !important;
+  }
+}
+
+/* ==========================================
+   FULL WIDTH MEDICAL EXPERIENCE
+========================================== */
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+/* ==========================================
+   GLOBAL CONTENT WIDTH
+========================================== */
+
+main {
+  width: 100%;
+  max-width: none;
+}
+
+/* ==========================================
+   RESPONSIVE WIDESCREEN LAYOUT
+========================================== */
+
+@media (min-width: 1441px) {
+
+  :root {
+
+    --container-width: 1760px;
+
+    --page-padding:
+      clamp(65px, 5vw, 110px);
+
+  }
+
+}
+
+/* ==========================================
+   MEDICAL ENVIRONMENT LAYER
+========================================== */
+
+:root {
+  --z-environment: 50;
+}
+
+#medical-environment {
+  z-index: var(--z-environment);
+}
+
+/* ==========================================
+   HIDE ENVIRONMENT DURING PRELOADER
+========================================== */
+
+html.is-loading #medical-environment {
+  visibility: hidden;
+}
+
+/* ==========================================
+   HIDE ENVIRONMENT WHEN MENU IS OPEN
+========================================== */
+
+html.menu-open #medical-environment {
+  visibility: hidden;
+}
+
+/* ==========================================
+   MOBILE PERFORMANCE
+========================================== */
+
+@media (max-width: 900px) {
+
+  #medical-environment {
+    display: none;
+  }
+
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  #medical-environment {
+    display: none;
+  }
+
 }

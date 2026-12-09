@@ -1,232 +1,295 @@
-import gsap from "gsap";
-
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { SplitText } from "gsap/SplitText";
-
-gsap.registerPlugin(
+import {
+  gsap,
   ScrollTrigger,
-  SplitText
-);
+  SplitText,
+  Flip,
+  DrawSVGPlugin,
+} from "./gsap.js";
+
+import {
+  requestScrollRefresh,
+} from "./scrollTriggerManager.js";
+
+const activeSections = new WeakMap();
+
+// ==========================================
+// ABOUT ANIMATION
+// ==========================================
 
 export function initializeAbout(section) {
 
   if (!section) return () => {};
 
+  if (activeSections.has(section)) {
+    return activeSections.get(section);
+  }
+
   const mm = gsap.matchMedia();
 
+  let disposed = false;
+
+  let expanded = false;
+
+  let flipAnimation = null;
+
   // ========================================
-  // SCROLL ANIMATIONS
+  // DOM ELEMENTS
+  // ========================================
+
+  const heading =
+    section.querySelector(".about-heading");
+
+  const intro =
+    section.querySelector(".about-intro");
+
+  const media =
+    section.querySelector(".about-media");
+
+  const image =
+    media?.querySelector("img");
+
+  const layout =
+    section.querySelector(".about-layout");
+
+  const content =
+    section.querySelector(".about-content");
+
+  const glass =
+    section.querySelector(".campus-glass");
+
+  const points =
+    section.querySelectorAll(".about-point");
+
+  const cards =
+    section.querySelectorAll(".highlight-wrapper");
+
+  const orb =
+    section.querySelector(".about-orb");
+
+  const highlightsHeading =
+    section.querySelector(".highlights-heading h2");
+
+  const closing =
+    section.querySelector(".about-closing");
+
+  const expandButton =
+    section.querySelector(".campus-expand");
+
+  const expandLabel =
+    expandButton?.querySelector(".expand-label");
+
+  // ========================================
+  // MAIN SCROLL ANIMATIONS
   // ========================================
 
   mm.add(
     "(prefers-reduced-motion: no-preference)",
     () => {
 
-      const heading =
-        section.querySelector(".about-heading");
-
-      const intro =
-        section.querySelector(".about-intro");
-
-      const media =
-        section.querySelector(".about-media");
-
-      const image =
-        media.querySelector("img");
-
-      const content =
-        section.querySelector(".about-content");
-
-      const points =
-        section.querySelectorAll(".about-point");
-
-      const cards =
-        section.querySelectorAll(".highlight-wrapper");
-
-      const orb =
-        section.querySelector(".about-orb");
+      const splits = [];
 
       // ====================================
-      // SPLIT TEXT
+      // HEADING SPLIT TEXT
       // ====================================
 
-      const split = SplitText.create(heading, {
+      if (heading) {
 
-        type: "words",
+        const split = SplitText.create(heading, {
+          type: "words",
+          aria: "auto",
+        });
 
-        aria: "auto",
+        splits.push(split);
 
-      });
-
-      const headingTimeline = gsap.timeline({
-
-        scrollTrigger: {
-
-          trigger: heading,
-
-          start: "top 85%",
-
-          once: true,
-
-        },
-
-      });
-
-      headingTimeline.from(split.words, {
-
-        opacity: 0,
-
-        y: 65,
-
-        rotateX: -35,
-
-        stagger: 0.09,
-
-        duration: 1.1,
-
-        ease: "power4.out",
-
-      });
-
-      headingTimeline.from(intro, {
-
-        opacity: 0,
-
-        y: 25,
-
-        duration: 0.8,
-
-        ease: "power3.out",
-
-      }, "-=0.5");
-
-      // ====================================
-      // CINEMATIC IMAGE MASKING
-      // ====================================
-
-      gsap.fromTo(
-
-        media,
-
-        {
-          clipPath:
-            "inset(0% 100% 0% 0% round 25px)",
-        },
-
-        {
-
-          clipPath:
-            "inset(0% 0% 0% 0% round 25px)",
-
-          duration: 1.5,
-
-          ease: "power4.inOut",
+        const headingTimeline = gsap.timeline({
 
           scrollTrigger: {
 
-            trigger: media,
+            id: "about-heading",
 
-            start: "top 85%",
+            trigger: heading,
+
+            start: "top 88%",
 
             once: true,
 
           },
 
+        });
+
+        headingTimeline.from(split.words, {
+
+          autoAlpha: 0,
+
+          y: 60,
+
+          rotationX: -35,
+
+          transformOrigin: "50% 100%",
+
+          stagger: 0.075,
+
+          duration: 1.1,
+
+          ease: "premium",
+
+        });
+
+        if (intro) {
+
+          headingTimeline.from(intro, {
+
+            autoAlpha: 0,
+
+            y: 25,
+
+            duration: 0.8,
+
+            ease: "power3.out",
+
+          }, "-=0.5");
+
         }
 
-      );
+      }
 
       // ====================================
-      // IMAGE PARALLAX
+      // CINEMATIC CAMPUS IMAGE REVEAL
       // ====================================
 
-      gsap.fromTo(
+      if (media && image) {
 
-        image,
-
-        {
-          yPercent: -5,
-        },
-
-        {
-
-          yPercent: 5,
-
-          ease: "none",
+        const mediaTimeline = gsap.timeline({
 
           scrollTrigger: {
 
+            id: "about-campus-reveal",
+
             trigger: media,
 
-            start: "top bottom",
+            start: "top 88%",
 
-            end: "bottom top",
-
-            scrub: 1.2,
+            once: true,
 
           },
 
+        });
+
+        mediaTimeline.fromTo(
+
+          media,
+
+          {
+            clipPath: "inset(0% 100% 0% 0%)",
+          },
+
+          {
+            clipPath: "inset(0% 0% 0% 0%)",
+
+            duration: 1.5,
+
+            ease: "cinematic",
+          }
+
+        );
+
+        mediaTimeline.from(
+
+          image,
+
+          {
+            scale: 1.16,
+
+            duration: 1.8,
+
+            ease: "power3.out",
+          },
+
+          0
+
+        );
+
+        if (glass) {
+
+          mediaTimeline.from(
+
+            glass,
+
+            {
+              autoAlpha: 0,
+
+              y: 35,
+
+              duration: 0.9,
+
+              ease: "premium",
+            },
+
+            0.85
+
+          );
+
         }
 
-      );
+      }
 
       // ====================================
       // CONTENT REVEAL
       // ====================================
 
-      gsap.from(
+      if (content) {
 
-        content.querySelectorAll(
-          ".eyebrow, h3, p"
-        ),
+        gsap.from(
 
-        {
+          content.querySelectorAll(
+            ":scope > .eyebrow, :scope > h3, :scope > p"
+          ),
 
-          opacity: 0,
+          {
 
-          y: 35,
+            autoAlpha: 0,
 
-          stagger: 0.12,
+            y: 30,
 
-          duration: 0.9,
+            stagger: 0.12,
 
-          ease: "power3.out",
+            duration: 0.9,
 
-          scrollTrigger: {
+            ease: "premium",
 
-            trigger: content,
+            scrollTrigger: {
 
-            start: "top 85%",
+              id: "about-content",
 
-            once: true,
+              trigger: content,
 
-          },
+              start: "top 88%",
 
-        }
+              once: true,
 
-      );
+            },
+
+          }
+
+        );
+
+      }
 
       // ====================================
       // INFORMATION POINTS
       // ====================================
 
-      points.forEach((point) => {
+      points.forEach((point, index) => {
 
-        gsap.from(point, {
-
-          opacity: 0,
-
-          x: 25,
-
-          duration: 0.8,
-
-          ease: "power3.out",
+        const timeline = gsap.timeline({
 
           scrollTrigger: {
 
+            id: `about-point-${index}`,
+
             trigger: point,
 
-            start: "top 90%",
+            start: "top 92%",
 
             once: true,
 
@@ -234,29 +297,173 @@ export function initializeAbout(section) {
 
         });
 
+        timeline.from(point, {
+
+          autoAlpha: 0,
+
+          x: 20,
+
+          duration: 0.75,
+
+          ease: "power3.out",
+
+        });
+
+        const number =
+          point.querySelector(".point-number");
+
+        if (number) {
+
+          timeline.from(number, {
+
+            scale: 0.75,
+
+            duration: 0.6,
+
+            ease: "back.out(1.4)",
+
+          }, 0);
+
+        }
+
       });
 
       // ====================================
-      // GLASS CARDS
+      // HIGHLIGHTS HEADING
       // ====================================
 
-      cards.forEach((card) => {
+      if (highlightsHeading) {
 
-        gsap.from(card, {
+        const split = SplitText.create(
+          highlightsHeading,
+          {
+            type: "words",
+            aria: "auto",
+          }
+        );
 
-          opacity: 0,
+        splits.push(split);
 
-          y: 45,
+        gsap.from(split.words, {
+
+          autoAlpha: 0,
+
+          y: 35,
+
+          duration: 0.85,
+
+          stagger: 0.065,
+
+          ease: "premium",
+
+          scrollTrigger: {
+
+            id: "about-highlights-heading",
+
+            trigger: highlightsHeading,
+
+            start: "top 88%",
+
+            once: true,
+
+          },
+
+        });
+
+      }
+
+      // ====================================
+      // CARD REVEAL + DRAW SVG
+      // ====================================
+
+      cards.forEach((wrapper, index) => {
+
+        const paths = wrapper.querySelectorAll(
+          ".highlight-icon svg path, .highlight-icon svg rect"
+        );
+
+        const timeline = gsap.timeline({
+
+          scrollTrigger: {
+
+            id: `about-highlight-${index}`,
+
+            trigger: wrapper,
+
+            start: "top 92%",
+
+            once: true,
+
+          },
+
+        });
+
+        timeline.from(wrapper, {
+
+          autoAlpha: 0,
+
+          y: 40,
 
           scale: 0.96,
 
           duration: 0.9,
 
-          ease: "power3.out",
+          delay: (index % 4) * 0.08,
+
+          ease: "premium",
+
+        });
+
+        if (paths.length) {
+
+          timeline.from(paths, {
+
+            drawSVG: "0%",
+
+            duration: 1,
+
+            stagger: 0.08,
+
+            ease: "power2.inOut",
+
+          }, "-=0.5");
+
+        }
+
+        const line =
+          wrapper.querySelector(".highlight-line");
+
+        if (line) {
+
+          timeline.from(line, {
+
+            scaleX: 0,
+
+            transformOrigin: "left center",
+
+            duration: 0.7,
+
+            ease: "power3.out",
+
+          }, "-=0.5");
+
+        }
+
+      });
+
+      // ====================================
+      // CLOSING STATEMENT
+      // ====================================
+
+      if (closing) {
+
+        const timeline = gsap.timeline({
 
           scrollTrigger: {
 
-            trigger: card,
+            id: "about-closing",
+
+            trigger: closing,
 
             start: "top 90%",
 
@@ -266,42 +473,217 @@ export function initializeAbout(section) {
 
         });
 
-      });
+        timeline.from(
 
-      // ====================================
-      // AMBIENT BACKGROUND
-      // ====================================
+          closing.querySelectorAll(".closing-line"),
 
-      gsap.to(orb, {
+          {
 
-        yPercent: 25,
+            scaleX: 0,
 
-        xPercent: -15,
+            duration: 1,
 
-        ease: "none",
+            ease: "power3.inOut",
 
-        scrollTrigger: {
+          }
 
-          trigger: section,
+        );
 
-          start: "top bottom",
+        const paragraph =
+          closing.querySelector("p");
 
-          end: "bottom top",
+        if (paragraph) {
 
-          scrub: 1.5,
+          timeline.from(paragraph, {
 
-        },
+            autoAlpha: 0,
 
-      });
+            y: 25,
+
+            duration: 0.9,
+
+            ease: "premium",
+
+          }, "-=0.6");
+
+        }
+
+      }
 
       return () => {
 
-        split.revert();
+        splits.forEach((split) => {
+          split.revert();
+        });
 
       };
 
     }
 
+  );
+
+  // ========================================
+  // DESKTOP PARALLAX
+  // ========================================
+
+  mm.add(
+
+    "(min-width: 901px) and (prefers-reduced-motion: no-preference)",
+
+    () => {
+
+      if (image && media) {
+
+        gsap.fromTo(
+
+          image,
+
+          {
+            yPercent: -5,
+          },
+
+          {
+
+            yPercent: 5,
+
+            ease: "none",
+
+            scrollTrigger: {
+
+              id: "about-image-parallax",
+
+              trigger: media,
+
+              start: "top bottom",
+
+              end: "bottom top",
+
+              scrub: 1.2,
+
+              invalidateOnRefresh: true,
+
+            },
+
+          }
+
+        );
+
+      }
+
+      if (orb) {
+
+        gsap.to(orb, {
+
+          yPercent: 20,
+
+          xPercent: -10,
+
+          ease: "none",
+
+          scrollTrigger: {
+
+            id: "about-orb-parallax",
+
+            trigger: section,
+
+            start: "top bottom",
+
+            end: "bottom top",
+
+            scrub: 1.5,
+
+          },
+
+        });
+
+      }
+
+    }
+
+  );
+
+  // ========================================
+  // FLIP IMAGE EXPANSION
+  // ========================================
+
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  );
+
+  function toggleCampusView() {
+
+    if (
+      disposed ||
+      !layout ||
+      !media ||
+      !expandButton
+    ) return;
+
+    if (flipAnimation?.isActive()) return;
+
+    const targets = [media];
+
+    if (content) {
+      targets.push(content);
+    }
+
+    const state = Flip.getState(targets);
+
+    expanded = !expanded;
+
+    layout.classList.toggle(
+      "is-expanded",
+      expanded
+    );
+
+    expandButton.setAttribute(
+      "aria-expanded",
+      String(expanded)
+    );
+
+    if (expandLabel) {
+
+      expandLabel.textContent = expanded
+        ? "Reduce view"
+        : "Expand view";
+
+    }
+
+    if (reducedMotion.matches) {
+
+      requestScrollRefresh();
+
+      return;
+
+    }
+
+    flipAnimation = Flip.from(state, {
+
+      duration: 1.05,
+
+      ease: "premium",
+
+      scale: true,
+
+      nested: true,
+
+      onComplete: () => {
+
+        if (!disposed) {
+
+          requestScrollRefresh();
+
+        }
+
+      },
+
+    });
+
+  }
+
+  expandButton?.addEventListener(
+    "click",
+    toggleCampusView
   );
 
   // ========================================
@@ -314,54 +696,98 @@ export function initializeAbout(section) {
 
     () => {
 
-      const cards =
-        section.querySelectorAll(".highlight-card");
-
       const cleanups = [];
 
-      cards.forEach((card) => {
+      cards.forEach((wrapper) => {
+
+        const card = wrapper.querySelector(
+          ".highlight-card"
+        );
+
+        if (!card) return;
 
         const rotateX = gsap.quickTo(
+
           card,
+
           "rotationX",
+
           {
+
             duration: 0.5,
+
             ease: "power3.out",
+
           }
+
         );
 
         const rotateY = gsap.quickTo(
+
           card,
+
           "rotationY",
+
           {
+
             duration: 0.5,
+
             ease: "power3.out",
+
           }
+
         );
 
         const scale = gsap.quickTo(
+
           card,
+
           "scale",
+
           {
+
             duration: 0.5,
+
             ease: "power3.out",
+
           }
+
         );
 
-        const wrapper = card.parentElement;
-
         function handleMove(event) {
+
+          if (event.pointerType !== "mouse") {
+            return;
+          }
 
           const rect =
             wrapper.getBoundingClientRect();
 
-          const x =
-            (event.clientX - rect.left) /
-            rect.width;
+          if (!rect.width || !rect.height) {
+            return;
+          }
 
-          const y =
+          const x = gsap.utils.clamp(
+
+            0,
+
+            1,
+
+            (event.clientX - rect.left) /
+              rect.width
+
+          );
+
+          const y = gsap.utils.clamp(
+
+            0,
+
+            1,
+
             (event.clientY - rect.top) /
-            rect.height;
+              rect.height
+
+          );
 
           rotateX((0.5 - y) * 8);
 
@@ -430,7 +856,9 @@ export function initializeAbout(section) {
           scale.tween.kill();
 
           gsap.set(card, {
+
             clearProps: "transform",
+
           });
 
           card.style.removeProperty("--mouse-x");
@@ -445,7 +873,11 @@ export function initializeAbout(section) {
 
       return () => {
 
-        cleanups.forEach((cleanup) => cleanup());
+        cleanups.forEach((cleanup) => {
+
+          cleanup();
+
+        });
 
       };
 
@@ -453,10 +885,95 @@ export function initializeAbout(section) {
 
   );
 
-  return () => {
+  // ========================================
+  // IMAGE LOAD REFRESH
+  // ========================================
+
+  function refreshLayout() {
+
+    if (!disposed) {
+
+      requestScrollRefresh();
+
+    }
+
+  }
+
+  image?.addEventListener(
+    "load",
+    refreshLayout
+  );
+
+  image?.addEventListener(
+    "error",
+    refreshLayout
+  );
+
+  refreshLayout();
+
+  // ========================================
+  // CLEANUP
+  // ========================================
+
+  function cleanup() {
+
+    if (disposed) return;
+
+    disposed = true;
+
+    flipAnimation?.progress(1).kill();
+
+    expandButton?.removeEventListener(
+      "click",
+      toggleCampusView
+    );
+
+    image?.removeEventListener(
+      "load",
+      refreshLayout
+    );
+
+    image?.removeEventListener(
+      "error",
+      refreshLayout
+    );
 
     mm.revert();
 
-  };
+    layout?.classList.remove(
+      "is-expanded"
+    );
+
+    expandButton?.setAttribute(
+      "aria-expanded",
+      "false"
+    );
+
+    if (expandLabel) {
+
+      expandLabel.textContent = "Expand view";
+
+    }
+
+    activeSections.delete(section);
+
+  }
+
+  activeSections.set(
+    section,
+    cleanup
+  );
+
+  if (import.meta.env.DEV) {
+
+    console.log(
+      "ROYAL SAPPHIRE ABOUT ANIMATION READY"
+    );
+
+  }
+
+  return cleanup;
 
 }
+
+export default initializeAbout;

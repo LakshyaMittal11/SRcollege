@@ -4,6 +4,7 @@ const year = new Date().getFullYear();
 const footerLinks = [
   {
     title: "Explore",
+
     links: [
       { label: "Home", href: "#home" },
       { label: "About College", href: "#about" },
@@ -15,8 +16,10 @@ const footerLinks = [
       { label: "Hospital", href: "#hospital" },
     ],
   },
+
   {
     title: "Admissions",
+
     links: [
       { label: "MBBS Programme", href: "#courses" },
       { label: "Admission Journey", href: "#admissions" },
@@ -24,11 +27,18 @@ const footerLinks = [
       { label: "Campus Visit", href: "#contact" },
     ],
   },
+
   {
     title: "Connect",
+
     links: [
       { label: "Contact Us", href: "#contact" },
-      { label: "Call Us", href: "tel:+919412280842" },
+
+      {
+        label: "Call Us",
+        href: "tel:+919412280842",
+      },
+
       {
         label: "Email Us",
         href: "mailto:info@srmedicalcollege.in",
@@ -36,182 +46,493 @@ const footerLinks = [
     ],
   },
 ];
+
+const marqueeWords = [
+  "Knowledge",
+  "Compassion",
+  "Discovery",
+  "Purpose",
+  "Healing",
+];
+
+const vortexParticles = Array.from(
+  { length: 24 },
+
+  (_, index) => {
+
+    const angle =
+      (index / 24) * Math.PI * 2;
+
+    const radius =
+      index % 2 === 0 ? 58 : 65;
+
+    return {
+      x: 75 + Math.cos(angle) * radius,
+      y: 75 + Math.sin(angle) * radius,
+      radius: index % 4 === 0 ? 2 : 1,
+    };
+
+  }
+);
 ---
 
-<footer id="site-footer" class="site-footer">
+<footer
+  id="site-footer"
+  class="site-footer"
+>
 
-  <!-- Background Decoration -->
+  <!-- ======================================
+       LIVING MEDICAL BACKGROUND
+  ======================================= -->
+
+  <canvas
+    class="footer-canvas"
+    aria-hidden="true"
+  ></canvas>
+
+  <div
+    class="footer-grid-background"
+    aria-hidden="true"
+  ></div>
 
   <div
     class="footer-orb"
     aria-hidden="true"
   ></div>
 
-  <!-- ======================================
-       FOOTER TOP
-  ======================================= -->
-
-  <div class="footer-top">
-
-    <div>
-
-      <span class="footer-eyebrow">
-        THE JOURNEY NEVER ENDS
-      </span>
-
-      <h2 class="footer-heading">
-
-        Keep learning.
-
-        <em>Keep caring.</em>
-
-      </h2>
-
-    </div>
-
-    <a
-      href="#home"
-      class="back-to-top"
-      aria-label="Back to top"
-    >
-
-      <span class="back-arrow" aria-hidden="true">
-
-        ↑
-
-      </span>
-
-      <span class="back-label">
-
-        BACK TO TOP
-
-      </span>
-
-    </a>
-
+  <div
+    class="footer-background-number"
+    aria-hidden="true"
+  >
+    SR
   </div>
 
   <!-- ======================================
-       FOOTER NAVIGATION
+       FINAL CHAPTER
   ======================================= -->
 
-  <div class="footer-main">
+  <div class="footer-container">
 
-    <!-- About College -->
+    <div class="footer-chapter">
 
-    <div class="footer-about">
+      <div class="chapter-label">
 
-      <span class="footer-logo">
+        <span class="chapter-dot"></span>
 
-        SR
-
-      </span>
-
-      <h3>
-
-        S.R. Medical College & Hospital
-
-      </h3>
-
-      <p>
-
-        A journey shaped by knowledge,
-        guided by compassion and inspired
-        by the purpose of healing.
-
-      </p>
-
-      <span class="footer-location">
-
-        Morena, Madhya Pradesh, India
-
-      </span>
-
-    </div>
-
-    <!-- Dynamic Footer Links -->
-
-    {footerLinks.map((group) => (
-
-      <nav
-        class="footer-links"
-        aria-label={group.title}
-      >
-
-        <h3>{group.title}</h3>
-
-        {group.links.map((link) => (
-
-          <a href={link.href}>
-
-            <span>{link.label}</span>
-
-            <span
-              class="link-arrow"
-              aria-hidden="true"
-            >
-
-              ↗
-
-            </span>
-
-          </a>
-
-        ))}
-
-      </nav>
-
-    ))}
-
-  </div>
-
-  <!-- ======================================
-       LARGE TYPOGRAPHY
-  ======================================= -->
-
-  <div class="footer-brand">
-
-    <div class="brand-mask">
-
-      <div class="brand-text">
-
-        S.R. MEDICAL
+        THE FINAL CHAPTER
 
       </div>
 
+      <span class="chapter-end">
+        THE PULSE OF LIFE
+      </span>
+
     </div>
 
-    <span class="brand-subtitle">
+    <!-- ====================================
+         FOOTER TOP
+    ===================================== -->
 
-      COLLEGE & HOSPITAL
+    <div class="footer-top">
 
-    </span>
+      <div class="footer-message">
+
+        <span class="footer-eyebrow">
+          THE JOURNEY NEVER ENDS
+        </span>
+
+        <h2 class="footer-heading">
+
+          <span class="heading-mask">
+
+            <span class="heading-line">
+              Keep learning.
+            </span>
+
+          </span>
+
+          <span class="heading-mask">
+
+            <em class="heading-line">
+              Keep caring.
+            </em>
+
+          </span>
+
+        </h2>
+
+        <p class="footer-intro">
+
+          Every discovery begins with curiosity.
+          Every act of healing begins with compassion.
+
+        </p>
+
+      </div>
+
+      <!-- ==================================
+           PARTICLE VORTEX BUTTON
+      =================================== -->
+
+      <a
+        href="#home"
+        class="back-to-top"
+        aria-label="Back to top"
+      >
+
+        <span class="vortex-button">
+
+          <span
+            class="button-pulse"
+            aria-hidden="true"
+          ></span>
+
+          <svg
+            class="vortex-svg"
+            viewBox="0 0 150 150"
+            aria-hidden="true"
+          >
+
+            <circle
+              cx="75"
+              cy="75"
+              r="69"
+              fill="none"
+              stroke="rgba(170,181,255,0.15)"
+            />
+
+            <g class="vortex-ring">
+
+              <circle
+                cx="75"
+                cy="75"
+                r="60"
+                fill="none"
+                stroke="rgba(170,181,255,0.35)"
+                stroke-dasharray="20 12 3 15"
+              />
+
+              {vortexParticles.map(
+                (particle) => (
+
+                  <circle
+                    class="vortex-particle"
+                    cx={particle.x}
+                    cy={particle.y}
+                    r={particle.radius}
+                    fill="#aab5ff"
+                  />
+
+                )
+              )}
+
+            </g>
+
+          </svg>
+
+          <span class="back-arrow">
+
+            <svg
+              class="back-arrow-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+            >
+
+              <path
+                d="M12 20V4M5 11L12 4L19 11"
+                stroke="currentColor"
+                stroke-width="1.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+
+            </svg>
+
+          </span>
+
+        </span>
+
+        <span class="back-label">
+          RETURN TO THE BEGINNING
+        </span>
+
+      </a>
+
+    </div>
+
+    <!-- ====================================
+         MEDICAL HEARTBEAT
+    ===================================== -->
+
+    <div
+      class="footer-heartbeat"
+      aria-hidden="true"
+    >
+
+      <div class="heartbeat-caption">
+
+        <span>THE RHYTHM OF LIFE</span>
+
+        <span>✳</span>
+
+      </div>
+
+      <svg
+        viewBox="0 0 1200 100"
+        preserveAspectRatio="xMidYMid meet"
+      >
+
+        <defs>
+
+          <linearGradient
+            id="footer-heartbeat-gradient"
+          >
+
+            <stop
+              offset="0%"
+              stop-color="#2834a0"
+            />
+
+            <stop
+              offset="50%"
+              stop-color="#d6d9f4"
+            />
+
+            <stop
+              offset="100%"
+              stop-color="#737fe0"
+            />
+
+          </linearGradient>
+
+        </defs>
+
+        <path
+          class="heartbeat-track"
+          d="
+            M0 50
+            H420
+            L440 43
+            L460 50
+            H500
+            L520 65
+            L545 8
+            L570 92
+            L595 50
+            H635
+            L655 35
+            L680 50
+            H1200
+          "
+          fill="none"
+          stroke="rgba(170,181,255,0.12)"
+          stroke-width="1"
+        />
+
+        <path
+          class="footer-heartbeat-path"
+          d="
+            M0 50
+            H420
+            L440 43
+            L460 50
+            H500
+            L520 65
+            L545 8
+            L570 92
+            L595 50
+            H635
+            L655 35
+            L680 50
+            H1200
+          "
+          fill="none"
+          stroke="url(#footer-heartbeat-gradient)"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+
+        <circle
+          class="heartbeat-dot"
+          cx="0"
+          cy="50"
+          r="4"
+          fill="#fcf9f3"
+        />
+
+      </svg>
+
+    </div>
+
+    <!-- ====================================
+         FOOTER NAVIGATION
+    ===================================== -->
+
+    <div class="footer-main">
+
+      <div class="footer-about">
+
+        <div class="footer-logo">
+
+          <span>SR</span>
+
+          <span
+            class="logo-cross"
+            aria-hidden="true"
+          >
+            +
+          </span>
+
+        </div>
+
+        <h3>
+          S.R. Medical College & Hospital
+        </h3>
+
+        <p>
+
+          A journey shaped by knowledge,
+          guided by compassion and inspired
+          by the purpose of healing.
+
+        </p>
+
+        <span class="footer-location">
+
+          <span class="location-dot"></span>
+
+          Morena, Madhya Pradesh, India
+
+        </span>
+
+      </div>
+
+      {footerLinks.map((group) => (
+
+        <nav
+          class="footer-links"
+          aria-label={group.title}
+        >
+
+          <h3>{group.title}</h3>
+
+          {group.links.map((link) => (
+
+            <a href={link.href}>
+
+              <span>{link.label}</span>
+
+              <span
+                class="link-arrow"
+                aria-hidden="true"
+              >
+                ↗
+              </span>
+
+            </a>
+
+          ))}
+
+        </nav>
+
+      ))}
+
+    </div>
 
   </div>
 
   <!-- ======================================
-       FOOTER BOTTOM
+       INFINITE MEDICAL MARQUEE
   ======================================= -->
 
-  <div class="footer-bottom">
+  <div
+    class="footer-marquee"
+    aria-hidden="true"
+  >
 
-    <span>
+    <div class="footer-marquee-track">
 
-      © {year} S.R. Medical College & Hospital.
+      {[0, 1].map(() => (
 
-    </span>
+        <div class="marquee-group">
 
-    <span class="footer-purpose">
+          {marqueeWords.map((word) => (
 
-      KNOWLEDGE · COMPASSION · PURPOSE
+            <span class="marquee-item">
 
-    </span>
+              {word}
 
-    <span>
+              <span class="marquee-symbol">
+                ✳
+              </span>
 
-      All Rights Reserved.
+            </span>
 
-    </span>
+          ))}
+
+        </div>
+
+      ))}
+
+    </div>
+
+  </div>
+
+  <!-- ======================================
+       LARGE CINEMATIC TYPOGRAPHY
+  ======================================= -->
+
+  <div class="footer-container">
+
+    <div class="footer-brand">
+
+      <div class="brand-caption">
+
+        <span>ESTABLISHING PURPOSE</span>
+
+        <span>INSPIRING THE FUTURE</span>
+
+      </div>
+
+      <div class="brand-mask">
+
+        <div class="brand-text">
+          S.R. MEDICAL
+        </div>
+
+      </div>
+
+      <span class="brand-subtitle">
+        COLLEGE & HOSPITAL
+      </span>
+
+    </div>
+
+    <!-- ====================================
+         FOOTER BOTTOM
+    ===================================== -->
+
+    <div class="footer-bottom">
+
+      <span>
+
+        © {year} S.R. Medical College & Hospital.
+
+      </span>
+
+      <span class="footer-purpose">
+
+        KNOWLEDGE · COMPASSION · PURPOSE
+
+      </span>
+
+      <span>
+        All Rights Reserved.
+      </span>
+
+    </div>
 
   </div>
 
@@ -219,33 +540,18 @@ const footerLinks = [
 
 <script>
 
-  import gsap from "gsap";
-
   import {
-    ScrollTrigger
-  } from "gsap/ScrollTrigger";
-
-  import {
-    SplitText
-  } from "gsap/SplitText";
-
-  gsap.registerPlugin(
-    ScrollTrigger,
-    SplitText
-  );
+    initializeFooter,
+  } from "../../animations/footerAnimation.js";
 
   const footer =
     document.querySelector<HTMLElement>(
       "#site-footer"
     );
 
-  const mm = gsap.matchMedia();
-
   let disposed = false;
 
-  // ========================================
-  // INITIALIZE FOOTER ANIMATIONS
-  // ========================================
+  let cleanup = () => {};
 
   async function initialize() {
 
@@ -253,203 +559,11 @@ const footerLinks = [
 
     if (!footer || disposed) return;
 
-    mm.add(
-
-      "(prefers-reduced-motion: no-preference)",
-
-      () => {
-
-        const heading =
-          footer.querySelector(".footer-heading");
-
-        const links =
-          footer.querySelectorAll(".footer-links");
-
-        const brand =
-          footer.querySelector(".brand-text");
-
-        const subtitle =
-          footer.querySelector(".brand-subtitle");
-
-        const footerMain =
-          footer.querySelector(".footer-main");
-
-        const footerBrand =
-          footer.querySelector(".footer-brand");
-
-        if (
-          !heading ||
-          !brand ||
-          !subtitle ||
-          !footerMain ||
-          !footerBrand
-        ) return;
-
-        // ==================================
-        // SPLIT TEXT HEADING ANIMATION
-        // ==================================
-
-        const split = SplitText.create(heading, {
-
-          type: "words",
-
-          aria: "auto",
-
-        });
-
-        gsap.from(split.words, {
-
-          opacity: 0,
-
-          y: 55,
-
-          stagger: 0.09,
-
-          duration: 1,
-
-          ease: "power4.out",
-
-          scrollTrigger: {
-
-            trigger: heading,
-
-            start: "top 88%",
-
-            once: true,
-
-          },
-
-        });
-
-        // ==================================
-        // FOOTER LINKS REVEAL
-        // ==================================
-
-        gsap.from(links, {
-
-          opacity: 0,
-
-          y: 35,
-
-          stagger: 0.15,
-
-          duration: 0.9,
-
-          ease: "power3.out",
-
-          scrollTrigger: {
-
-            trigger: footerMain,
-
-            start: "top 85%",
-
-            once: true,
-
-          },
-
-        });
-
-        // ==================================
-        // LARGE TYPOGRAPHY REVEAL
-        // ==================================
-
-        const brandTimeline = gsap.timeline({
-
-          scrollTrigger: {
-
-            trigger: footerBrand,
-
-            start: "top 90%",
-
-            once: true,
-
-          },
-
-        });
-
-        brandTimeline.from(brand, {
-
-          yPercent: 110,
-
-          rotate: 2,
-
-          duration: 1.4,
-
-          ease: "power4.out",
-
-        });
-
-        brandTimeline.from(subtitle, {
-
-          opacity: 0,
-
-          y: 20,
-
-          duration: 0.7,
-
-          ease: "power3.out",
-
-        }, "-=0.6");
-
-        // ==================================
-        // SPLIT TEXT CLEANUP
-        // ==================================
-
-        return () => {
-
-          split.revert();
-
-        };
-
-      }
-
-    );
+    cleanup = initializeFooter(footer);
 
   }
 
   initialize();
-
-  // ========================================
-  // BACK TO TOP
-  // ========================================
-
-  const backToTop =
-    footer?.querySelector<HTMLAnchorElement>(
-      ".back-to-top"
-    );
-
-  function scrollToTop(event: MouseEvent) {
-
-    event.preventDefault();
-
-    const reducedMotion = window.matchMedia(
-
-      "(prefers-reduced-motion: reduce)"
-
-    ).matches;
-
-    window.scrollTo({
-
-      top: 0,
-
-      behavior:
-        reducedMotion ? "instant" : "smooth",
-
-    });
-
-  }
-
-  backToTop?.addEventListener(
-
-    "click",
-
-    scrollToTop
-
-  );
-
-  // ========================================
-  // CLEANUP
-  // ========================================
 
   function destroy() {
 
@@ -457,15 +571,7 @@ const footerLinks = [
 
     disposed = true;
 
-    mm.revert();
-
-    backToTop?.removeEventListener(
-
-      "click",
-
-      scrollToTop
-
-    );
+    cleanup();
 
   }
 
@@ -513,11 +619,90 @@ const footerLinks = [
 
     overflow: hidden;
 
-    padding: 90px 7vw 30px;
+    padding: 75px 0 28px;
 
-    background: #291019;
+    background:
 
-    color: #f8e9d2;
+      radial-gradient(
+        ellipse at 70% 20%,
+        #202978,
+        transparent 55%
+      ),
+
+      linear-gradient(
+        145deg,
+        #10154f,
+        #080b30 65%
+      );
+
+    color: #fcf9f3;
+
+  }
+
+  .footer-container {
+
+    position: relative;
+
+    width: 100%;
+
+    max-width: 1600px;
+
+    padding-inline:
+      clamp(22px, 7vw, 110px);
+
+    margin-inline: auto;
+
+  }
+
+  /* ========================================
+     LIVING BACKGROUND
+  ======================================== */
+
+  .footer-canvas {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    pointer-events: none;
+
+    z-index: -1;
+
+  }
+
+  .footer-grid-background {
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: -2;
+
+    pointer-events: none;
+
+    background-image:
+
+      linear-gradient(
+        rgba(170,181,255,0.035) 1px,
+        transparent 1px
+      ),
+
+      linear-gradient(
+        90deg,
+        rgba(170,181,255,0.035) 1px,
+        transparent 1px
+      );
+
+    background-size: 65px 65px;
+
+    mask-image: linear-gradient(
+      black,
+      transparent 90%
+    );
 
   }
 
@@ -525,13 +710,13 @@ const footerLinks = [
 
     position: absolute;
 
-    bottom: -50%;
+    top: 10%;
 
-    left: 10%;
+    right: -25%;
 
     width: 80vw;
 
-    height: 80vw;
+    aspect-ratio: 1;
 
     border-radius: 50%;
 
@@ -539,15 +724,100 @@ const footerLinks = [
 
       circle,
 
-      rgba(160, 65, 90, 0.3),
+      rgba(115,127,224,0.13),
 
       transparent 65%
 
     );
 
-    z-index: -1;
+    z-index: -2;
 
     pointer-events: none;
+
+  }
+
+  .footer-background-number {
+
+    position: absolute;
+
+    right: -2%;
+
+    top: 15%;
+
+    font-family: var(--font-heading);
+
+    font-size: clamp(
+      250px,
+      50vw,
+      750px
+    );
+
+    line-height: 1;
+
+    color: rgba(214,217,244,0.025);
+
+    z-index: -2;
+
+    pointer-events: none;
+
+  }
+
+  /* ========================================
+     FINAL CHAPTER
+  ======================================== */
+
+  .footer-chapter {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding-bottom: 30px;
+
+    border-bottom:
+      1px solid rgba(214,217,244,0.16);
+
+    font-family: var(--font-display);
+
+    font-size: 10px;
+
+    letter-spacing: 0.18em;
+
+    color: #aab5ff;
+
+  }
+
+  .chapter-label {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+  }
+
+  .chapter-dot,
+  .location-dot {
+
+    display: inline-block;
+
+    flex-shrink: 0;
+
+    width: 7px;
+
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #aab5ff;
+
+    box-shadow:
+      0 0 15px rgba(170,181,255,0.7);
 
   }
 
@@ -559,55 +829,96 @@ const footerLinks = [
 
     display: flex;
 
-    justify-content: space-between;
-
     align-items: center;
 
-    gap: 30px;
+    justify-content: space-between;
 
-    padding-bottom: 60px;
+    gap: 40px;
 
-    border-bottom:
-      1px solid rgba(248, 233, 210, 0.15);
+    padding: 75px 0 45px;
+
+  }
+
+  .footer-message {
+
+    min-width: 0;
 
   }
 
   .footer-eyebrow {
 
-    font-size: 10px;
+    font-family: var(--font-display);
 
-    letter-spacing: 0.2em;
+    font-size: 11px;
 
-    color: #c49a80;
+    letter-spacing: 0.22em;
+
+    color: #aab5ff;
 
   }
 
   .footer-heading {
 
+    margin-top: 25px;
+
     font-family: var(--font-heading);
 
-    font-size: clamp(45px, 6.5vw, 95px);
+    font-size: clamp(
+      48px,
+      7.5vw,
+      115px
+    );
 
     font-weight: 400;
 
     line-height: 1.05;
 
-    margin-top: 25px;
+    letter-spacing: -0.045em;
+
+    color: #fcf9f3;
+
+  }
+
+  .heading-mask {
+
+    display: block;
+
+    overflow: hidden;
+
+    padding-bottom: 0.1em;
+
+  }
+
+  .heading-line {
+
+    display: block;
 
   }
 
   .footer-heading em {
 
-    display: block;
-
-    color: #c49a80;
-
     font-weight: 400;
+
+    color: #aab5ff;
+
+  }
+
+  .footer-intro {
+
+    max-width: 460px;
+
+    margin-top: 20px;
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+    color: rgba(214,217,244,0.78);
 
   }
 
   /* ========================================
-     BACK TO TOP BUTTON
+     PARTICLE VORTEX BUTTON
   ======================================== */
 
   .back-to-top {
@@ -618,23 +929,108 @@ const footerLinks = [
 
     align-items: center;
 
-    gap: 12px;
+    gap: 15px;
+
+    flex-shrink: 0;
 
     text-decoration: none;
 
-    color: #f8e9d2;
+    color: #fcf9f3;
 
-    flex-shrink: 0;
+  }
+
+  .vortex-button {
+
+    position: relative;
+
+    display: grid;
+
+    place-items: center;
+
+    width: 150px;
+
+    height: 150px;
+
+  }
+
+  .vortex-svg {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    pointer-events: none;
+
+  }
+
+  .vortex-ring {
+
+    transform-origin: center;
 
   }
 
   .back-arrow {
 
-    display: flex;
+    display: grid;
 
-    align-items: center;
+    place-items: center;
 
-    justify-content: center;
+    width: 92px;
+
+    height: 92px;
+
+    border-radius: 50%;
+
+    background: rgba(115,127,224,0.12);
+
+    border:
+      1px solid rgba(214,217,244,0.35);
+
+    transition:
+
+      background 0.4s ease,
+
+      color 0.4s ease;
+
+  }
+
+  .back-arrow-icon {
+
+    width: 30px;
+
+    height: 30px;
+
+  }
+
+  .back-to-top:hover .back-arrow {
+
+    background: #fcf9f3;
+
+    color: #10154f;
+
+  }
+
+  .back-label {
+
+    font-family: var(--font-display);
+
+    font-size: 9px;
+
+    letter-spacing: 0.13em;
+
+    text-align: center;
+
+    color: #d6d9f4;
+
+  }
+
+  .button-pulse {
+
+    position: absolute;
 
     width: 90px;
 
@@ -642,48 +1038,64 @@ const footerLinks = [
 
     border-radius: 50%;
 
-    border:
-      1px solid rgba(248, 233, 210, 0.35);
+    border: 1px solid #aab5ff;
 
-    background:
-      rgba(248, 233, 210, 0.04);
+    opacity: 0;
 
-    backdrop-filter: blur(10px);
-
-    -webkit-backdrop-filter: blur(10px);
-
-    font-size: 38px;
-
-    transition:
-
-      background 0.35s ease,
-
-      color 0.35s ease,
-
-      transform 0.35s ease;
-
-  }
-
-  .back-to-top:hover .back-arrow {
-
-    background: #f8e9d2;
-
-    color: #651e32;
-
-    transform: translateY(-5px);
-
-  }
-
-  .back-label {
-
-    font-size: 9px;
-
-    letter-spacing: 0.12em;
+    pointer-events: none;
 
   }
 
   /* ========================================
-     FOOTER GRID
+     MEDICAL HEARTBEAT
+  ======================================== */
+
+  .footer-heartbeat {
+
+    position: relative;
+
+    padding: 10px 0 20px;
+
+  }
+
+  .heartbeat-caption {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    font-size: 9px;
+
+    letter-spacing: 0.18em;
+
+    color: #aab5ff;
+
+  }
+
+  .footer-heartbeat svg {
+
+    display: block;
+
+    width: 100%;
+
+    height: auto;
+
+    min-height: 65px;
+
+  }
+
+  .heartbeat-dot {
+
+    filter: drop-shadow(
+      0 0 6px #aab5ff
+    );
+
+  }
+
+  /* ========================================
+     FOOTER NAVIGATION
   ======================================== */
 
   .footer-main {
@@ -696,9 +1108,12 @@ const footerLinks = [
 
       repeat(3, minmax(0, 1fr));
 
-    gap: 40px;
+    gap: clamp(25px, 4vw, 65px);
 
-    padding: 65px 0;
+    padding: 55px 0 70px;
+
+    border-top:
+      1px solid rgba(214,217,244,0.16);
 
   }
 
@@ -710,28 +1125,46 @@ const footerLinks = [
 
   .footer-logo {
 
-    display: flex;
+    position: relative;
 
-    align-items: center;
+    display: grid;
 
-    justify-content: center;
+    place-items: center;
 
-    width: 65px;
+    width: 75px;
 
-    height: 65px;
+    height: 75px;
 
     border-radius: 50%;
 
     border:
-      1px solid rgba(248, 233, 210, 0.35);
+      1px solid rgba(214,217,244,0.35);
+
+    background: rgba(115,127,224,0.08);
 
     font-family: var(--font-heading);
 
-    font-size: 30px;
+    font-size: 35px;
 
-    color: #c49a80;
+    color: #d6d9f4;
 
-    margin-bottom: 20px;
+    margin-bottom: 25px;
+
+  }
+
+  .logo-cross {
+
+    position: absolute;
+
+    top: 0;
+
+    right: -3px;
+
+    font-family: var(--font-display);
+
+    font-size: 20px;
+
+    color: #aab5ff;
 
   }
 
@@ -739,11 +1172,15 @@ const footerLinks = [
 
     font-family: var(--font-heading);
 
-    font-size: 23px;
+    font-size: 25px;
 
     font-weight: 400;
 
+    line-height: 1.3;
+
     margin-bottom: 15px;
+
+    color: #fcf9f3;
 
   }
 
@@ -751,27 +1188,35 @@ const footerLinks = [
 
     font-size: 14px;
 
-    line-height: 1.8;
+    line-height: 1.85;
 
-    color: rgba(248, 233, 210, 0.65);
+    color: rgba(214,217,244,0.75);
 
   }
 
   .footer-location {
 
-    display: block;
+    display: flex;
 
-    margin-top: 20px;
+    align-items: center;
+
+    gap: 9px;
+
+    margin-top: 24px;
 
     font-size: 12px;
 
-    color: #c49a80;
+    color: #aab5ff;
 
   }
 
-  /* ========================================
-     FOOTER LINKS
-  ======================================== */
+  .location-dot {
+
+    width: 5px;
+
+    height: 5px;
+
+  }
 
   .footer-links {
 
@@ -781,7 +1226,7 @@ const footerLinks = [
 
     align-items: flex-start;
 
-    gap: 15px;
+    gap: 14px;
 
     min-width: 0;
 
@@ -789,17 +1234,25 @@ const footerLinks = [
 
   .footer-links h3 {
 
-    font-size: 13px;
+    margin-bottom: 15px;
+
+    font-family: var(--font-display);
+
+    font-size: 12px;
 
     font-weight: 600;
 
-    color: #c49a80;
+    letter-spacing: 0.12em;
 
-    margin-bottom: 10px;
+    text-transform: uppercase;
+
+    color: #aab5ff;
 
   }
 
   .footer-links a {
+
+    position: relative;
 
     display: inline-flex;
 
@@ -811,11 +1264,53 @@ const footerLinks = [
 
     line-height: 1.5;
 
-    color: rgba(248, 233, 210, 0.75);
+    color: rgba(214,217,244,0.8);
 
     text-decoration: none;
 
     transition: color 0.3s ease;
+
+  }
+
+  .footer-links a::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+
+    bottom: -3px;
+
+    width: 100%;
+
+    height: 1px;
+
+    background: #aab5ff;
+
+    transform: scaleX(0);
+
+    transform-origin: right;
+
+    transition:
+      transform 0.45s
+      cubic-bezier(0.22,1,0.36,1);
+
+  }
+
+  .footer-links a:hover::after,
+
+  .footer-links a:focus-visible::after {
+
+    transform: scaleX(1);
+
+    transform-origin: left;
+
+  }
+
+  .footer-links a:hover {
+
+    color: #fcf9f3;
 
   }
 
@@ -835,14 +1330,6 @@ const footerLinks = [
 
   }
 
-  .footer-links a:hover,
-
-  .footer-links a:focus-visible {
-
-    color: #f8e9d2;
-
-  }
-
   .footer-links a:hover .link-arrow,
 
   .footer-links a:focus-visible .link-arrow {
@@ -854,17 +1341,118 @@ const footerLinks = [
   }
 
   /* ========================================
-     LARGE BRAND TYPOGRAPHY
+     INFINITE MEDICAL MARQUEE
+  ======================================== */
+
+  .footer-marquee {
+
+    position: relative;
+
+    overflow: hidden;
+
+    padding: 24px 0;
+
+    border-top:
+      1px solid rgba(214,217,244,0.15);
+
+    border-bottom:
+      1px solid rgba(214,217,244,0.15);
+
+    background: rgba(115,127,224,0.035);
+
+  }
+
+  .footer-marquee-track {
+
+    display: flex;
+
+    width: max-content;
+
+    will-change: transform;
+
+  }
+
+  .marquee-group {
+
+    display: flex;
+
+    flex-shrink: 0;
+
+    align-items: center;
+
+  }
+
+  .marquee-item {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 35px;
+
+    padding-right: 35px;
+
+    white-space: nowrap;
+
+    font-family: var(--font-heading);
+
+    font-size: clamp(
+      30px,
+      4vw,
+      60px
+    );
+
+    font-style: italic;
+
+    font-weight: 400;
+
+    color: #d6d9f4;
+
+  }
+
+  .marquee-symbol {
+
+    font-family: var(--font-display);
+
+    font-size: 22px;
+
+    font-style: normal;
+
+    color: #737fe0;
+
+  }
+
+  /* ========================================
+     CINEMATIC BRAND TYPOGRAPHY
   ======================================== */
 
   .footer-brand {
 
+    position: relative;
+
     text-align: center;
 
-    padding: 35px 0 45px;
+    padding: 50px 0 45px;
 
-    border-top:
-      1px solid rgba(248, 233, 210, 0.15);
+  }
+
+  .brand-caption {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-bottom: 25px;
+
+    font-family: var(--font-display);
+
+    font-size: 9px;
+
+    letter-spacing: 0.18em;
+
+    color: #aab5ff;
 
   }
 
@@ -872,23 +1460,66 @@ const footerLinks = [
 
     overflow: hidden;
 
-    padding-bottom: 10px;
+    padding: 20px 0;
 
   }
 
   .brand-text {
 
+    --brand-light: #d6d9f4;
+
+    --light-position: -40%;
+
     font-family: var(--font-heading);
 
-    font-size: clamp(30px, 11.5vw, 200px);
+    font-size: clamp(
+      32px,
+      10.7vw,
+      175px
+    );
 
-    font-weight: 400;
+    font-weight: 500;
 
-    line-height: 1.1;
+    line-height: 1.15;
 
     letter-spacing: -0.055em;
 
     white-space: nowrap;
+
+    color: #d6d9f4;
+
+    background-image:
+
+      radial-gradient(
+
+        ellipse 16% 100%
+        at var(--light-position) 50%,
+
+        #ffffff,
+
+        transparent 100%
+
+      ),
+
+      linear-gradient(
+
+        180deg,
+
+        #fcf9f3,
+
+        var(--brand-light) 45%,
+
+        #737fe0 100%
+
+      );
+
+    background-clip: text;
+
+    -webkit-background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+
+    transform-origin: center;
 
   }
 
@@ -896,13 +1527,19 @@ const footerLinks = [
 
     display: block;
 
-    margin-top: 15px;
+    margin-top: 10px;
 
-    font-size: clamp(10px, 1.5vw, 20px);
+    font-family: var(--font-display);
 
-    letter-spacing: 0.4em;
+    font-size: clamp(
+      10px,
+      1.5vw,
+      18px
+    );
 
-    color: #c49a80;
+    letter-spacing: 0.45em;
+
+    color: #aab5ff;
 
   }
 
@@ -920,38 +1557,40 @@ const footerLinks = [
 
     gap: 20px;
 
-    padding-top: 25px;
+    padding-top: 28px;
 
     border-top:
-      1px solid rgba(248, 233, 210, 0.15);
+      1px solid rgba(214,217,244,0.15);
 
     font-size: 11px;
 
-    color: rgba(248, 233, 210, 0.6);
+    color: rgba(214,217,244,0.7);
 
   }
 
   .footer-purpose {
 
+    font-family: var(--font-display);
+
     font-size: 9px;
 
     letter-spacing: 0.12em;
 
-    color: #c49a80;
+    color: #aab5ff;
 
   }
 
   /* ========================================
-     KEYBOARD ACCESSIBILITY
+     ACCESSIBILITY
   ======================================== */
 
   .back-to-top:focus-visible,
 
   .footer-links a:focus-visible {
 
-    outline: 2px solid #c49a80;
+    outline: 2px solid #aab5ff;
 
-    outline-offset: 5px;
+    outline-offset: 6px;
 
     border-radius: 4px;
 
@@ -965,17 +1604,38 @@ const footerLinks = [
 
     .site-footer {
 
-      padding: 70px 6vw 25px;
+      padding-top: 50px;
 
     }
 
     .footer-main {
 
       grid-template-columns:
-
         repeat(2, minmax(0, 1fr));
 
-      gap: 40px;
+      gap: 45px;
+
+    }
+
+    .footer-top {
+
+      padding: 55px 0 35px;
+
+    }
+
+    .vortex-button {
+
+      width: 120px;
+
+      height: 120px;
+
+    }
+
+    .back-arrow {
+
+      width: 74px;
+
+      height: 74px;
 
     }
 
@@ -993,33 +1653,91 @@ const footerLinks = [
 
   @media (max-width: 650px) {
 
+    .footer-chapter {
+
+      font-size: 8px;
+
+      letter-spacing: 0.1em;
+
+      padding-bottom: 20px;
+
+    }
+
     .footer-top {
 
-      gap: 15px;
+      align-items: flex-start;
 
-      padding-bottom: 40px;
+      gap: 12px;
+
+      padding: 45px 0 25px;
+
+    }
+
+    .footer-eyebrow {
+
+      font-size: 8px;
+
+      letter-spacing: 0.15em;
 
     }
 
     .footer-heading {
 
-      font-size: clamp(32px, 8vw, 55px);
+      font-size: clamp(
+        31px,
+        7.5vw,
+        55px
+      );
+
+      margin-top: 20px;
+
+    }
+
+    .footer-intro {
+
+      font-size: 12px;
+
+    }
+
+    .vortex-button {
+
+      width: 80px;
+
+      height: 80px;
 
     }
 
     .back-arrow {
 
-      width: 55px;
+      width: 49px;
 
-      height: 55px;
+      height: 49px;
 
-      font-size: 26px;
+    }
+
+    .back-arrow-icon {
+
+      width: 20px;
+
+      height: 20px;
+
+    }
+
+    .button-pulse {
+
+      width: 48px;
+
+      height: 48px;
 
     }
 
     .back-label {
 
+      max-width: 80px;
+
       font-size: 7px;
+
+      line-height: 1.5;
 
     }
 
@@ -1027,7 +1745,7 @@ const footerLinks = [
 
       gap: 35px 20px;
 
-      padding: 45px 0;
+      padding: 35px 0 45px;
 
     }
 
@@ -1037,21 +1755,49 @@ const footerLinks = [
 
     }
 
-    .footer-links {
+    .footer-links h3 {
 
-      gap: 13px;
+      font-size: 10px;
 
     }
 
     .footer-links a {
 
-      font-size: 13px;
+      font-size: 12px;
+
+    }
+
+    .footer-marquee {
+
+      padding: 18px 0;
+
+    }
+
+    .marquee-item {
+
+      gap: 20px;
+
+      padding-right: 20px;
+
+    }
+
+    .brand-caption {
+
+      font-size: 7px;
+
+      letter-spacing: 0.08em;
 
     }
 
     .footer-brand {
 
-      padding: 30px 0;
+      padding: 35px 0;
+
+    }
+
+    .brand-text {
+
+      font-size: 10.7vw;
 
     }
 
@@ -1079,19 +1825,31 @@ const footerLinks = [
 
   @media (prefers-reduced-motion: reduce) {
 
+    .footer-canvas,
+
+    .heartbeat-dot,
+
+    .button-pulse {
+
+      display: none;
+
+    }
+
+    .footer-marquee-track {
+
+      will-change: auto;
+
+    }
+
     .back-arrow,
 
     .footer-links a,
 
+    .footer-links a::after,
+
     .link-arrow {
 
       transition: none;
-
-    }
-
-    .back-to-top:hover .back-arrow {
-
-      transform: none;
 
     }
 

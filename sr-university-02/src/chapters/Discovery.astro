@@ -3,56 +3,66 @@ const discoveries = [
   {
     number: "01",
     category: "HUMAN ANATOMY",
+    shortName: "Anatomy",
     title: "Understanding Life",
     description:
       "Explore the remarkable structure of the human body and build a strong foundation in medical science.",
     image: "/images/academics/anatomy.png",
     alt: "Human anatomy learning environment",
     tag: "Explore. Understand. Discover.",
+    symbol:
+      "M50 12 A10 10 0 1 0 50 32 A10 10 0 1 0 50 12 M50 32 L50 65 M20 45 L50 36 L80 45 M50 65 L30 92 M50 65 L70 92 M35 44 Q50 60 65 44 M35 54 Q50 70 65 54",
   },
   {
     number: "02",
     category: "LABORATORY",
+    shortName: "Laboratory",
     title: "Science in Practice",
     description:
       "Transform theoretical knowledge into practical understanding through observation and experimentation.",
     image: "/images/academics/laboratory.png",
     alt: "Medical science laboratory",
     tag: "Observe. Experiment. Learn.",
+    symbol:
+      "M35 10 L60 10 L60 20 L35 20 Z M40 20 L40 48 L55 48 L55 20 M30 48 L65 48 M48 48 L48 62 M65 25 Q90 55 68 78 L30 78 M20 92 L85 92 M30 78 L30 92 M35 65 L70 65",
   },
   {
     number: "03",
     category: "CLINICAL LEARNING",
+    shortName: "Clinical",
     title: "Knowledge into Action",
     description:
       "Develop clinical understanding, confidence and the skills needed to approach patient care with compassion.",
     image: "/images/academics/clinical.png",
     alt: "Medical students learning clinical skills",
     tag: "Practice. Experience. Grow.",
+    symbol:
+      "M50 88 L14 52 C-8 25 25 5 50 32 C75 5 108 25 86 52 Z M8 52 L30 52 L40 35 L52 70 L64 45 L92 45",
   },
   {
     number: "04",
     category: "LIBRARY",
+    shortName: "Library",
     title: "Beyond the Classroom",
     description:
       "Discover new perspectives through reading, research, independent study and continuous learning.",
     image: "/images/academics/library.png",
     alt: "Medical academic library",
     tag: "Read. Research. Evolve.",
+    symbol:
+      "M50 25 Q28 8 8 18 L8 80 Q28 70 50 90 Q72 70 92 80 L92 18 Q72 8 50 25 Z M50 25 L50 90 M18 32 Q30 28 40 38 M18 48 Q30 44 40 54 M60 38 Q70 28 82 32 M60 54 Q70 44 82 48",
   },
 ];
 ---
-
-<!-- ========================================
-     CHAPTER 03 — DISCOVERY
-========================================= -->
 
 <section
   id="academics"
   class="discovery-section"
 >
 
-  <!-- Ambient Background -->
+  <!-- =====================================
+       AMBIENT BACKGROUND
+  ====================================== -->
 
   <div
     class="discovery-orb"
@@ -71,7 +81,9 @@ const discoveries = [
     03
   </div>
 
-  <!-- Chapter Header -->
+  <!-- =====================================
+       CHAPTER HEADER
+  ====================================== -->
 
   <header class="discovery-header">
 
@@ -84,17 +96,23 @@ const discoveries = [
     </div>
 
     <span class="chapter-index">
+
       03 / 05
+
     </span>
 
   </header>
 
-  <!-- Main Heading -->
+  <!-- =====================================
+       MAIN HEADING
+  ====================================== -->
 
   <div class="discovery-title">
 
     <span class="eyebrow">
+
       THE SCIENCE OF LIFE
+
     </span>
 
     <h2 class="discovery-heading">
@@ -115,94 +133,530 @@ const discoveries = [
 
   </div>
 
-  <!-- ======================================
-       GLASSMORPHISM CARDS
-  ======================================= -->
+  <!-- =====================================
+       INTERACTIVE DISCOVERY EXPERIENCE
+  ====================================== -->
 
-  <div class="discovery-grid">
+  <div class="discovery-experience">
 
-    {discoveries.map((item) => (
+    <div class="experience-header">
 
-      <div class="card-wrapper">
+      <span>
 
-        <article class="glass-card">
+        INTERACTIVE MEDICAL DISCOVERY
 
-          <div
-            class="card-glow"
-            aria-hidden="true"
-          ></div>
+      </span>
 
-          <!-- Card Header -->
+      <div class="experience-counter">
 
-          <div class="card-top">
+        <span class="current-number">
 
-            <span class="card-number">
-              {item.number}
-            </span>
+          01
 
-            <span class="card-category">
-              {item.category}
-            </span>
+        </span>
 
-          </div>
+        <span>/</span>
 
-          <!-- Card Image -->
-
-          <div class="card-media">
-
-            <img
-              src={item.image}
-              alt={item.alt}
-              loading="lazy"
-              decoding="async"
-              width="800"
-              height="500"
-            />
-
-            <div class="image-overlay"></div>
-
-            <span class="image-tag">
-              {item.category}
-            </span>
-
-          </div>
-
-          <!-- Card Content -->
-
-          <div class="card-content">
-
-            <h3>{item.title}</h3>
-
-            <p>{item.description}</p>
-
-          </div>
-
-          <!-- Card Footer -->
-
-          <div class="card-footer">
-
-            <span>{item.tag}</span>
-
-            <span
-              class="card-arrow"
-              aria-hidden="true"
-            >
-              ↗
-            </span>
-
-          </div>
-
-        </article>
+        <span>04</span>
 
       </div>
 
-    ))}
+    </div>
+
+    <!-- ===================================
+         MAIN PORTAL STAGE
+    ==================================== -->
+
+    <div class="portal-stage">
+
+      <!-- =================================
+           CIRCULAR VISUAL
+      ================================== -->
+
+      <div class="portal-visual">
+
+        <!-- Decorative Rings -->
+
+        <div
+          class="portal-ring ring-one"
+          aria-hidden="true"
+        ></div>
+
+        <div
+          class="portal-ring ring-two"
+          aria-hidden="true"
+        ></div>
+
+        <div
+          class="portal-ring ring-three"
+          aria-hidden="true"
+        ></div>
+
+        <!-- Motion Path SVG -->
+
+        <svg
+          class="orbit-svg"
+          viewBox="0 0 600 600"
+          aria-hidden="true"
+        >
+
+          <path
+            class="orbit-path"
+            d="M300 20 A280 280 0 1 1 299.99 20 Z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="0.6"
+            stroke-dasharray="4 9"
+          />
+
+          <g class="orbit-particle">
+
+            <circle
+              cx="0"
+              cy="0"
+              r="9"
+              fill="#737fe0"
+              opacity="0.25"
+            />
+
+            <circle
+              cx="0"
+              cy="0"
+              r="4"
+              fill="#fcf9f3"
+            />
+
+          </g>
+
+          <g class="orbit-particle">
+
+            <circle
+              cx="0"
+              cy="0"
+              r="8"
+              fill="#737fe0"
+              opacity="0.25"
+            />
+
+            <circle
+              cx="0"
+              cy="0"
+              r="3"
+              fill="#aab5ff"
+            />
+
+          </g>
+
+          <g class="orbit-particle">
+
+            <circle
+              cx="0"
+              cy="0"
+              r="10"
+              fill="#737fe0"
+              opacity="0.25"
+            />
+
+            <circle
+              cx="0"
+              cy="0"
+              r="4"
+              fill="#fcf9f3"
+            />
+
+          </g>
+
+        </svg>
+
+        <!-- Circular Image Frame -->
+
+        <div class="portal-frame">
+
+          {discoveries.map((item, index) => (
+
+            <div
+              class:list={[
+                "portal-slide",
+                {
+                  "initial-slide": index === 0,
+                },
+              ]}
+              aria-hidden={index !== 0 ? "true" : "false"}
+            >
+
+              <img
+                src={item.image}
+                alt={item.alt}
+                width="1000"
+                height="1000"
+                loading="lazy"
+                decoding="async"
+              />
+
+              <div class="portal-overlay"></div>
+
+              <div class="portal-image-label">
+
+                <span>{item.number}</span>
+
+                <span>{item.category}</span>
+
+              </div>
+
+            </div>
+
+          ))}
+
+          <!-- Flip Expand Button -->
+
+          <button
+            type="button"
+            class="expand-button"
+            aria-expanded="false"
+          >
+
+            Expand visual ↗
+
+          </button>
+
+        </div>
+
+        <!-- Decorative Cross -->
+
+        <span
+          class="portal-cross cross-top"
+          aria-hidden="true"
+        >
+          +
+        </span>
+
+        <span
+          class="portal-cross cross-bottom"
+          aria-hidden="true"
+        >
+          +
+        </span>
+
+      </div>
+
+      <!-- =================================
+           DISCOVERY INFORMATION
+      ================================== -->
+
+      <div class="portal-information">
+
+        <!-- Morphing Medical Symbol -->
+
+        <div class="medical-symbol-container">
+
+          <svg
+            class="medical-symbol-svg"
+            viewBox="0 0 100 100"
+            fill="none"
+            aria-hidden="true"
+          >
+
+            <path
+              class="medical-symbol"
+              d={discoveries[0].symbol}
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+
+            {discoveries.map((item) => (
+
+              <path
+                class="symbol-target"
+                d={item.symbol}
+                visibility="hidden"
+              />
+
+            ))}
+
+          </svg>
+
+          <span class="symbol-caption">
+
+            THE ART OF MEDICINE
+
+          </span>
+
+        </div>
+
+        <!-- Dynamic Chapter Content -->
+
+        <div
+          class="portal-content-stack"
+          aria-live="polite"
+        >
+
+          {discoveries.map((item, index) => (
+
+            <article
+              class:list={[
+                "portal-content",
+                {
+                  "initial-content": index === 0,
+                },
+              ]}
+              aria-hidden={index !== 0 ? "true" : "false"}
+            >
+
+              <span class="portal-category">
+
+                {item.number} — {item.category}
+
+              </span>
+
+              <h3>
+
+                {item.title}
+
+              </h3>
+
+              <p>
+
+                {item.description}
+
+              </p>
+
+              <div class="portal-tag">
+
+                <span></span>
+
+                {item.tag}
+
+              </div>
+
+            </article>
+
+          ))}
+
+        </div>
+
+        <!-- =================================
+             ROTATING DISCOVERY DIAL
+        ================================== -->
+
+        <div class="dial-controls">
+
+          <div class="dial-area">
+
+            <div
+              class="dial-pointer"
+              aria-hidden="true"
+            ></div>
+
+            <div
+              class="discovery-dial"
+              aria-hidden="true"
+            >
+
+              <span class="dial-number dial-top">
+
+                01
+
+              </span>
+
+              <span class="dial-number dial-right">
+
+                02
+
+              </span>
+
+              <span class="dial-number dial-bottom">
+
+                03
+
+              </span>
+
+              <span class="dial-number dial-left">
+
+                04
+
+              </span>
+
+              <div class="dial-center">
+
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.3"
+                >
+
+                  <path
+                    d="M12 2v20M2 12h20"
+                  />
+
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="7"
+                  />
+
+                </svg>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="dial-description">
+
+            <span>
+
+              ROTATE TO EXPLORE
+
+            </span>
+
+            <p>
+
+              Drag the dial to discover
+              another chapter.
+
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ===================================
+         CHAPTER NAVIGATION
+    ==================================== -->
+
+    <div class="discovery-navigation">
+
+      <button
+        class="discovery-prev navigation-arrow"
+        type="button"
+        aria-label="Previous discovery"
+      >
+
+        ←
+
+      </button>
+
+      <div
+        class="discovery-tabs"
+        aria-label="Choose academic discovery"
+      >
+
+        {discoveries.map((item, index) => (
+
+          <button
+            type="button"
+            class:list={[
+              "discovery-tab",
+              {
+                active: index === 0,
+              },
+            ]}
+            aria-pressed={index === 0 ? "true" : "false"}
+          >
+
+            <span>{item.number}</span>
+
+            {item.shortName}
+
+          </button>
+
+        ))}
+
+      </div>
+
+      <button
+        class="discovery-next navigation-arrow"
+        type="button"
+        aria-label="Next discovery"
+      >
+
+        →
+
+      </button>
+
+    </div>
+
+    <!-- ===================================
+         PROGRESS BAR
+    ==================================== -->
+
+    <div
+      class="discovery-progress"
+      aria-hidden="true"
+    >
+
+      <div class="discovery-progress-fill"></div>
+
+    </div>
+
+    <div class="experience-footer">
+
+      <span>
+
+        KNOWLEDGE · SCIENCE · COMPASSION
+
+      </span>
+
+      <span class="scroll-hint">
+
+        SCROLL TO DISCOVER ↓
+
+      </span>
+
+    </div>
 
   </div>
 
-  <!-- ======================================
+  <!-- =====================================
+       INFINITE TYPOGRAPHY
+  ====================================== -->
+
+  <div
+    class="discovery-marquee"
+    aria-hidden="true"
+  >
+
+    <div class="marquee-track">
+
+      {[0, 1].map(() => (
+
+        <div class="marquee-group">
+
+          <span>Discover.</span>
+
+          <span class="marquee-star">✳</span>
+
+          <span class="outline-text">Understand.</span>
+
+          <span class="marquee-star">✳</span>
+
+          <span>Experience.</span>
+
+          <span class="marquee-star">✳</span>
+
+          <span class="outline-text">Heal.</span>
+
+          <span class="marquee-star">✳</span>
+
+        </div>
+
+      ))}
+
+    </div>
+
+  </div>
+
+  <!-- =====================================
        CLOSING STATEMENT
-  ======================================= -->
+  ====================================== -->
 
   <div class="discovery-closing">
 
@@ -220,30 +674,60 @@ const discoveries = [
 
   </div>
 
-  <!-- Chapter Footer -->
+  <!-- =====================================
+       SECTION FOOTER
+  ====================================== -->
 
   <footer class="discovery-footer">
 
     <span>
+
       S.R. MEDICAL COLLEGE & HOSPITAL
+
     </span>
 
     <span>
+
       THE JOURNEY CONTINUES ↓
+
     </span>
 
   </footer>
 
-</section>
+  <!-- No JavaScript Fallback -->
 
-<!-- ========================================
-     ANIMATION SCRIPT
-========================================= -->
+  <noscript>
+
+    <div class="fallback-content">
+
+      {discoveries.map((item) => (
+
+        <article>
+
+          <img
+            src={item.image}
+            alt={item.alt}
+            loading="lazy"
+          />
+
+          <h3>{item.title}</h3>
+
+          <p>{item.description}</p>
+
+        </article>
+
+      ))}
+
+    </div>
+
+  </noscript>
+
+</section>
 
 <script>
 
   import {
-    initializeDiscovery
+    initializeDiscovery,
   } from "../animations/discoveryAnimation.js";
 
   const section =
@@ -254,10 +738,6 @@ const discoveries = [
   let cleanup: (() => void) | null = null;
 
   let disposed = false;
-
-  // ======================================
-  // INITIALIZE ANIMATIONS
-  // ======================================
 
   async function initialize() {
 
@@ -270,10 +750,6 @@ const discoveries = [
   }
 
   initialize();
-
-  // ======================================
-  // CLEANUP
-  // ======================================
 
   function destroy() {
 
@@ -293,26 +769,14 @@ const discoveries = [
   }
 
   document.addEventListener(
-
     "astro:before-swap",
-
     destroy,
-
     { once: true }
-
   );
-
-  // ======================================
-  // HOT MODULE REPLACEMENT
-  // ======================================
 
   if (import.meta.hot) {
 
-    import.meta.hot.dispose(() => {
-
-      destroy();
-
-    });
+    import.meta.hot.dispose(destroy);
 
   }
 
@@ -321,22 +785,36 @@ const discoveries = [
 <style>
 
   /* ========================================
-     MAIN SECTION
+     ROYAL SAPPHIRE THEME
   ======================================== */
 
   .discovery-section {
+
+    --discovery-dark: #080b30;
+    --discovery-primary: #10154f;
+    --discovery-royal: #2834a0;
+    --discovery-accent: #737fe0;
+    --discovery-light: #aab5ff;
+    --discovery-lavender: #d6d9f4;
+    --discovery-pearl: #fcf9f3;
 
     position: relative;
 
     isolation: isolate;
 
-    overflow: hidden;
+    padding: 120px 6vw 45px;
 
-    padding: 130px 7vw 50px;
+    background:
+      radial-gradient(
+        ellipse at 70% 20%,
+        #2834a0 0%,
+        #10154f 40%,
+        #080b30 100%
+      );
 
-    background: #291019;
+    color: var(--discovery-pearl);
 
-    color: #f8e9d2;
+    scroll-margin-top: 90px;
 
   }
 
@@ -348,26 +826,18 @@ const discoveries = [
 
     position: absolute;
 
-    top: 15%;
+    inset: 0;
 
-    right: -10%;
-
-    width: 65vw;
-
-    height: 65vw;
-
-    border-radius: 50%;
-
-    background: radial-gradient(
-      circle,
-      rgba(160, 65, 90, 0.35),
-      rgba(101, 30, 50, 0.12) 45%,
-      transparent 70%
-    );
-
-    z-index: -1;
+    background:
+      radial-gradient(
+        ellipse at 25% 45%,
+        rgba(115, 127, 224, 0.15),
+        transparent 45%
+      );
 
     pointer-events: none;
+
+    z-index: -1;
 
   }
 
@@ -380,21 +850,27 @@ const discoveries = [
     background-image:
 
       linear-gradient(
-        rgba(248, 233, 210, 0.025) 1px,
+        rgba(214, 217, 244, 0.035) 1px,
         transparent 1px
       ),
 
       linear-gradient(
         90deg,
-        rgba(248, 233, 210, 0.025) 1px,
+        rgba(214, 217, 244, 0.035) 1px,
         transparent 1px
       );
 
     background-size: 80px 80px;
 
-    z-index: -1;
+    mask-image:
+      linear-gradient(
+        black,
+        transparent 85%
+      );
 
     pointer-events: none;
+
+    z-index: -1;
 
   }
 
@@ -402,21 +878,21 @@ const discoveries = [
 
     position: absolute;
 
-    top: 40px;
+    top: 0;
 
-    right: -30px;
+    right: 0;
 
     font-family: var(--font-heading);
 
-    font-size: 38vw;
+    font-size: 30vw;
 
     line-height: 1;
 
-    color: rgba(248, 233, 210, 0.025);
-
-    z-index: -1;
+    color: rgba(214, 217, 244, 0.035);
 
     pointer-events: none;
+
+    z-index: -1;
 
   }
 
@@ -428,11 +904,17 @@ const discoveries = [
 
     display: flex;
 
-    justify-content: space-between;
-
     align-items: center;
 
+    justify-content: space-between;
+
     gap: 20px;
+
+    font-family: var(--font-display);
+
+    font-size: 10px;
+
+    letter-spacing: 0.18em;
 
   }
 
@@ -444,12 +926,6 @@ const discoveries = [
 
     gap: 15px;
 
-    font-size: 11px;
-
-    letter-spacing: 0.18em;
-
-    font-weight: 600;
-
   }
 
   .label-line {
@@ -458,31 +934,27 @@ const discoveries = [
 
     height: 1px;
 
-    background: #c49a80;
+    background: var(--discovery-light);
 
   }
 
   .chapter-index {
 
-    font-size: 11px;
-
-    letter-spacing: 0.2em;
-
-    color: #c49a80;
+    color: var(--discovery-light);
 
   }
 
   /* ========================================
-     HEADING
+     MAIN HEADING
   ======================================== */
 
   .discovery-title {
 
+    max-width: 1100px;
+
+    margin: 90px auto 65px;
+
     text-align: center;
-
-    max-width: 1000px;
-
-    margin: 100px auto 85px;
 
     perspective: 1000px;
 
@@ -490,11 +962,13 @@ const discoveries = [
 
   .eyebrow {
 
+    font-family: var(--font-display);
+
     font-size: 11px;
 
-    letter-spacing: 0.25em;
+    letter-spacing: 0.22em;
 
-    color: #c49a80;
+    color: var(--discovery-light);
 
   }
 
@@ -502,7 +976,7 @@ const discoveries = [
 
     font-family: var(--font-heading);
 
-    font-size: clamp(50px, 7.5vw, 115px);
+    font-size: clamp(48px, 8vw, 120px);
 
     font-weight: 400;
 
@@ -512,13 +986,15 @@ const discoveries = [
 
     margin: 25px 0;
 
+    color: var(--discovery-pearl);
+
   }
 
   .discovery-heading em {
 
     display: block;
 
-    color: #c49a80;
+    color: var(--discovery-light);
 
     font-weight: 400;
 
@@ -526,300 +1002,220 @@ const discoveries = [
 
   .discovery-intro {
 
-    max-width: 600px;
+    max-width: 620px;
 
     margin: auto;
 
     font-size: 17px;
 
-    line-height: 1.8;
+    line-height: 1.85;
 
-    color: rgba(248, 233, 210, 0.7);
-
-  }
-
-  /* ========================================
-     CARD GRID
-  ======================================== */
-
-  .discovery-grid {
-
-    display: grid;
-
-    grid-template-columns:
-      repeat(2, minmax(0, 1fr));
-
-    gap: 30px;
-
-    max-width: 1300px;
-
-    margin: auto;
-
-  }
-
-  .card-wrapper {
-
-    perspective: 1200px;
-
-    min-width: 0;
-
-    display: flex;
+    color: var(--discovery-lavender);
 
   }
 
   /* ========================================
-     GLASSMORPHISM
+     INTERACTIVE EXPERIENCE
   ======================================== */
 
-  .glass-card {
-
-    --mouse-x: 50%;
-
-    --mouse-y: 50%;
-
-    --glow-opacity: 0;
+  .discovery-experience {
 
     position: relative;
 
-    width: 100%;
+    isolation: isolate;
 
     display: flex;
 
     flex-direction: column;
 
-    padding: 25px;
+    justify-content: center;
 
-    border-radius: 26px;
+    max-width: 1500px;
 
-    background: linear-gradient(
-      145deg,
-      rgba(248, 233, 210, 0.10),
-      rgba(248, 233, 210, 0.025)
-    );
+    margin: auto;
 
-    border:
-      1px solid rgba(248, 233, 210, 0.16);
-
-    backdrop-filter: blur(14px);
-
-    -webkit-backdrop-filter: blur(14px);
-
-    box-shadow:
-      0 15px 45px rgba(0, 0, 0, 0.16),
-      inset 0 1px 0 rgba(255, 255, 255, 0.06);
-
-    transform-style: preserve-3d;
-
-    overflow: hidden;
-
-    isolation: isolate;
+    padding: 30px 0;
 
   }
 
-  .card-glow {
+  .experience-header {
 
-    position: absolute;
+    display: flex;
 
-    inset: 0;
+    justify-content: space-between;
 
-    background: radial-gradient(
-      350px circle at var(--mouse-x) var(--mouse-y),
-      rgba(196, 154, 128, 0.20),
-      transparent 70%
-    );
+    align-items: center;
 
-    opacity: var(--glow-opacity);
+    gap: 15px;
 
-    transition: opacity 0.4s ease;
+    padding-bottom: 18px;
 
-    pointer-events: none;
+    border-bottom:
+      1px solid rgba(214, 217, 244, 0.2);
 
-    z-index: -1;
+    font-family: var(--font-display);
+
+    font-size: 10px;
+
+    letter-spacing: 0.15em;
+
+    color: var(--discovery-light);
 
   }
 
-  /* ========================================
-     CARD TOP
-  ======================================== */
-
-  .card-top {
+  .experience-counter {
 
     display: flex;
 
     align-items: center;
 
-    justify-content: space-between;
-
-    gap: 15px;
-
-    margin-bottom: 22px;
+    gap: 10px;
 
   }
 
-  .card-number {
+  .current-number {
 
     font-family: var(--font-heading);
 
     font-size: 32px;
 
-    color: #c49a80;
+    line-height: 1;
 
-  }
-
-  .card-category {
-
-    font-size: 10px;
-
-    letter-spacing: 0.16em;
-
-    color: rgba(248, 233, 210, 0.65);
+    color: var(--discovery-pearl);
 
   }
 
   /* ========================================
-     CARD IMAGE
+     PORTAL STAGE
   ======================================== */
 
-  .card-media {
+  .portal-stage {
 
     position: relative;
 
-    aspect-ratio: 16 / 10;
+    display: grid;
 
-    border-radius: 16px;
+    grid-template-columns:
+      minmax(0, 1.1fr)
+      minmax(0, 0.9fr);
 
-    overflow: hidden;
+    align-items: center;
 
-    background: #3c202b;
+    gap: 6vw;
+
+    padding: 25px 0;
 
   }
 
-  .card-media img {
+  /* ========================================
+     CIRCULAR PORTAL
+  ======================================== */
 
-    position: absolute;
+  .portal-visual {
 
-    top: -10%;
+    position: relative;
 
-    left: 0;
+    isolation: isolate;
 
-    display: block;
+    display: grid;
+
+    place-items: center;
 
     width: 100%;
 
-    height: 120%;
+    max-width: 580px;
 
-    object-fit: cover;
+    aspect-ratio: 1;
+
+    margin: auto;
+
+    touch-action: pan-y;
 
   }
 
-  .image-overlay {
+  .portal-frame {
+
+    position: relative;
+
+    width: 84%;
+
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+
+    overflow: hidden;
+
+    background: var(--discovery-dark);
+
+    border:
+      1px solid rgba(214, 217, 244, 0.4);
+
+    box-shadow:
+      0 0 70px rgba(115, 127, 224, 0.15);
+
+  }
+
+  .portal-slide {
 
     position: absolute;
 
     inset: 0;
 
-    background: linear-gradient(
-      transparent 40%,
-      rgba(41, 16, 25, 0.65)
-    );
+    visibility: hidden;
+
+    opacity: 0;
+
+    overflow: hidden;
+
+    transform-origin: center;
+
+  }
+
+  .portal-slide.initial-slide {
+
+    visibility: visible;
+
+    opacity: 1;
+
+  }
+
+  .portal-slide img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+
+  }
+
+  .portal-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+      linear-gradient(
+        transparent 40%,
+        rgba(8, 11, 48, 0.85)
+      );
 
     pointer-events: none;
 
   }
 
-  .image-tag {
+  .portal-image-label {
 
     position: absolute;
 
-    left: 16px;
+    bottom: 19%;
 
-    bottom: 16px;
+    left: 0;
 
-    padding: 9px 14px;
-
-    border-radius: 30px;
-
-    background: rgba(41, 16, 25, 0.65);
-
-    border:
-      1px solid rgba(248, 233, 210, 0.25);
-
-    backdrop-filter: blur(8px);
-
-    -webkit-backdrop-filter: blur(8px);
-
-    font-size: 9px;
-
-    letter-spacing: 0.1em;
-
-  }
-
-  /* ========================================
-     CARD CONTENT
-  ======================================== */
-
-  .card-content {
-
-    padding: 26px 0;
-
-    flex: 1;
-
-  }
-
-  .card-content h3 {
-
-    font-family: var(--font-heading);
-
-    font-size: clamp(28px, 3vw, 46px);
-
-    font-weight: 400;
-
-    line-height: 1.15;
-
-    margin-bottom: 15px;
-
-  }
-
-  .card-content p {
-
-    font-size: 15px;
-
-    line-height: 1.8;
-
-    color: rgba(248, 233, 210, 0.65);
-
-  }
-
-  /* ========================================
-     CARD FOOTER
-  ======================================== */
-
-  .card-footer {
-
-    display: flex;
-
-    justify-content: space-between;
-
-    align-items: center;
-
-    gap: 15px;
-
-    padding-top: 18px;
-
-    border-top:
-      1px solid rgba(248, 233, 210, 0.12);
-
-  }
-
-  .card-footer > span:first-child {
-
-    color: #c49a80;
-
-    font-size: 12px;
-
-  }
-
-  .card-arrow {
+    right: 0;
 
     display: flex;
 
@@ -827,37 +1223,826 @@ const discoveries = [
 
     justify-content: center;
 
-    width: 42px;
+    gap: 12px;
 
-    height: 42px;
+    font-family: var(--font-display);
+
+    font-size: 10px;
+
+    letter-spacing: 0.14em;
+
+    color: var(--discovery-pearl);
+
+  }
+
+  .portal-image-label span:first-child {
+
+    font-family: var(--font-heading);
+
+    font-size: 26px;
+
+    color: var(--discovery-light);
+
+  }
+
+  /* ========================================
+     PORTAL RINGS
+  ======================================== */
+
+  .portal-ring {
+
+    position: absolute;
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+  }
+
+  .ring-one {
+
+    inset: 0;
+
+    border:
+      1px solid rgba(214, 217, 244, 0.12);
+
+  }
+
+  .ring-two {
+
+    inset: 4%;
+
+    border:
+      1px dashed rgba(170, 181, 255, 0.35);
+
+  }
+
+  .ring-three {
+
+    inset: 6%;
+
+    border:
+      1px solid rgba(214, 217, 244, 0.25);
+
+  }
+
+  .orbit-svg {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    overflow: visible;
+
+    color: var(--discovery-light);
+
+    pointer-events: none;
+
+  }
+
+  .portal-cross {
+
+    position: absolute;
+
+    color: var(--discovery-light);
+
+    font-size: 22px;
+
+    font-weight: 300;
+
+    pointer-events: none;
+
+  }
+
+  .cross-top {
+
+    top: 4%;
+
+    right: 10%;
+
+  }
+
+  .cross-bottom {
+
+    bottom: 4%;
+
+    left: 10%;
+
+  }
+
+  /* ========================================
+     FLIP EXPANSION BUTTON
+  ======================================== */
+
+  .expand-button {
+
+    position: absolute;
+
+    bottom: 7%;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    z-index: 5;
+
+    padding: 10px 18px;
+
+    border-radius: 30px;
+
+    border:
+      1px solid rgba(214, 217, 244, 0.45);
+
+    background: rgba(8, 11, 48, 0.8);
+
+    color: var(--discovery-pearl);
+
+    font-family: var(--font-body);
+
+    font-size: 11px;
+
+    white-space: nowrap;
+
+    cursor: pointer;
+
+  }
+
+  .expand-button:hover {
+
+    background: var(--discovery-pearl);
+
+    color: var(--discovery-primary);
+
+  }
+
+  /* Expanded visual stays within the stage */
+
+  .is-expanded .portal-visual {
+
+    z-index: 10;
+
+  }
+
+  .is-expanded .portal-frame {
+
+    position: absolute;
+
+    width: min(145%, 760px);
+
+    aspect-ratio: 1.3;
+
+    left: 0;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    border-radius: 30px;
+
+    box-shadow:
+      0 20px 80px rgba(8, 11, 48, 0.65);
+
+  }
+
+  /* ========================================
+     PORTAL INFORMATION
+  ======================================== */
+
+  .portal-information {
+
+    position: relative;
+
+    min-width: 0;
+
+  }
+
+  .medical-symbol-container {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+
+    margin-bottom: 20px;
+
+  }
+
+  .medical-symbol-svg {
+
+    width: 65px;
+
+    height: 65px;
+
+    color: var(--discovery-light);
+
+    overflow: visible;
+
+  }
+
+  .symbol-caption {
+
+    font-family: var(--font-display);
+
+    font-size: 10px;
+
+    letter-spacing: 0.18em;
+
+    color: var(--discovery-light);
+
+  }
+
+  /* ========================================
+     DYNAMIC CONTENT STACK
+  ======================================== */
+
+  .portal-content-stack {
+
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr);
+
+    align-items: start;
+
+  }
+
+  .portal-content {
+
+    grid-area: 1 / 1;
+
+    min-width: 0;
+
+    visibility: hidden;
+
+    opacity: 0;
+
+  }
+
+  .portal-content.initial-content {
+
+    visibility: visible;
+
+    opacity: 1;
+
+  }
+
+  .portal-category {
+
+    display: inline-block;
+
+    font-family: var(--font-display);
+
+    font-size: 11px;
+
+    letter-spacing: 0.18em;
+
+    color: var(--discovery-light);
+
+  }
+
+  .portal-content h3 {
+
+    font-family: var(--font-heading);
+
+    font-size: clamp(40px, 4.8vw, 76px);
+
+    font-weight: 400;
+
+    letter-spacing: -0.035em;
+
+    line-height: 1.08;
+
+    margin: 20px 0;
+
+    color: var(--discovery-pearl);
+
+  }
+
+  .portal-content p {
+
+    max-width: 500px;
+
+    font-size: 15px;
+
+    line-height: 1.85;
+
+    color: var(--discovery-lavender);
+
+  }
+
+  .portal-tag {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-top: 22px;
+
+    font-size: 12px;
+
+    color: var(--discovery-light);
+
+  }
+
+  .portal-tag span {
+
+    width: 25px;
+
+    height: 1px;
+
+    background: var(--discovery-light);
+
+  }
+
+  /* ========================================
+     DRAGGABLE ROTATION DIAL
+  ======================================== */
+
+  .dial-controls {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 25px;
+
+    margin-top: 30px;
+
+  }
+
+  .dial-area {
+
+    position: relative;
+
+    width: 100px;
+
+    height: 100px;
+
+    flex-shrink: 0;
+
+  }
+
+  .discovery-dial {
+
+    position: relative;
+
+    display: grid;
+
+    place-items: center;
+
+    width: 100%;
+
+    height: 100%;
+
+    border-radius: 50%;
+
+    border:
+      1px solid rgba(214, 217, 244, 0.4);
+
+    background:
+      repeating-conic-gradient(
+        from 0deg,
+        rgba(214, 217, 244, 0.13) 0deg 1deg,
+        transparent 1deg 10deg
+      );
+
+    cursor: grab;
+
+    touch-action: none;
+
+    user-select: none;
+
+  }
+
+  .discovery-dial:active {
+
+    cursor: grabbing;
+
+  }
+
+  .dial-center {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 55%;
+
+    height: 55%;
+
+    border-radius: 50%;
+
+    background:
+      radial-gradient(
+        #2834a0,
+        #10154f
+      );
+
+    border:
+      1px solid rgba(214, 217, 244, 0.35);
+
+    color: var(--discovery-light);
+
+  }
+
+  .dial-center svg {
+
+    width: 24px;
+
+    height: 24px;
+
+  }
+
+  .dial-pointer {
+
+    position: absolute;
+
+    top: -5px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 7px;
+
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: var(--discovery-pearl);
+
+    box-shadow:
+      0 0 15px var(--discovery-light);
+
+    z-index: 2;
+
+    pointer-events: none;
+
+  }
+
+  .dial-number {
+
+    position: absolute;
+
+    font-family: var(--font-display);
+
+    font-size: 9px;
+
+    color: var(--discovery-lavender);
+
+  }
+
+  .dial-top {
+
+    top: 5px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+  }
+
+  .dial-right {
+
+    right: 5px;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+  }
+
+  .dial-bottom {
+
+    bottom: 5px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+  }
+
+  .dial-left {
+
+    left: 5px;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+  }
+
+  .dial-description span {
+
+    font-family: var(--font-display);
+
+    font-size: 10px;
+
+    letter-spacing: 0.15em;
+
+    color: var(--discovery-light);
+
+  }
+
+  .dial-description p {
+
+    max-width: 180px;
+
+    margin-top: 8px;
+
+    font-size: 12px;
+
+    line-height: 1.6;
+
+    color: var(--discovery-lavender);
+
+  }
+
+  /* ========================================
+     NAVIGATION
+  ======================================== */
+
+  .discovery-navigation {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    margin-top: 15px;
+
+  }
+
+  .discovery-tabs {
+
+    display: grid;
+
+    grid-template-columns:
+      repeat(4, minmax(0, 1fr));
+
+    gap: 8px;
+
+    width: min(100%, 800px);
+
+  }
+
+  .discovery-tab {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 10px;
+
+    min-width: 0;
+
+    padding: 16px 12px;
+
+    border-radius: 50px;
+
+    border:
+      1px solid rgba(214, 217, 244, 0.2);
+
+    background:
+      rgba(214, 217, 244, 0.04);
+
+    color: var(--discovery-pearl);
+
+    font-family: var(--font-body);
+
+    font-size: 12px;
+
+    cursor: pointer;
+
+    transition:
+      background 0.35s ease,
+      color 0.35s ease,
+      border-color 0.35s ease;
+
+  }
+
+  .discovery-tab span {
+
+    font-size: 10px;
+
+    opacity: 0.65;
+
+  }
+
+  .discovery-tab.active {
+
+    background: var(--discovery-lavender);
+
+    color: var(--discovery-primary);
+
+    border-color: var(--discovery-lavender);
+
+  }
+
+  .discovery-tab:hover:not(.active) {
+
+    background:
+      rgba(214, 217, 244, 0.15);
+
+  }
+
+  .navigation-arrow {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 48px;
+
+    height: 48px;
 
     flex-shrink: 0;
 
     border-radius: 50%;
 
     border:
-      1px solid rgba(248, 233, 210, 0.25);
+      1px solid rgba(214, 217, 244, 0.3);
 
-    font-size: 20px;
+    background: transparent;
+
+    color: var(--discovery-pearl);
+
+    font-size: 23px;
+
+    cursor: pointer;
 
     transition:
       background 0.3s ease,
-      color 0.3s ease,
-      transform 0.3s ease;
+      color 0.3s ease;
 
   }
 
-  @media (hover: hover) {
+  .navigation-arrow:hover {
 
-    .glass-card:hover .card-arrow {
+    background: var(--discovery-pearl);
 
-      background: #f8e9d2;
+    color: var(--discovery-primary);
 
-      color: #651e32;
+  }
 
-      transform: rotate(10deg);
+  button:focus-visible {
 
-    }
+    outline:
+      2px solid var(--discovery-light);
+
+    outline-offset: 4px;
+
+  }
+
+  /* ========================================
+     PROGRESS
+  ======================================== */
+
+  .discovery-progress {
+
+    height: 2px;
+
+    margin-top: 25px;
+
+    background:
+      rgba(214, 217, 244, 0.15);
+
+    overflow: hidden;
+
+  }
+
+  .discovery-progress-fill {
+
+    width: 100%;
+
+    height: 100%;
+
+    background:
+      linear-gradient(
+        90deg,
+        #737fe0,
+        #fcf9f3
+      );
+
+    transform: scaleX(0.25);
+
+    transform-origin: left center;
+
+  }
+
+  .experience-footer {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-top: 16px;
+
+    font-family: var(--font-display);
+
+    font-size: 9px;
+
+    letter-spacing: 0.12em;
+
+    color: var(--discovery-light);
+
+  }
+
+  .scroll-hint {
+
+    display: none;
+
+  }
+
+  .is-cinematic .scroll-hint {
+
+    display: inline;
+
+  }
+
+  /* ========================================
+     INFINITE MARQUEE
+  ======================================== */
+
+  .discovery-marquee {
+
+    overflow: hidden;
+
+    margin: 100px 0 0;
+
+    padding: 25px 0;
+
+    border-top:
+      1px solid rgba(214, 217, 244, 0.12);
+
+    border-bottom:
+      1px solid rgba(214, 217, 244, 0.12);
+
+  }
+
+  .marquee-track {
+
+    display: flex;
+
+    width: max-content;
+
+  }
+
+  .marquee-group {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 45px;
+
+    padding-right: 45px;
+
+    white-space: nowrap;
+
+  }
+
+  .marquee-group span {
+
+    font-family: var(--font-heading);
+
+    font-size: clamp(50px, 8vw, 120px);
+
+    font-weight: 400;
+
+    line-height: 1.2;
+
+    color: var(--discovery-lavender);
+
+  }
+
+  .marquee-group .outline-text {
+
+    color: transparent;
+
+    -webkit-text-stroke:
+      1px var(--discovery-light);
+
+  }
+
+  .marquee-group .marquee-star {
+
+    font-size: 30px;
+
+    color: var(--discovery-accent);
 
   }
 
@@ -875,7 +2060,7 @@ const discoveries = [
 
     gap: 30px;
 
-    margin: 110px auto 80px;
+    margin: 100px auto 80px;
 
   }
 
@@ -886,7 +2071,7 @@ const discoveries = [
     height: 1px;
 
     background:
-      rgba(248, 233, 210, 0.25);
+      rgba(214, 217, 244, 0.3);
 
   }
 
@@ -894,11 +2079,13 @@ const discoveries = [
 
     font-family: var(--font-heading);
 
-    font-size: clamp(24px, 3vw, 42px);
+    font-size: clamp(25px, 3.5vw, 48px);
 
     line-height: 1.4;
 
     text-align: center;
+
+    color: var(--discovery-pearl);
 
   }
 
@@ -906,13 +2093,9 @@ const discoveries = [
 
     display: block;
 
-    color: #c49a80;
+    color: var(--discovery-light);
 
   }
-
-  /* ========================================
-     FOOTER
-  ======================================== */
 
   .discovery-footer {
 
@@ -922,16 +2105,68 @@ const discoveries = [
 
     gap: 20px;
 
+    padding-top: 30px;
+
+    border-top:
+      1px solid rgba(214, 217, 244, 0.15);
+
+    font-family: var(--font-display);
+
     font-size: 10px;
 
     letter-spacing: 0.12em;
 
-    color: rgba(248, 233, 210, 0.6);
+    color: var(--discovery-lavender);
 
-    border-top:
-      1px solid rgba(248, 233, 210, 0.12);
+  }
 
-    padding-top: 30px;
+  /* ========================================
+     DESKTOP PINNED EXPERIENCE
+  ======================================== */
+
+  @media
+    (min-width: 901px)
+    and (min-height: 700px)
+    and (prefers-reduced-motion: no-preference) {
+
+    .discovery-experience.is-cinematic {
+
+      height: 100svh;
+
+      padding: 100px 0 25px;
+
+    }
+
+    .is-cinematic .portal-visual {
+
+      max-width:
+        min(
+          580px,
+          calc(100svh - 300px)
+        );
+
+    }
+
+    .is-cinematic .portal-stage {
+
+      flex: 1;
+
+      min-height: 0;
+
+      padding: 15px 0;
+
+    }
+
+    .is-cinematic .portal-content h3 {
+
+      font-size:
+        clamp(
+          36px,
+          min(4.8vw, 7vh),
+          76px
+        );
+
+    }
 
   }
 
@@ -949,23 +2184,55 @@ const discoveries = [
 
     .discovery-title {
 
-      margin: 70px auto 55px;
+      margin: 65px auto 40px;
 
     }
 
-    .discovery-grid {
+    .portal-stage {
 
-      gap: 20px;
+      grid-template-columns: 1fr;
+
+      gap: 35px;
 
     }
 
-    .glass-card {
+    .portal-visual {
 
-      padding: 18px;
+      max-width: 480px;
 
-      backdrop-filter: blur(8px);
+    }
 
-      -webkit-backdrop-filter: blur(8px);
+    .portal-information {
+
+      max-width: 650px;
+
+      margin: auto;
+
+      width: 100%;
+
+    }
+
+    .portal-content h3 {
+
+      font-size: clamp(42px, 7vw, 65px);
+
+    }
+
+    .is-expanded .portal-frame {
+
+      width: 100%;
+
+      left: 0;
+
+      aspect-ratio: 1;
+
+      border-radius: 25px;
+
+    }
+
+    .discovery-navigation {
+
+      margin-top: 35px;
 
     }
 
@@ -977,15 +2244,35 @@ const discoveries = [
 
   @media (max-width: 650px) {
 
-    .discovery-grid {
+    .discovery-section {
 
-      grid-template-columns: 1fr;
+      padding: 80px 5vw 30px;
+
+    }
+
+    .discovery-header {
+
+      font-size: 9px;
+
+      letter-spacing: 0.08em;
+
+    }
+
+    .label-line {
+
+      width: 20px;
+
+    }
+
+    .discovery-title {
+
+      margin: 55px auto 30px;
 
     }
 
     .discovery-heading {
 
-      font-size: clamp(45px, 11vw, 70px);
+      font-size: clamp(43px, 11vw, 70px);
 
     }
 
@@ -995,21 +2282,140 @@ const discoveries = [
 
     }
 
-    .discovery-label {
+    .experience-header {
+
+      font-size: 8px;
+
+    }
+
+    .portal-stage {
+
+      gap: 25px;
+
+    }
+
+    .portal-visual {
+
+      max-width: 380px;
+
+    }
+
+    .portal-image-label {
+
+      font-size: 8px;
+
+      gap: 8px;
+
+    }
+
+    .expand-button {
+
+      padding: 8px 13px;
+
+      font-size: 10px;
+
+    }
+
+    .medical-symbol-svg {
+
+      width: 48px;
+
+      height: 48px;
+
+    }
+
+    .symbol-caption {
 
       font-size: 9px;
 
     }
 
-    .label-line {
+    .portal-content h3 {
 
-      width: 25px;
+      font-size: clamp(36px, 9vw, 55px);
+
+    }
+
+    .portal-content p {
+
+      font-size: 14px;
+
+    }
+
+    .dial-controls {
+
+      gap: 18px;
+
+      margin-top: 25px;
+
+    }
+
+    .dial-area {
+
+      width: 85px;
+
+      height: 85px;
+
+    }
+
+    .discovery-tabs {
+
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+      gap: 6px;
+
+    }
+
+    .discovery-navigation {
+
+      gap: 8px;
+
+    }
+
+    .discovery-tab {
+
+      padding: 12px 6px;
+
+      font-size: 11px;
+
+      gap: 5px;
+
+    }
+
+    .navigation-arrow {
+
+      width: 34px;
+
+      height: 34px;
+
+      font-size: 17px;
+
+    }
+
+    .experience-footer {
+
+      font-size: 8px;
+
+    }
+
+    .discovery-marquee {
+
+      margin-top: 55px;
+
+    }
+
+    .marquee-group {
+
+      gap: 25px;
+
+      padding-right: 25px;
 
     }
 
     .discovery-closing {
 
-      margin: 65px auto 45px;
+      margin: 60px auto 45px;
 
       gap: 15px;
 
@@ -1029,14 +2435,6 @@ const discoveries = [
 
     }
 
-    .discovery-orb {
-
-      width: 100vw;
-
-      height: 100vw;
-
-    }
-
   }
 
   /* ========================================
@@ -1045,18 +2443,59 @@ const discoveries = [
 
   @media (prefers-reduced-motion: reduce) {
 
-    .card-glow,
-    .card-arrow {
+    .discovery-tab,
+    .navigation-arrow {
 
       transition: none;
 
     }
 
-    .glass-card:hover .card-arrow {
+    .dial-controls,
+    .orbit-particle {
 
-      transform: none;
+      display: none;
 
     }
+
+  }
+
+  /* ========================================
+     NO JAVASCRIPT FALLBACK
+  ======================================== */
+
+  .fallback-content {
+
+    display: grid;
+
+    grid-template-columns:
+      repeat(
+        auto-fit,
+        minmax(min(100%, 250px), 1fr)
+      );
+
+    gap: 20px;
+
+    margin-top: 40px;
+
+  }
+
+  .fallback-content img {
+
+    width: 100%;
+
+    aspect-ratio: 16 / 10;
+
+    object-fit: cover;
+
+    border-radius: 20px;
+
+  }
+
+  .fallback-content h3 {
+
+    margin: 15px 0;
+
+    color: var(--discovery-pearl);
 
   }
 

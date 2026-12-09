@@ -57,7 +57,9 @@ const highlights = [
   class="about-section"
 >
 
-  <!-- Ambient Background -->
+  <!-- ======================================
+       AMBIENT BACKGROUND
+  ======================================= -->
 
   <div
     class="about-orb"
@@ -71,355 +73,491 @@ const highlights = [
     SR
   </div>
 
-  <!-- Section Header -->
+  <div class="about-container">
 
-  <header class="about-header">
+    <!-- ====================================
+         SECTION HEADER
+    ===================================== -->
 
-    <div class="about-label">
+    <header class="about-header">
 
-      <span></span>
+      <div class="about-label">
 
-      DISCOVER OUR INSTITUTION
+        <span></span>
+
+        DISCOVER OUR INSTITUTION
+
+      </div>
+
+      <span class="about-chapter">
+
+        CHAPTER — 01
+
+      </span>
+
+    </header>
+
+    <!-- ====================================
+         MAIN HEADING
+    ===================================== -->
+
+    <div class="about-title">
+
+      <span class="eyebrow">
+
+        NURTURING EXCELLENCE IN HEALTHCARE & EDUCATION
+
+      </span>
+
+      <h2 class="about-heading">
+
+        A legacy of healing.
+
+        <em>A promise of learning.</em>
+
+      </h2>
+
+      <p class="about-intro">
+
+        A place where medical knowledge meets
+        human compassion, and education becomes
+        the foundation of a meaningful future.
+
+      </p>
 
     </div>
 
-    <span>ABOUT US</span>
+    <!-- ====================================
+         ABOUT COLLEGE LAYOUT
+    ===================================== -->
 
-  </header>
+    <div class="about-layout">
 
-  <!-- Main Heading -->
+      <!-- CAMPUS IMAGE -->
 
-  <div class="about-title">
+      <div
+        class="about-media"
+        id="about-campus-media"
+      >
 
-    <span class="eyebrow">
+        <img
+          src="/images/campus/about-campus.png"
+          alt="S.R. Medical College and Hospital campus"
+          loading="lazy"
+          decoding="async"
+          width="1000"
+          height="1200"
+        />
 
-      NURTURING EXCELLENCE IN HEALTHCARE & EDUCATION
+        <div class="media-overlay"></div>
 
-    </span>
+        <!-- IMAGE TOP LABEL -->
 
-    <h2 class="about-heading">
+        <div class="media-top">
 
-      A legacy of healing.
+          <span class="media-tag">
 
-      <em>A promise of learning.</em>
+            <span class="media-tag-dot"></span>
 
-    </h2>
-
-    <p class="about-intro">
-
-      A place where medical knowledge meets
-      human compassion, and education becomes
-      the foundation of a meaningful future.
-
-    </p>
-
-  </div>
-
-  <!-- About College Layout -->
-
-  <div class="about-layout">
-
-    <!-- Campus Image -->
-
-    <div class="about-media">
-
-      <img
-        src="/images/campus/about-campus.png"
-        alt="S.R. Medical College and Hospital campus"
-        loading="lazy"
-        decoding="async"
-        width="1000"
-        height="1200"
-      />
-
-      <div class="media-overlay"></div>
-
-      <div class="campus-glass">
-
-        <span class="campus-dot"></span>
-
-        <div>
-
-          <span class="campus-label">
-
-            OUR INSTITUTION
+            THE CAMPUS EXPERIENCE
 
           </span>
 
-          <h3>
+          <span class="media-index">
 
-            S.R. Medical College
+            SR / 01
 
-          </h3>
+          </span>
 
-          <p>
+        </div>
 
-            Morena, Madhya Pradesh
+        <!-- FLOATING GLASS PANEL -->
 
-          </p>
+        <div class="campus-glass">
+
+          <span class="campus-dot"></span>
+
+          <div class="campus-details">
+
+            <span class="campus-label">
+
+              OUR INSTITUTION
+
+            </span>
+
+            <h3>
+
+              S.R. Medical College
+
+            </h3>
+
+            <p>
+
+              Morena, Madhya Pradesh
+
+            </p>
+
+          </div>
+
+          <!-- FLIP EXPANSION BUTTON -->
+
+          <button
+            type="button"
+            class="campus-expand"
+            aria-expanded="false"
+            aria-controls="about-campus-media"
+          >
+
+            <span class="expand-label">
+
+              Expand view
+
+            </span>
+
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+            >
+
+              <path
+                d="M14 4H20V10M20 4L13 11M10 20H4V14M4 20L11 13"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+
+            </svg>
+
+          </button>
 
         </div>
 
       </div>
 
+      <!-- ==================================
+           COLLEGE OVERVIEW
+      =================================== -->
+
+      <div class="about-content">
+
+        <span class="eyebrow">
+
+          WHO WE ARE
+
+        </span>
+
+        <h3>
+
+          S.R. Medical College
+
+          <em>& Hospital.</em>
+
+        </h3>
+
+        <p>
+
+          S.R. Medical College & Hospital,
+          located in Morena, Madhya Pradesh,
+          brings together medical education
+          and healthcare with a commitment
+          to learning, clinical excellence
+          and compassionate service.
+
+        </p>
+
+        <p>
+
+          The institution aims to support
+          the development of future healthcare
+          professionals through academic
+          learning, practical clinical experience
+          and an understanding of the healthcare
+          needs of society.
+
+        </p>
+
+        <p>
+
+          By connecting medical education with
+          hospital-based learning, the college
+          seeks to encourage scientific knowledge,
+          professional responsibility and
+          patient-centred healthcare.
+
+        </p>
+
+        <!-- ================================
+             INFORMATION POINTS
+        ================================= -->
+
+        <div class="about-points">
+
+          {information.map((item) => (
+
+            <article class="about-point">
+
+              <span class="point-number">
+
+                {item.number}
+
+              </span>
+
+              <div>
+
+                <h4>{item.title}</h4>
+
+                <p>{item.description}</p>
+
+              </div>
+
+            </article>
+
+          ))}
+
+        </div>
+
+        <!-- MAGNETIC BUTTON -->
+
+        <a
+          href="#vision-mission"
+          class="about-cta"
+          data-magnetic
+        >
+
+          <span data-magnetic-inner>
+
+            Discover our purpose
+
+          </span>
+
+          <span
+            class="cta-arrow"
+            aria-hidden="true"
+          >
+
+            ↗
+
+          </span>
+
+        </a>
+
+      </div>
+
     </div>
 
-    <!-- College Overview -->
+    <!-- ====================================
+         INSTITUTION HIGHLIGHTS
+    ===================================== -->
 
-    <div class="about-content">
+    <div class="highlights-heading">
 
       <span class="eyebrow">
 
-        WHO WE ARE
+        THE FOUNDATION OF OUR INSTITUTION
 
       </span>
 
-      <h3>
+      <h2>
 
-        S.R. Medical College
+        More than education.
 
-        <em>& Hospital.</em>
+        <em>A greater purpose.</em>
 
-      </h3>
+      </h2>
 
-      <p>
+    </div>
 
-        S.R. Medical College & Hospital,
-        located in Morena, Madhya Pradesh,
-        brings together medical education
-        and healthcare with a commitment
-        to learning, clinical excellence
-        and compassionate service.
+    <!-- ====================================
+         HIGHLIGHT CARDS
+    ===================================== -->
 
-      </p>
+    <div class="highlights-grid">
 
-      <p>
+      {highlights.map((item) => (
 
-        The institution aims to support
-        the development of future healthcare
-        professionals through academic
-        learning, practical clinical experience
-        and an understanding of the healthcare
-        needs of society.
+        <div class="highlight-wrapper">
 
-      </p>
+          <article class="highlight-card">
 
-      <p>
+            <div
+              class="highlight-glow"
+              aria-hidden="true"
+            ></div>
 
-        By connecting medical education with
-        hospital-based learning, the college
-        seeks to encourage scientific knowledge,
-        professional responsibility and
-        patient-centred healthcare.
+            <div class="highlight-top">
 
-      </p>
+              <div class="highlight-icon">
 
-      <!-- Information Points -->
+                {item.icon === "education" && (
 
-      <div class="about-points">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
 
-        {information.map((item) => (
+                    <path d="M2 9 12 4 22 9 12 14 2 9Z" />
 
-          <article class="about-point">
+                    <path d="M6 11v6c4 3 8 3 12 0v-6" />
 
-            <span class="point-number">
+                    <path d="M22 9v7" />
 
-              {item.number}
+                  </svg>
 
-            </span>
+                )}
 
-            <div>
+                {item.icon === "clinical" && (
 
-              <h4>{item.title}</h4>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
 
-              <p>{item.description}</p>
+                    <rect
+                      x="3"
+                      y="3"
+                      width="18"
+                      height="18"
+                      rx="4"
+                    />
+
+                    <path d="M12 7v10M7 12h10" />
+
+                  </svg>
+
+                )}
+
+                {item.icon === "research" && (
+
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+
+                    <path d="M9 3h6M10 3v7l-6 9a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2l-6-9V3" />
+
+                    <path d="M7 15h10" />
+
+                  </svg>
+
+                )}
+
+                {item.icon === "heart" && (
+
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+
+                    <path d="M12 21 4 13C-3 6 7-1 12 6c5-7 15 0 8 7Z" />
+
+                    <path d="M6 12H9L11 9L14 15L16 12H18" />
+
+                  </svg>
+
+                )}
+
+              </div>
+
+              <span class="highlight-number">
+
+                / {item.number}
+
+              </span>
+
+            </div>
+
+            <h3>{item.title}</h3>
+
+            <p>{item.description}</p>
+
+            <div class="highlight-bottom">
+
+              <div class="highlight-line"></div>
+
+              <span
+                class="highlight-arrow"
+                aria-hidden="true"
+              >
+
+                ↗
+
+              </span>
 
             </div>
 
           </article>
 
-        ))}
+        </div>
 
-      </div>
+      ))}
 
     </div>
 
-  </div>
+    <!-- ====================================
+         CLOSING STATEMENT
+    ===================================== -->
 
-  <!-- Institution Highlights -->
+    <div class="about-closing">
 
-  <div class="highlights-heading">
+      <span class="closing-line"></span>
 
-    <span class="eyebrow">
+      <p>
 
-      THE FOUNDATION OF OUR INSTITUTION
+        Education creates knowledge.
 
-    </span>
+        <em>Purpose creates impact.</em>
 
-    <h2>
+      </p>
 
-      More than education.
+      <span class="closing-line"></span>
 
-      <em>A greater purpose.</em>
+    </div>
 
-    </h2>
+    <!-- ====================================
+         SECTION FOOTER
+    ===================================== -->
 
-  </div>
+    <footer class="about-footer">
 
-  <div class="highlights-grid">
+      <span>
 
-    {highlights.map((item) => (
+        S.R. MEDICAL COLLEGE & HOSPITAL
 
-      <div class="highlight-wrapper">
+      </span>
 
-        <article class="highlight-card">
+      <span>
 
-          <div
-            class="highlight-glow"
-            aria-hidden="true"
-          ></div>
+        KNOWLEDGE · COMPASSION · PURPOSE
 
-          <div class="highlight-top">
+      </span>
 
-            <div class="highlight-icon">
-
-              {item.icon === "education" && (
-
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.4"
-                  aria-hidden="true"
-                >
-
-                  <path d="M2 9 12 4 22 9 12 14 2 9Z" />
-
-                  <path d="M6 11v6c4 3 8 3 12 0v-6" />
-
-                  <path d="M22 9v7" />
-
-                </svg>
-
-              )}
-
-              {item.icon === "clinical" && (
-
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.4"
-                  aria-hidden="true"
-                >
-
-                  <rect
-                    x="3"
-                    y="3"
-                    width="18"
-                    height="18"
-                    rx="4"
-                  />
-
-                  <path d="M12 7v10M7 12h10" />
-
-                </svg>
-
-              )}
-
-              {item.icon === "research" && (
-
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.4"
-                  aria-hidden="true"
-                >
-
-                  <path d="M9 3h6M10 3v7l-6 9a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2l-6-9V3" />
-
-                  <path d="M7 15h10" />
-
-                </svg>
-
-              )}
-
-              {item.icon === "heart" && (
-
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.4"
-                  aria-hidden="true"
-                >
-
-                  <path d="M12 21 4 13C-3 6 7-1 12 6c5-7 15 0 8 7Z" />
-
-                </svg>
-
-              )}
-
-            </div>
-
-            <span class="highlight-number">
-
-              {item.number}
-
-            </span>
-
-          </div>
-
-          <h3>{item.title}</h3>
-
-          <p>{item.description}</p>
-
-          <div class="highlight-line"></div>
-
-        </article>
-
-      </div>
-
-    ))}
+    </footer>
 
   </div>
-
-  <!-- Closing Statement -->
-
-  <div class="about-closing">
-
-    <span class="closing-line"></span>
-
-    <p>
-
-      Education creates knowledge.
-
-      <em>Purpose creates impact.</em>
-
-    </p>
-
-    <span class="closing-line"></span>
-
-  </div>
-
-  <!-- Section Footer -->
-
-  <footer class="about-footer">
-
-    <span>
-
-      S.R. MEDICAL COLLEGE & HOSPITAL
-
-    </span>
-
-    <span>
-
-      KNOWLEDGE · COMPASSION · PURPOSE
-
-    </span>
-
-  </footer>
 
 </section>
 
@@ -432,7 +570,7 @@ const highlights = [
   const section =
     document.querySelector("#about");
 
-  let cleanup = null;
+  let cleanup: (() => void) | null = null;
 
   let disposed = false;
 
@@ -450,9 +588,18 @@ const highlights = [
 
   function destroy() {
 
+    if (disposed) return;
+
     disposed = true;
 
     cleanup?.();
+
+    cleanup = null;
+
+    document.removeEventListener(
+      "astro:before-swap",
+      destroy
+    );
 
   }
 
@@ -464,16 +611,7 @@ const highlights = [
 
   if (import.meta.hot) {
 
-    import.meta.hot.dispose(() => {
-
-      document.removeEventListener(
-        "astro:before-swap",
-        destroy
-      );
-
-      destroy();
-
-    });
+    import.meta.hot.dispose(destroy);
 
   }
 
@@ -482,36 +620,69 @@ const highlights = [
 <style>
 
   /* ========================================
-     MAIN SECTION
+     ROYAL SAPPHIRE COLOR SYSTEM
   ======================================== */
 
   .about-section {
+
+    --about-primary: #10154f;
+
+    --about-royal: #2834a0;
+
+    --about-dark: #080b30;
+
+    --about-pearl: #fcf9f3;
+
+    --about-lavender: #d6d9f4;
+
+    --about-periwinkle: #737fe0;
+
+    --about-accent: #aab5ff;
+
+    --about-muted: #626781;
+
+    --about-border: rgba(16, 21, 79, 0.15);
+
+    --about-ease:
+      cubic-bezier(0.22, 1, 0.36, 1);
 
     position: relative;
 
     isolation: isolate;
 
-    overflow: hidden;
+    overflow: clip;
 
-    padding: 120px 7vw 45px;
+    padding: clamp(80px, 10vw, 150px) 0 45px;
 
-    background: #f8e9d2;
+    background: var(--about-pearl);
 
-    color: #651e32;
+    color: var(--about-primary);
 
     scroll-margin-top: 90px;
 
   }
 
+  .about-container {
+
+    position: relative;
+
+    width: 86%;
+
+    max-width: 1450px;
+
+    margin-inline: auto;
+
+  }
+
   /* ========================================
-     BACKGROUND
+     AMBIENT BACKGROUND
   ======================================== */
 
   .about-orb {
 
     position: absolute;
 
-    top: 10%;
+    top: 5%;
 
     right: -20%;
 
@@ -519,11 +690,15 @@ const highlights = [
 
     height: 80vw;
 
+    max-width: 1200px;
+
+    max-height: 1200px;
+
     border-radius: 50%;
 
     background: radial-gradient(
       circle,
-      rgba(196, 154, 128, 0.4),
+      rgba(115, 127, 224, 0.18),
       transparent 65%
     );
 
@@ -547,9 +722,13 @@ const highlights = [
 
     line-height: 1;
 
-    color: rgba(101, 30, 50, 0.035);
+    letter-spacing: -0.12em;
+
+    color: rgba(40, 52, 160, 0.035);
 
     pointer-events: none;
+
+    user-select: none;
 
     z-index: -1;
 
@@ -569,9 +748,17 @@ const highlights = [
 
     gap: 20px;
 
+    padding-bottom: 24px;
+
+    border-bottom: 1px solid var(--about-border);
+
+    font-family: var(--font-display);
+
     font-size: 11px;
 
-    letter-spacing: 0.18em;
+    font-weight: 500;
+
+    letter-spacing: 0.16em;
 
   }
 
@@ -583,6 +770,8 @@ const highlights = [
 
     gap: 15px;
 
+    color: var(--about-royal);
+
   }
 
   .about-label span {
@@ -591,19 +780,27 @@ const highlights = [
 
     height: 1px;
 
-    background: #651e32;
+    background: var(--about-royal);
+
+  }
+
+  .about-chapter {
+
+    color: var(--about-muted);
 
   }
 
   .eyebrow {
 
+    font-family: var(--font-display);
+
     font-size: 11px;
 
     font-weight: 600;
 
-    letter-spacing: 0.18em;
+    letter-spacing: 0.16em;
 
-    color: #956e59;
+    color: var(--about-royal);
 
   }
 
@@ -637,6 +834,8 @@ const highlights = [
 
     margin: 25px 0;
 
+    color: var(--about-primary);
+
   }
 
   .about-heading em {
@@ -645,7 +844,7 @@ const highlights = [
 
     font-weight: 400;
 
-    color: #956e59;
+    color: var(--about-royal);
 
   }
 
@@ -655,11 +854,13 @@ const highlights = [
 
     margin: auto;
 
+    font-family: var(--font-body);
+
     font-size: 17px;
 
-    line-height: 1.8;
+    line-height: 1.85;
 
-    color: rgba(101, 30, 50, 0.75);
+    color: var(--about-muted);
 
   }
 
@@ -677,7 +878,7 @@ const highlights = [
 
     align-items: center;
 
-    gap: 6vw;
+    gap: clamp(35px, 6vw, 90px);
 
     max-width: 1450px;
 
@@ -695,13 +896,16 @@ const highlights = [
 
     height: clamp(550px, 55vw, 850px);
 
-    border-radius: 25px;
+    border-radius: 10px 100px 10px 10px;
 
     overflow: hidden;
 
     isolation: isolate;
 
-    background: #d9c3ad;
+    background: var(--about-lavender);
+
+    box-shadow:
+      0 25px 65px rgba(16, 21, 79, 0.12);
 
   }
 
@@ -719,6 +923,8 @@ const highlights = [
 
     object-fit: cover;
 
+    object-position: center;
+
   }
 
   .media-overlay {
@@ -728,12 +934,122 @@ const highlights = [
     inset: 0;
 
     background: linear-gradient(
+      180deg,
+      rgba(8, 11, 48, 0.35),
       transparent 35%,
-      rgba(41, 16, 25, 0.15) 60%,
-      rgba(41, 16, 25, 0.7)
+      rgba(8, 11, 48, 0.15) 60%,
+      rgba(8, 11, 48, 0.75)
     );
 
     pointer-events: none;
+
+  }
+
+  /* ========================================
+     FLIP EXPANDED LAYOUT
+  ======================================== */
+
+  .about-layout.is-expanded {
+
+    grid-template-columns: minmax(0, 1fr);
+
+  }
+
+  .about-layout.is-expanded .about-media {
+
+    height: clamp(450px, 50vw, 760px);
+
+    border-radius: 12px;
+
+  }
+
+  .about-layout.is-expanded .about-content {
+
+    width: 100%;
+
+    max-width: 1000px;
+
+    margin-inline: auto;
+
+  }
+
+  /* ========================================
+     IMAGE TOP LABEL
+  ======================================== */
+
+  .media-top {
+
+    position: absolute;
+
+    top: 30px;
+
+    left: 25px;
+
+    right: 50px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+  }
+
+  .media-tag {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 12px 17px;
+
+    border-radius: 100px;
+
+    border:
+      1px solid rgba(255, 255, 255, 0.35);
+
+    background: rgba(8, 11, 48, 0.35);
+
+    color: var(--about-pearl);
+
+    font-family: var(--font-display);
+
+    font-size: 10px;
+
+    letter-spacing: 0.12em;
+
+  }
+
+  .media-tag-dot {
+
+    width: 6px;
+
+    height: 6px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: var(--about-accent);
+
+    box-shadow:
+      0 0 10px var(--about-accent);
+
+  }
+
+  .media-index {
+
+    font-family: var(--font-display);
+
+    font-size: 10px;
+
+    letter-spacing: 0.15em;
+
+    color: var(--about-pearl);
 
   }
 
@@ -753,7 +1069,7 @@ const highlights = [
 
     display: flex;
 
-    align-items: flex-start;
+    align-items: center;
 
     gap: 15px;
 
@@ -761,16 +1077,16 @@ const highlights = [
 
     border-radius: 20px;
 
-    background: rgba(41, 16, 25, 0.45);
+    background: rgba(8, 11, 48, 0.55);
 
-    backdrop-filter: blur(16px);
+    backdrop-filter: blur(14px);
 
-    -webkit-backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(14px);
 
     border:
-      1px solid rgba(248, 233, 210, 0.25);
+      1px solid rgba(214, 217, 244, 0.3);
 
-    color: #f8e9d2;
+    color: var(--about-pearl);
 
   }
 
@@ -780,23 +1096,35 @@ const highlights = [
 
     height: 8px;
 
-    margin-top: 4px;
+    align-self: flex-start;
+
+    margin-top: 5px;
 
     border-radius: 50%;
 
-    background: #c49a80;
+    background: var(--about-accent);
 
     flex-shrink: 0;
 
   }
 
+  .campus-details {
+
+    flex: 1;
+
+    min-width: 0;
+
+  }
+
   .campus-label {
+
+    font-family: var(--font-display);
 
     font-size: 10px;
 
-    letter-spacing: 0.18em;
+    letter-spacing: 0.15em;
 
-    color: #c49a80;
+    color: var(--about-accent);
 
   }
 
@@ -804,7 +1132,7 @@ const highlights = [
 
     font-family: var(--font-heading);
 
-    font-size: clamp(23px, 3vw, 38px);
+    font-size: clamp(23px, 2.8vw, 38px);
 
     font-weight: 400;
 
@@ -812,19 +1140,89 @@ const highlights = [
 
     margin: 10px 0;
 
+    color: var(--about-pearl);
+
   }
 
   .campus-glass p {
 
     font-size: 12px;
 
-    color: rgba(248, 233, 210, 0.8);
+    color: var(--about-lavender);
+
+  }
+
+  /* ========================================
+     EXPAND BUTTON
+  ======================================== */
+
+  .campus-expand {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    flex-shrink: 0;
+
+    padding: 12px;
+
+    border-radius: 14px;
+
+    border:
+      1px solid rgba(255, 255, 255, 0.3);
+
+    background: rgba(255, 255, 255, 0.08);
+
+    color: var(--about-pearl);
+
+    font-family: var(--font-display);
+
+    font-size: 10px;
+
+    cursor: pointer;
+
+    transition:
+      background-color 0.35s ease,
+      color 0.35s ease;
+
+  }
+
+  .campus-expand:hover {
+
+    background: var(--about-pearl);
+
+    color: var(--about-primary);
+
+  }
+
+  .campus-expand svg {
+
+    transition:
+      transform 0.4s var(--about-ease);
+
+  }
+
+  .campus-expand:hover svg {
+
+    transform: scale(1.15);
 
   }
 
   /* ========================================
      COLLEGE CONTENT
   ======================================== */
+
+  .about-content {
+
+    min-width: 0;
+
+  }
 
   .about-content h3 {
 
@@ -840,6 +1238,8 @@ const highlights = [
 
     margin: 20px 0 30px;
 
+    color: var(--about-primary);
+
   }
 
   .about-content h3 em {
@@ -848,17 +1248,19 @@ const highlights = [
 
     font-weight: 400;
 
-    color: #956e59;
+    color: var(--about-royal);
 
   }
 
   .about-content > p {
 
+    font-family: var(--font-body);
+
     font-size: 16px;
 
     line-height: 1.85;
 
-    color: rgba(101, 30, 50, 0.78);
+    color: var(--about-muted);
 
     margin-bottom: 18px;
 
@@ -885,23 +1287,37 @@ const highlights = [
     padding: 22px 0;
 
     border-top:
-      1px solid rgba(101, 30, 50, 0.15);
+      1px solid var(--about-border);
 
   }
 
   .point-number {
 
-    font-family: var(--font-heading);
+    display: grid;
 
-    font-size: 28px;
+    place-items: center;
 
-    color: #956e59;
+    width: 48px;
+
+    height: 48px;
 
     flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: var(--about-lavender);
+
+    font-family: var(--font-display);
+
+    font-size: 15px;
+
+    color: var(--about-royal);
 
   }
 
   .about-point h4 {
+
+    font-family: var(--font-body);
 
     font-size: 17px;
 
@@ -909,15 +1325,93 @@ const highlights = [
 
     margin-bottom: 8px;
 
+    color: var(--about-primary);
+
   }
 
   .about-point p {
 
     font-size: 14px;
 
-    line-height: 1.7;
+    line-height: 1.75;
 
-    color: rgba(101, 30, 50, 0.75);
+    color: var(--about-muted);
+
+  }
+
+  /* ========================================
+     MAGNETIC CTA
+  ======================================== */
+
+  .about-cta {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 25px;
+
+    margin-top: 20px;
+
+    padding: 10px 10px 10px 22px;
+
+    border-radius: 100px;
+
+    background: var(--about-primary);
+
+    color: var(--about-pearl);
+
+    font-family: var(--font-display);
+
+    font-size: 13px;
+
+    text-decoration: none;
+
+    transition:
+      background-color 0.35s ease;
+
+  }
+
+  .about-cta [data-magnetic-inner] {
+
+    display: inline-block;
+
+  }
+
+  .about-cta:hover {
+
+    background: var(--about-royal);
+
+  }
+
+  .cta-arrow {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 38px;
+
+    height: 38px;
+
+    border-radius: 50%;
+
+    background: var(--about-pearl);
+
+    color: var(--about-primary);
+
+    font-size: 20px;
+
+    transition:
+      transform 0.4s var(--about-ease);
+
+  }
+
+  .about-cta:hover .cta-arrow {
+
+    transform: rotate(45deg);
 
   }
 
@@ -943,7 +1437,11 @@ const highlights = [
 
     line-height: 1.1;
 
+    letter-spacing: -0.035em;
+
     margin-top: 20px;
+
+    color: var(--about-primary);
 
   }
 
@@ -951,7 +1449,7 @@ const highlights = [
 
     display: block;
 
-    color: #956e59;
+    color: var(--about-royal);
 
     font-weight: 400;
 
@@ -1006,27 +1504,43 @@ const highlights = [
 
     width: 100%;
 
+    min-height: 320px;
+
     padding: 28px;
 
     border-radius: 24px;
 
     background: linear-gradient(
       145deg,
-      rgba(255, 255, 255, 0.6),
-      rgba(255, 255, 255, 0.15)
+      #ffffff,
+      #ececf8
     );
 
-    backdrop-filter: blur(12px);
-
-    -webkit-backdrop-filter: blur(12px);
-
     border:
-      1px solid rgba(255, 255, 255, 0.8);
+      1px solid rgba(40, 52, 160, 0.12);
 
     box-shadow:
-      0 15px 40px rgba(101, 30, 50, 0.06);
+      0 15px 40px rgba(16, 21, 79, 0.05);
+
+    transition:
+      border-color 0.35s ease,
+      box-shadow 0.35s ease;
 
   }
+
+  .highlight-card:hover {
+
+    border-color:
+      rgba(40, 52, 160, 0.35);
+
+    box-shadow:
+      0 20px 45px rgba(16, 21, 79, 0.12);
+
+  }
+
+  /* ========================================
+     POINTER FOLLOW GLOW
+  ======================================== */
 
   .highlight-glow {
 
@@ -1035,9 +1549,11 @@ const highlights = [
     inset: 0;
 
     background: radial-gradient(
-      250px circle at var(--mouse-x) var(--mouse-y),
-      rgba(196, 154, 128, 0.4),
-      transparent 70%
+      250px circle at
+      var(--mouse-x)
+      var(--mouse-y),
+      rgba(115, 127, 224, 0.25),
+      transparent 75%
     );
 
     opacity: var(--glow-opacity);
@@ -1049,6 +1565,10 @@ const highlights = [
     z-index: -1;
 
   }
+
+  /* ========================================
+     CARD HEADER
+  ======================================== */
 
   .highlight-top {
 
@@ -1072,36 +1592,56 @@ const highlights = [
 
     justify-content: center;
 
-    width: 55px;
+    width: 58px;
 
-    height: 55px;
+    height: 58px;
 
-    border-radius: 50%;
+    border-radius: 18px;
 
-    background: rgba(101, 30, 50, 0.06);
+    background: var(--about-lavender);
+
+    color: var(--about-primary);
 
     border:
-      1px solid rgba(101, 30, 50, 0.12);
+      1px solid rgba(40, 52, 160, 0.12);
+
+    transition:
+      background-color 0.4s ease,
+      color 0.4s ease;
 
   }
 
   .highlight-icon svg {
 
-    width: 27px;
+    width: 29px;
 
-    height: 27px;
+    height: 29px;
+
+  }
+
+  .highlight-card:hover .highlight-icon {
+
+    background: var(--about-primary);
+
+    color: var(--about-pearl);
 
   }
 
   .highlight-number {
 
-    font-family: var(--font-heading);
+    font-family: var(--font-display);
 
-    font-size: 26px;
+    font-size: 13px;
 
-    color: #956e59;
+    letter-spacing: 0.08em;
+
+    color: var(--about-royal);
 
   }
+
+  /* ========================================
+     CARD CONTENT
+  ======================================== */
 
   .highlight-card h3 {
 
@@ -1115,17 +1655,35 @@ const highlights = [
 
     margin-bottom: 18px;
 
+    color: var(--about-primary);
+
   }
 
   .highlight-card p {
+
+    font-family: var(--font-body);
 
     font-size: 14px;
 
     line-height: 1.8;
 
-    color: rgba(101, 30, 50, 0.75);
+    color: var(--about-muted);
 
     flex: 1;
+
+  }
+
+  .highlight-bottom {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-top: 25px;
 
   }
 
@@ -1135,11 +1693,21 @@ const highlights = [
 
     height: 1px;
 
-    margin-top: 25px;
+    background: var(--about-periwinkle);
 
-    background: #956e59;
+    transition:
+      width 0.4s var(--about-ease);
 
-    transition: width 0.4s ease;
+  }
+
+  .highlight-arrow {
+
+    font-size: 23px;
+
+    color: var(--about-royal);
+
+    transition:
+      transform 0.4s var(--about-ease);
 
   }
 
@@ -1148,6 +1716,12 @@ const highlights = [
     .highlight-card:hover .highlight-line {
 
       width: 100%;
+
+    }
+
+    .highlight-card:hover .highlight-arrow {
+
+      transform: translate(3px, -3px);
 
     }
 
@@ -1177,7 +1751,7 @@ const highlights = [
 
     height: 1px;
 
-    background: rgba(101, 30, 50, 0.25);
+    background: var(--about-border);
 
     flex-shrink: 0;
 
@@ -1193,13 +1767,15 @@ const highlights = [
 
     text-align: center;
 
+    color: var(--about-primary);
+
   }
 
   .about-closing em {
 
     display: block;
 
-    color: #956e59;
+    color: var(--about-royal);
 
   }
 
@@ -1218,16 +1794,29 @@ const highlights = [
     padding-top: 25px;
 
     border-top:
-      1px solid rgba(101, 30, 50, 0.15);
+      1px solid var(--about-border);
+
+    font-family: var(--font-display);
 
     font-size: 10px;
 
     letter-spacing: 0.12em;
 
+    color: var(--about-muted);
+
+  }
+
+  .about-section button:focus-visible,
+  .about-section a:focus-visible {
+
+    outline: 2px solid var(--about-periwinkle);
+
+    outline-offset: 5px;
+
   }
 
   /* ========================================
-     TABLET
+     TABLET RESPONSIVE
   ======================================== */
 
   @media (max-width: 1100px) {
@@ -1243,9 +1832,9 @@ const highlights = [
 
   @media (max-width: 900px) {
 
-    .about-section {
+    .about-container {
 
-      padding: 100px 6vw 40px;
+      width: 88%;
 
     }
 
@@ -1257,7 +1846,7 @@ const highlights = [
 
     .about-layout {
 
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
 
       gap: 40px;
 
@@ -1266,6 +1855,14 @@ const highlights = [
     .about-media {
 
       height: 600px;
+
+      border-radius: 10px 65px 10px 10px;
+
+    }
+
+    .about-layout.is-expanded .about-media {
+
+      height: 700px;
 
     }
 
@@ -1278,14 +1875,28 @@ const highlights = [
   }
 
   /* ========================================
-     MOBILE
+     MOBILE RESPONSIVE
   ======================================== */
 
   @media (max-width: 650px) {
 
+    .about-section {
+
+      padding-block: 80px 35px;
+
+    }
+
+    .about-container {
+
+      width: 90%;
+
+    }
+
     .about-header {
 
       font-size: 9px;
+
+      letter-spacing: 0.08em;
 
     }
 
@@ -1298,6 +1909,14 @@ const highlights = [
     .about-label span {
 
       width: 20px;
+
+    }
+
+    .eyebrow {
+
+      font-size: 9px;
+
+      letter-spacing: 0.1em;
 
     }
 
@@ -1317,7 +1936,37 @@ const highlights = [
 
       height: 460px;
 
-      border-radius: 20px;
+      border-radius: 8px 50px 8px 8px;
+
+    }
+
+    .about-layout.is-expanded .about-media {
+
+      height: 560px;
+
+    }
+
+    .media-top {
+
+      top: 18px;
+
+      left: 15px;
+
+      right: 25px;
+
+    }
+
+    .media-tag {
+
+      padding: 9px 12px;
+
+      font-size: 8px;
+
+    }
+
+    .media-index {
+
+      display: none;
 
     }
 
@@ -1329,9 +1978,49 @@ const highlights = [
 
       bottom: 12px;
 
-      padding: 18px;
+      gap: 10px;
+
+      padding: 15px;
+
+      border-radius: 15px;
 
       backdrop-filter: blur(8px);
+
+      -webkit-backdrop-filter: blur(8px);
+
+    }
+
+    .campus-label {
+
+      font-size: 8px;
+
+    }
+
+    .campus-glass h3 {
+
+      font-size: 23px;
+
+    }
+
+    .campus-glass p {
+
+      font-size: 11px;
+
+    }
+
+    .campus-expand {
+
+      padding: 9px;
+
+      font-size: 9px;
+
+    }
+
+    .campus-expand svg {
+
+      width: 17px;
+
+      height: 17px;
 
     }
 
@@ -1341,9 +2030,25 @@ const highlights = [
 
     }
 
+    .about-point {
+
+      gap: 15px;
+
+    }
+
+    .point-number {
+
+      width: 40px;
+
+      height: 40px;
+
+      font-size: 13px;
+
+    }
+
     .highlights-grid {
 
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
 
       gap: 15px;
 
@@ -1351,9 +2056,9 @@ const highlights = [
 
     .highlight-card {
 
-      padding: 25px;
+      min-height: 260px;
 
-      backdrop-filter: blur(8px);
+      padding: 25px;
 
     }
 
@@ -1388,7 +2093,14 @@ const highlights = [
   @media (prefers-reduced-motion: reduce) {
 
     .highlight-glow,
-    .highlight-line {
+    .highlight-line,
+    .highlight-card,
+    .highlight-icon,
+    .highlight-arrow,
+    .campus-expand,
+    .campus-expand svg,
+    .about-cta,
+    .cta-arrow {
 
       transition: none;
 

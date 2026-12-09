@@ -4,112 +4,84 @@ import BookScene from "../three/book/BookScene.jsx";
 
 <section id="home" class="beginning">
 
-  <!-- ======================================
-       BACKGROUND CHAPTER NUMBER
-  ======================================= -->
+  <!-- BACKGROUND CHAPTER NUMBER -->
 
   <div class="hero-background" aria-hidden="true">
-
     <span>01</span>
-
   </div>
 
-  <!-- ======================================
-       FIRST STORY CONTENT
-  ======================================= -->
+  <!-- FIRST STORY CONTENT -->
 
   <div class="hero-content">
 
     <div class="chapter-label">
-
       <span class="chapter-line"></span>
-
       CHAPTER 01 — THE BEGINNING
-
     </div>
 
     <h1>
-
       Every great
-
       <br />
-
       doctor begins
-
       <br />
-
       with <em>a dream.</em>
-
     </h1>
 
     <p>
-
       From your first day on campus to your
       first day as a doctor. Discover a journey
       shaped by knowledge, compassion and purpose.
-
     </p>
 
     <a href="#journey" class="journey-button">
+      <span class="button-text">
+        Begin your journey
+      </span>
 
-      Begin your journey
-
-      <span>↘</span>
-
+      <span class="button-arrow" aria-hidden="true">
+        ↘
+      </span>
     </a>
 
   </div>
 
-  <!-- ======================================
-       SECOND STORY CONTENT
-  ======================================= -->
+  <!-- SECOND STORY CONTENT -->
 
   <div class="story-content">
 
     <div class="chapter-label">
-
       <span class="chapter-line"></span>
-
       THE PURPOSE — 01
-
     </div>
 
     <h2>
-
       A calling
-
       <br />
-
       beyond the
-
       <br />
-
       <em>classroom.</em>
-
     </h2>
 
     <p>
-
       Medicine is more than a profession.
       It is a commitment to learning,
       healing and making a meaningful
       difference in human lives.
-
     </p>
 
     <a href="#journey" class="journey-button">
+      <span class="button-text">
+        Discover your future
+      </span>
 
-      Discover your future
-
-      <span>↘</span>
-
+      <span class="button-arrow" aria-hidden="true">
+        ↘
+      </span>
     </a>
 
   </div>
 
-  <!-- ======================================
-       ACTUAL 3D ACADEMICS BOOK
-  ======================================= -->
+  <!-- EXISTING 3D ACADEMICS BOOK -->
 
   <div class="hero-visual">
 
@@ -119,22 +91,22 @@ import BookScene from "../three/book/BookScene.jsx";
 
     <div class="visual-inner-ring"></div>
 
-    <div class="visual-cross visual-cross-top">
-
+    <div
+      class="visual-cross visual-cross-top"
+      aria-hidden="true"
+    >
       +
-
     </div>
 
-    <div class="visual-cross visual-cross-bottom">
-
+    <div
+      class="visual-cross visual-cross-bottom"
+      aria-hidden="true"
+    >
       +
-
     </div>
 
     <div class="book-canvas">
-
       <BookScene client:only="react" />
-
     </div>
 
     <div class="visual-caption">
@@ -147,16 +119,12 @@ import BookScene from "../three/book/BookScene.jsx";
 
   </div>
 
-  <!-- ======================================
-       HERO FOOTER
-  ======================================= -->
+  <!-- HERO FOOTER -->
 
   <div class="hero-footer">
 
     <span>
-
-      S.R. MEDICAL COLLEGE & HOSPITAL
-
+      S.R. MEDICAL COLLEGE &amp; HOSPITAL
     </span>
 
     <div class="scroll-indicator">
@@ -164,12 +132,10 @@ import BookScene from "../three/book/BookScene.jsx";
       <span>SCROLL TO EXPLORE</span>
 
       <div class="scroll-track">
-
         <div class="progress-fill"></div>
-
       </div>
 
-      <span>↓</span>
+      <span aria-hidden="true">↓</span>
 
     </div>
 
@@ -180,11 +146,27 @@ import BookScene from "../three/book/BookScene.jsx";
 <style>
 
   /* ==========================================
+     ROYAL SAPPHIRE & PEARL COLOR SYSTEM
+  ========================================== */
+
+  .beginning {
+    --hero-primary: #10154f;
+    --hero-sapphire: #2834a0;
+    --hero-midnight: #080b30;
+    --hero-pearl: #fcf9f3;
+    --hero-lavender: #d6d9f4;
+    --hero-periwinkle: #737fe0;
+    --hero-accent: #aab5ff;
+
+    --hero-ease:
+      cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* ==========================================
      MAIN HERO SECTION
   ========================================== */
 
   .beginning {
-
     position: relative;
 
     min-height: 100svh;
@@ -201,48 +183,93 @@ import BookScene from "../three/book/BookScene.jsx";
 
     box-sizing: border-box;
 
-    background: #291019;
+    background:
+      radial-gradient(
+        ellipse at 80% 45%,
+        rgba(40, 52, 160, 0.65),
+        transparent 55%
+      ),
+      linear-gradient(
+        135deg,
+        #080b30 0%,
+        #10154f 55%,
+        #080b30 100%
+      );
 
-    color: #f8e9d2;
+    color: var(--hero-pearl);
 
     overflow: hidden;
 
     isolation: isolate;
-
   }
 
   /* ==========================================
-     BACKGROUND NUMBER
+     DECORATIVE BACKGROUND GRID
+  ========================================== */
+
+  .beginning::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    z-index: -1;
+
+    background-image:
+      linear-gradient(
+        rgba(214, 217, 244, 0.025) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        90deg,
+        rgba(214, 217, 244, 0.025) 1px,
+        transparent 1px
+      );
+
+    background-size: 80px 80px;
+
+    mask-image:
+      radial-gradient(
+        ellipse at 75% 50%,
+        black,
+        transparent 80%
+      );
+
+    pointer-events: none;
+  }
+
+  /* ==========================================
+     BACKGROUND CHAPTER NUMBER
   ========================================== */
 
   .hero-background {
-
     position: absolute;
-
     inset: 0;
 
     display: flex;
-
     justify-content: flex-end;
-
     align-items: center;
 
     pointer-events: none;
 
     z-index: -1;
-
   }
 
   .hero-background span {
-
-    font-family: var(--font-heading);
+    font-family:
+      var(--font-heading, Georgia, serif);
 
     font-size: 45vw;
 
+    font-weight: 500;
+
     line-height: 1;
 
-    color: rgba(248, 233, 210, 0.035);
+    letter-spacing: -0.08em;
 
+    color: rgba(214, 217, 244, 0.035);
+
+    user-select: none;
   }
 
   /* ==========================================
@@ -251,25 +278,19 @@ import BookScene from "../three/book/BookScene.jsx";
 
   .hero-content,
   .story-content {
-
     position: relative;
 
     grid-column: 1;
-
     grid-row: 1;
 
     min-width: 0;
 
     z-index: 2;
-
   }
 
   .story-content {
-
     opacity: 0;
-
     visibility: hidden;
-
   }
 
   /* ==========================================
@@ -277,43 +298,45 @@ import BookScene from "../three/book/BookScene.jsx";
   ========================================== */
 
   .chapter-label {
-
     display: flex;
-
     align-items: center;
 
     gap: 15px;
 
-    color: #c49a80;
+    font-family:
+      var(--font-display, sans-serif);
+
+    color: var(--hero-accent);
 
     font-size: 11px;
-
     font-weight: 600;
 
     letter-spacing: 0.18em;
 
+    line-height: 1.6;
   }
 
   .chapter-line {
-
     width: 40px;
-
     height: 1px;
 
     flex-shrink: 0;
 
-    background: #c49a80;
-
+    background: linear-gradient(
+      90deg,
+      var(--hero-periwinkle),
+      var(--hero-accent)
+    );
   }
 
   /* ==========================================
-     TYPOGRAPHY
+     PREMIUM TYPOGRAPHY
   ========================================== */
 
   .hero-content h1,
   .story-content h2 {
-
-    font-family: var(--font-heading);
+    font-family:
+      var(--font-heading, Georgia, serif);
 
     font-size: clamp(48px, 6.2vw, 105px);
 
@@ -321,110 +344,161 @@ import BookScene from "../three/book/BookScene.jsx";
 
     line-height: 1.05;
 
-    letter-spacing: -0.04em;
+    letter-spacing: -0.045em;
 
     margin: 30px 0;
 
+    color: var(--hero-pearl);
   }
 
   .hero-content h1 em,
   .story-content h2 em {
-
-    color: #c49a80;
+    color: var(--hero-accent);
 
     font-weight: 400;
 
+    font-style: italic;
   }
 
   .hero-content p,
   .story-content p {
-
     max-width: 440px;
 
-    font-family: var(--font-body);
+    font-family:
+      var(--font-body, sans-serif);
 
     font-size: 17px;
+    font-weight: 400;
 
     line-height: 1.8;
 
-    color: rgba(248, 233, 210, 0.75);
-
+    color: rgba(214, 217, 244, 0.85);
   }
 
   /* ==========================================
-     JOURNEY BUTTON
+     PREMIUM JOURNEY BUTTON
   ========================================== */
 
   .journey-button {
+    position: relative;
 
     display: inline-flex;
 
     align-items: center;
-
     justify-content: space-between;
 
     gap: 35px;
 
     margin-top: 35px;
 
-    padding: 17px 25px;
+    padding: 12px 12px 12px 25px;
 
-    background: #f8e9d2;
+    min-height: 60px;
 
-    color: #651e32;
+    overflow: hidden;
 
-    border: 1px solid #f8e9d2;
+    isolation: isolate;
+
+    background: var(--hero-pearl);
+
+    color: var(--hero-primary);
+
+    border: 1px solid var(--hero-pearl);
 
     border-radius: 100px;
 
+    font-family:
+      var(--font-display, sans-serif);
+
+    font-size: 13px;
     font-weight: 600;
 
     text-decoration: none;
 
     transition:
-
-      background 0.35s ease,
-
-      color 0.35s ease,
-
-      transform 0.35s ease;
-
+      color 0.4s var(--hero-ease),
+      border-color 0.4s var(--hero-ease),
+      box-shadow 0.4s var(--hero-ease);
   }
 
-  .journey-button span {
+  .journey-button::before {
+    content: "";
 
-    display: inline-block;
+    position: absolute;
+    inset: 0;
 
-    transition: transform 0.35s ease;
+    z-index: -1;
 
+    background: var(--hero-sapphire);
+
+    transform: translateY(101%);
+
+    transition:
+      transform 0.5s var(--hero-ease);
+  }
+
+  .journey-button:hover::before {
+    transform: translateY(0);
   }
 
   .journey-button:hover {
+    color: var(--hero-pearl);
 
-    background: #c49a80;
+    border-color: var(--hero-periwinkle);
 
-    border-color: #c49a80;
-
-    transform: translateY(-4px);
-
+    box-shadow:
+      0 10px 35px rgba(115, 127, 224, 0.2);
   }
 
-  .journey-button:hover span {
+  .button-text {
+    display: inline-block;
+  }
 
-    transform: translate(3px, 3px);
+  .button-arrow {
+    display: grid;
+    place-items: center;
 
+    width: 36px;
+    height: 36px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: var(--hero-primary);
+
+    color: var(--hero-pearl);
+
+    font-size: 18px;
+
+    transition:
+      transform 0.4s var(--hero-ease),
+      background-color 0.4s ease,
+      color 0.4s ease;
+  }
+
+  .journey-button:hover .button-arrow {
+    transform: rotate(-45deg);
+
+    background: var(--hero-pearl);
+
+    color: var(--hero-primary);
+  }
+
+  .journey-button:focus-visible {
+    outline: 2px solid var(--hero-accent);
+
+    outline-offset: 6px;
   }
 
   /* ==========================================
-     3D VISUAL CONTAINER
+     EXISTING 3D VISUAL CONTAINER
   ========================================== */
 
   .hero-visual {
-
     position: relative;
 
     grid-column: 2;
-
     grid-row: 1;
 
     min-width: 0;
@@ -436,15 +510,13 @@ import BookScene from "../three/book/BookScene.jsx";
     display: grid;
 
     place-items: center;
-
   }
 
   /* ==========================================
-     MAIN CINEMATIC CIRCLE
+     CINEMATIC SAPPHIRE CIRCLE
   ========================================== */
 
   .visual-circle {
-
     position: absolute;
 
     width: min(36vw, 560px);
@@ -453,26 +525,26 @@ import BookScene from "../three/book/BookScene.jsx";
 
     border-radius: 50%;
 
-    background: radial-gradient(
+    background:
+      radial-gradient(
+        circle at 40% 30%,
+        #737fe0 0%,
+        #4657c7 24%,
+        #2834a0 50%,
+        #10154f 80%,
+        #080b30 100%
+      );
 
-      circle at 40% 30%,
+    border:
+      1px solid rgba(170, 181, 255, 0.3);
 
-      #a05265 0%,
-
-      #651e32 50%,
-
-      #35101d 100%
-
-    );
-
-    border: 1px solid rgba(
-      196, 154, 128, 0.3
-    );
+    box-shadow:
+      0 0 80px rgba(40, 52, 160, 0.3),
+      inset 0 0 60px rgba(170, 181, 255, 0.08);
 
     transform-origin: center;
 
     pointer-events: none;
-
   }
 
   /* ==========================================
@@ -480,7 +552,6 @@ import BookScene from "../three/book/BookScene.jsx";
   ========================================== */
 
   .visual-ring {
-
     position: absolute;
 
     width: min(39vw, 610px);
@@ -489,18 +560,21 @@ import BookScene from "../three/book/BookScene.jsx";
 
     border-radius: 50%;
 
-    border: 1px solid rgba(
-      196, 154, 128, 0.5
-    );
+    border:
+      1px solid rgba(170, 181, 255, 0.65);
 
     opacity: 0.3;
 
-    pointer-events: none;
+    transform-origin: center;
 
+    pointer-events: none;
   }
 
-  .visual-inner-ring {
+  /* ==========================================
+     INNER DECORATIVE RING
+  ========================================== */
 
+  .visual-inner-ring {
     position: absolute;
 
     width: min(32vw, 500px);
@@ -509,12 +583,10 @@ import BookScene from "../three/book/BookScene.jsx";
 
     border-radius: 50%;
 
-    border: 1px dashed rgba(
-      248, 233, 210, 0.12
-    );
+    border:
+      1px dashed rgba(214, 217, 244, 0.18);
 
     pointer-events: none;
-
   }
 
   /* ==========================================
@@ -522,51 +594,46 @@ import BookScene from "../three/book/BookScene.jsx";
   ========================================== */
 
   .visual-cross {
-
     position: absolute;
 
-    color: #c49a80;
+    color: var(--hero-accent);
+
+    font-family:
+      var(--font-display, sans-serif);
 
     font-size: 22px;
-
     font-weight: 300;
 
     opacity: 0.6;
 
     pointer-events: none;
-
   }
 
   .visual-cross-top {
-
     top: 8%;
-
     right: 10%;
-
   }
 
   .visual-cross-bottom {
-
     bottom: 12%;
-
     left: 10%;
-
   }
 
   /* ==========================================
-     THREE.JS CANVAS
+     EXISTING THREE.JS BOOK CANVAS
+
+     Do not change the positioning.
+     BookScene controls the 3D animation.
   ========================================== */
 
   .book-canvas {
-
-    pointer-events: none;
-
     position: absolute;
 
     inset: 0;
 
     z-index: 1;
 
+    pointer-events: none;
   }
 
   /* ==========================================
@@ -574,7 +641,6 @@ import BookScene from "../three/book/BookScene.jsx";
   ========================================== */
 
   .visual-caption {
-
     position: absolute;
 
     bottom: 0;
@@ -582,111 +648,110 @@ import BookScene from "../three/book/BookScene.jsx";
     z-index: 2;
 
     display: flex;
-
     align-items: center;
-
     justify-content: center;
 
     gap: 10px;
 
+    font-family:
+      var(--font-display, sans-serif);
+
     font-size: 10px;
+    font-weight: 500;
 
     letter-spacing: 0.2em;
 
-    color: #c49a80;
+    color: var(--hero-accent);
 
     pointer-events: none;
-
   }
 
   .caption-dot {
-
     width: 5px;
-
     height: 5px;
 
-    background: #c49a80;
+    flex-shrink: 0;
+
+    background: var(--hero-accent);
 
     border-radius: 50%;
 
+    box-shadow:
+      0 0 10px var(--hero-periwinkle);
   }
 
   /* ==========================================
-     FOOTER
+     HERO FOOTER
   ========================================== */
 
   .hero-footer {
-
     position: absolute;
 
     bottom: 30px;
-
     left: 7vw;
-
     right: 7vw;
 
     display: flex;
-
     align-items: center;
-
     justify-content: space-between;
 
     gap: 20px;
 
+    font-family:
+      var(--font-display, sans-serif);
+
     font-size: 10px;
+    font-weight: 500;
 
     letter-spacing: 0.12em;
 
-    color: #c49a80;
-
+    color: var(--hero-accent);
   }
 
   /* ==========================================
-     SCROLL PROGRESS
+     SCROLL INDICATOR
   ========================================== */
 
   .scroll-indicator {
-
     display: flex;
-
     align-items: center;
 
     gap: 15px;
-
   }
 
   .scroll-track {
-
     position: relative;
 
     width: 100px;
-
     height: 2px;
 
-    background: rgba(
-      196, 154, 128, 0.2
-    );
+    background:
+      rgba(170, 181, 255, 0.2);
 
     overflow: hidden;
-
   }
 
   .progress-fill {
-
     position: absolute;
 
     inset: 0;
 
-    background: #c49a80;
+    background: linear-gradient(
+      90deg,
+      var(--hero-periwinkle),
+      var(--hero-pearl)
+    );
 
     transform: scaleX(0);
 
     transform-origin: left center;
-
   }
 
   /* ==========================================
      DESKTOP PINNED LAYOUT
+
+     Existing BookScene ScrollTrigger
+     controls the pin and scroll duration.
   ========================================== */
 
   @media
@@ -695,31 +760,25 @@ import BookScene from "../three/book/BookScene.jsx";
     and (prefers-reduced-motion: no-preference) {
 
     .beginning {
-
       height: 100svh;
-
     }
 
     .hero-visual {
-
       height: min(
         70vh,
         calc(100svh - 220px)
       );
 
       min-height: 0;
-
     }
 
     .hero-content h1,
     .story-content h2 {
-
       font-size: clamp(
         42px,
         min(6.2vw, 10.5vh),
         105px
       );
-
     }
 
   }
@@ -728,26 +787,22 @@ import BookScene from "../three/book/BookScene.jsx";
      SHORT DESKTOP SCREEN
   ========================================== */
 
-  @media (min-width: 901px) and (max-height: 649px) {
+  @media
+    (min-width: 901px)
+    and (max-height: 649px) {
 
     .story-content {
-
       grid-column: 1 / -1;
-
       grid-row: 2;
 
       opacity: 1;
-
       visibility: visible;
 
       padding-block: 60px;
-
     }
 
     .scroll-track {
-
       display: none;
-
     }
 
   }
@@ -759,7 +814,6 @@ import BookScene from "../three/book/BookScene.jsx";
   @media (max-width: 900px) {
 
     .beginning {
-
       height: auto;
 
       grid-template-columns: 1fr;
@@ -767,78 +821,63 @@ import BookScene from "../three/book/BookScene.jsx";
       padding: 120px 6vw 80px;
 
       gap: 30px;
-
     }
 
     .hero-content {
-
       grid-column: 1;
-
       grid-row: 1;
-
     }
 
     .hero-visual {
-
       grid-column: 1;
-
       grid-row: 2;
 
       height: 55vh;
 
       min-height: 350px;
-
     }
 
     .story-content {
-
       grid-column: 1;
-
       grid-row: 3;
 
       opacity: 1;
-
       visibility: visible;
 
       padding-block: 40px;
-
     }
 
     .visual-circle {
-
       width: min(75vw, 450px);
-
     }
 
     .visual-ring {
-
       width: min(81vw, 490px);
-
     }
 
     .visual-inner-ring {
-
       width: min(67vw, 400px);
-
     }
 
     .hero-content h1,
     .story-content h2 {
+      font-size: clamp(
+        44px,
+        9vw,
+        75px
+      );
+    }
 
-      font-size: clamp(44px, 9vw, 75px);
-
+    .hero-background span {
+      font-size: 85vw;
     }
 
     .hero-footer {
-
       font-size: 8px;
-
     }
 
     .scroll-track {
-
       display: none;
-
     }
 
   }
@@ -850,57 +889,72 @@ import BookScene from "../three/book/BookScene.jsx";
   @media (max-width: 480px) {
 
     .beginning {
-
       padding: 110px 6vw 70px;
-
     }
 
     .chapter-label {
-
       font-size: 9px;
 
       gap: 10px;
-
     }
 
     .chapter-line {
-
       width: 25px;
-
     }
 
     .hero-content h1,
     .story-content h2 {
+      font-size: clamp(
+        36px,
+        10vw,
+        48px
+      );
 
-      font-size: clamp(36px, 10vw, 48px);
-
+      margin-block: 24px;
     }
 
     .hero-content p,
     .story-content p {
-
       font-size: 15px;
-
     }
 
     .hero-visual {
-
       height: 420px;
 
       min-height: 0;
+    }
 
+    .journey-button {
+      gap: 22px;
+
+      margin-top: 28px;
+
+      min-height: 54px;
+
+      padding:
+        9px 9px 9px 20px;
+
+      font-size: 12px;
+    }
+
+    .button-arrow {
+      width: 34px;
+      height: 34px;
     }
 
     .visual-caption {
-
       font-size: 8px;
 
+      letter-spacing: 0.15em;
     }
 
     .hero-footer {
-
       flex-wrap: wrap;
+    }
 
+    .visual-circle {
+      box-shadow:
+        0 0 40px rgba(40, 52, 160, 0.2);
     }
 
   }
@@ -912,36 +966,31 @@ import BookScene from "../three/book/BookScene.jsx";
   @media (prefers-reduced-motion: reduce) {
 
     .beginning {
-
       height: auto;
-
     }
 
     .story-content {
-
       grid-column: 1 / -1;
-
       grid-row: 2;
 
       opacity: 1;
-
       visibility: visible;
 
       padding-block: 40px;
-
     }
 
     .journey-button,
-    .journey-button span {
-
+    .journey-button::before,
+    .button-arrow {
       transition: none;
+    }
 
+    .journey-button:hover .button-arrow {
+      transform: none;
     }
 
     .scroll-track {
-
       display: none;
-
     }
 
   }
@@ -951,9 +1000,7 @@ import BookScene from "../three/book/BookScene.jsx";
     and (prefers-reduced-motion: reduce) {
 
     .story-content {
-
       grid-row: 3;
-
     }
 
   }

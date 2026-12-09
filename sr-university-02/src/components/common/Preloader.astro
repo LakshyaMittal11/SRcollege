@@ -1,97 +1,221 @@
+---
+
+---
+
+<!-- ==========================================
+     ROYAL SAPPHIRE CINEMATIC PRELOADER
+=========================================== -->
+
 <div
   id="preloader"
   class="preloader"
   role="status"
-  aria-label="Preparing website"
+  aria-label="Loading website"
 >
+
+  <!-- BACKGROUND GLOW -->
+
+  <div
+    class="preloader-glow"
+    aria-hidden="true"
+  ></div>
+
+  <!-- DECORATIVE GRID -->
+
+  <div
+    class="preloader-grid"
+    aria-hidden="true"
+  ></div>
+
+  <!-- CORNER DECORATIONS -->
+
+  <div class="corner corner-top-left"></div>
+  <div class="corner corner-top-right"></div>
+  <div class="corner corner-bottom-left"></div>
+  <div class="corner corner-bottom-right"></div>
+
+  <!-- TOP LABEL -->
+
+  <div class="preloader-top">
+
+    <span>ESTABLISHING THE EXPERIENCE</span>
+
+    <span>01 — MEDICAL EXCELLENCE</span>
+
+  </div>
+
+  <!-- MAIN CONTENT -->
 
   <div class="preloader-content">
 
-    <span class="preloader-brand">
-      S.R. MEDICAL COLLEGE & HOSPITAL
-    </span>
-
-    <!-- Medical Symbol Animation -->
+    <!-- MEDICAL SYMBOL -->
 
     <div class="medical-symbol">
 
       <svg
-        viewBox="0 0 200 200"
-        fill="none"
+        viewBox="0 0 240 240"
+        class="medical-svg"
         aria-hidden="true"
       >
 
-        <circle
-          class="outer-ring"
-          cx="100"
-          cy="100"
-          r="90"
-        />
+        <defs>
+
+          <linearGradient
+            id="heartbeat-gradient"
+            x1="0%"
+            y1="0%"
+            x2="100%"
+            y2="100%"
+          >
+
+            <stop
+              offset="0%"
+              stop-color="#737fe0"
+            />
+
+            <stop
+              offset="50%"
+              stop-color="#fcf9f3"
+            />
+
+            <stop
+              offset="100%"
+              stop-color="#aab5ff"
+            />
+
+          </linearGradient>
+
+        </defs>
+
+        <!-- OUTER RING -->
 
         <circle
-          class="inner-ring"
-          cx="100"
-          cy="100"
-          r="76"
+          class="medical-ring"
+          cx="120"
+          cy="120"
+          r="105"
+          fill="none"
+          stroke="#737fe0"
+          stroke-width="0.7"
+          opacity="0.4"
         />
+
+        <!-- MIDDLE RING -->
+
+        <circle
+          class="medical-ring"
+          cx="120"
+          cy="120"
+          r="90"
+          fill="none"
+          stroke="#d6d9f4"
+          stroke-width="0.7"
+          opacity="0.3"
+        />
+
+        <!-- INNER RING -->
+
+        <circle
+          class="medical-ring"
+          cx="120"
+          cy="120"
+          r="75"
+          fill="none"
+          stroke="#737fe0"
+          stroke-width="0.8"
+          opacity="0.5"
+        />
+
+        <!-- PROGRESS RING -->
 
         <circle
           class="progress-ring"
-          cx="100"
-          cy="100"
-          r="90"
+          cx="120"
+          cy="120"
+          r="105"
+          fill="none"
+          stroke="url(#heartbeat-gradient)"
+          stroke-width="2"
+          stroke-linecap="round"
+          transform="rotate(-90 120 120)"
         />
 
+        <!-- HEARTBEAT PATH -->
+
         <path
-          class="heartbeat"
-          d="M30 100
-             H65
-             L78 65
-             L95 135
-             L112 80
-             L125 100
-             H170"
+          class="heartbeat-path"
+          d="
+            M 35 120
+            H 77
+            L 91 100
+            L 104 145
+            L 120 65
+            L 136 160
+            L 150 105
+            L 163 120
+            H 205
+          "
+          fill="none"
+          stroke="url(#heartbeat-gradient)"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
         />
 
       </svg>
 
     </div>
 
-    <!-- Heading -->
+    <!-- COLLEGE NAME -->
 
-    <div class="preloader-heading">
+    <div class="preloader-title-mask">
 
-      <h2>
-        A journey of <em>purpose.</em>
-      </h2>
+      <h1 class="preloader-title">
+        S.R. Medical College
+      </h1>
 
     </div>
 
-    <p class="preloader-description">
-      Preparing your experience
+    <p class="preloader-subtitle">
+      &amp; Hospital
+    </p>
+
+    <div class="preloader-divider"></div>
+
+    <p class="preloader-tagline">
+      A Journey of Purpose
     </p>
 
   </div>
 
-  <!-- Loading Progress -->
+  <!-- LOADING INFORMATION -->
 
-  <div class="loading-footer">
+  <div class="preloader-bottom">
 
-    <div class="loading-info">
+    <div class="loading-progress">
 
-      <span class="loading-label">
-        INITIALIZING EXPERIENCE
-      </span>
-
-      <span class="loading-percentage">
-        <span id="loading-counter">0</span>%
-      </span>
+      <div class="loading-progress-fill"></div>
 
     </div>
 
-    <div class="loading-track">
+    <div class="loading-information">
 
-      <div class="loading-bar"></div>
+      <div class="loading-label">
+
+        <span class="loading-dot"></span>
+
+        <span class="loading-text">
+          Preparing your experience
+        </span>
+
+      </div>
+
+      <span
+        class="loading-percentage"
+        aria-hidden="true"
+      >
+        0%
+      </span>
 
     </div>
 
@@ -102,400 +226,565 @@
 <script>
 
   import {
-    gsap,
-    DrawSVGPlugin,
-    ScrollTrigger,
-  } from "../../animations/gsap";
+    initializePreloader
+  } from "../../animations/preloaderAnimation.js";
 
-  gsap.registerPlugin(DrawSVGPlugin);
+  const cleanupPreloader =
+    initializePreloader();
 
-  const preloader =
-    document.querySelector<HTMLElement>("#preloader");
+  function destroyPreloader() {
 
-  const counter =
-    document.querySelector("#loading-counter");
+    cleanupPreloader?.();
 
-  if (preloader && counter) {
-
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    const progress = {
-      value: 0,
-    };
-
-    let completed = false;
-
-    const finishLoading = () => {
-
-      if (completed) return;
-
-      completed = true;
-
-      gsap.to(progress, {
-        value: 100,
-        duration: reducedMotion ? 0 : 0.5,
-        ease: "power2.out",
-
-        onUpdate: updateProgress,
-
-        onComplete: () => {
-
-          const exitTimeline = gsap.timeline({
-
-            onComplete: () => {
-
-              preloader.hidden = true;
-
-              document.documentElement.classList.remove(
-                "is-loading"
-              );
-
-              ringAnimation?.kill();
-              heartbeatAnimation?.kill();
-
-              ScrollTrigger.refresh();
-
-              window.dispatchEvent(
-                new CustomEvent("preloader:complete")
-              );
-
-            },
-
-          });
-
-          exitTimeline
-            .to(".preloader-content, .loading-footer", {
-              opacity: 0,
-              y: -35,
-              duration: reducedMotion ? 0 : 0.45,
-              ease: "power2.inOut",
-            })
-
-            .to(preloader, {
-              clipPath: "inset(0% 0% 100% 0%)",
-              duration: reducedMotion ? 0 : 0.85,
-              ease: "power4.inOut",
-            });
-
-        },
-
-      });
-
-    };
-
-    function updateProgress() {
-
-      const value = Math.round(progress.value);
-
-      if (counter) {
-        counter.textContent = String(value);
-      }
-
-      gsap.set(".loading-bar", {
-        scaleX: value / 100,
-      });
-
-      gsap.set(".progress-ring", {
-        drawSVG: `0% ${value}%`,
-      });
-
-    }
-
-    document.documentElement.classList.add(
-      "is-loading"
+    document.removeEventListener(
+      "astro:before-swap",
+      destroyPreloader
     );
 
-    gsap.set(".loading-bar", {
-      scaleX: 0,
-      transformOrigin: "left center",
-    });
+  }
 
-    gsap.set(".progress-ring", {
-      drawSVG: "0%",
-    });
+  document.addEventListener(
+    "astro:before-swap",
+    destroyPreloader,
+    { once: true }
+  );
 
-    // Rotating circular ring
+  if (import.meta.hot) {
 
-    const ringAnimation = reducedMotion
-      ? null
-      : gsap.to(".inner-ring", {
-          rotation: 360,
-          transformOrigin: "50% 50%",
-          duration: 12,
-          repeat: -1,
-          ease: "none",
-        });
-
-    // Heartbeat drawing animation
-
-    const heartbeatAnimation = reducedMotion
-      ? null
-      : gsap.fromTo(
-          ".heartbeat",
-          {
-            drawSVG: "0%",
-          },
-          {
-            drawSVG: "100%",
-            duration: 1.4,
-            repeat: -1,
-            repeatDelay: 0.4,
-            ease: "power1.inOut",
-          }
-        );
-
-    // Intro animation
-
-    if (!reducedMotion) {
-
-      gsap.from(
-        [
-          ".preloader-brand",
-          ".medical-symbol",
-          ".preloader-heading h2",
-          ".preloader-description",
-        ],
-        {
-          opacity: 0,
-          y: 25,
-          duration: 0.8,
-          stagger: 0.12,
-          ease: "power3.out",
-        }
-      );
-
-    }
-
-    // Wait for initial page resources.
-    // Actual GLB loading will be connected later.
-
-    const pageReady =
-      document.readyState === "complete"
-        ? Promise.resolve()
-        : new Promise<void>((resolve) => {
-
-            window.addEventListener(
-              "load",
-              () => resolve(),
-              { once: true }
-            );
-
-          });
-
-    const fontsReady = document.fonts.ready;
-
-    const timeout = new Promise<void>((resolve) => {
-      window.setTimeout(resolve, 8000);
-    });
-
-    if (reducedMotion) {
-
-      finishLoading();
-
-    } else {
-
-      // Temporary visual progress, not actual GLB progress.
-
-      const progressTween = gsap.to(progress, {
-        value: 90,
-        duration: 2,
-        ease: "power1.out",
-        onUpdate: updateProgress,
-      });
-
-      Promise.race([
-        Promise.all([
-          pageReady,
-          fontsReady,
-          new Promise<void>((resolve) => {
-            window.setTimeout(resolve, 1200);
-          }),
-        ]),
-        timeout,
-      ]).then(() => {
-
-        progressTween.kill();
-
-        finishLoading();
-
-      });
-
-    }
+    import.meta.hot.dispose(
+      destroyPreloader
+    );
 
   }
 
 </script>
 
+<noscript>
+
+  <style>
+    #preloader {
+      display: none !important;
+    }
+  </style>
+
+</noscript>
+
 <style>
+
+  /* ==========================================
+     PRELOADER CONTAINER
+  ========================================== */
 
   .preloader {
     position: fixed;
     inset: 0;
 
-    z-index: 10000;
+    z-index: var(--z-preloader, 1000);
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    background: var(--color-dark);
-    color: var(--color-cream);
+    width: 100%;
+    height: 100%;
 
-    clip-path: inset(0% 0% 0% 0%);
+    overflow: hidden;
+    isolation: isolate;
+
+    background:
+      radial-gradient(
+        ellipse at 50% 40%,
+        #2834a0 0%,
+        #10154f 45%,
+        #080b30 100%
+      );
+
+    color: var(--color-pearl, #fcf9f3);
   }
 
   .preloader[hidden] {
-    display: none;
+    display: none !important;
   }
 
-  .preloader-content {
-    width: 100%;
-    padding: 24px;
-    text-align: center;
-  }
+  /* ==========================================
+     BACKGROUND GLOW
+  ========================================== */
 
-  .preloader-brand {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.22em;
-    color: var(--color-accent);
-  }
+  .preloader-glow {
+    position: absolute;
 
-  .medical-symbol {
-    width: clamp(130px, 18vw, 210px);
-    margin: 35px auto;
-  }
+    top: 10%;
+    left: 15%;
 
-  .medical-symbol svg {
-    width: 100%;
-    overflow: visible;
-  }
+    width: 70%;
+    height: 80%;
 
-  .outer-ring {
-    stroke: var(--color-accent);
-    stroke-width: 0.7;
-    opacity: 0.2;
-  }
+    background: radial-gradient(
+      ellipse,
+      rgba(115, 127, 224, 0.25),
+      transparent 65%
+    );
 
-  .inner-ring {
-    stroke: var(--color-accent);
-    stroke-width: 1;
-    stroke-dasharray: 2 7;
     opacity: 0.5;
+
+    pointer-events: none;
+
+    will-change: transform, opacity;
   }
 
-  .progress-ring {
-    stroke: var(--color-accent);
-    stroke-width: 1.8;
-    stroke-linecap: round;
+  /* ==========================================
+     DECORATIVE GRID
+  ========================================== */
 
-    transform: rotate(-90deg);
-    transform-origin: 50% 50%;
+  .preloader-grid {
+    position: absolute;
+    inset: 0;
+
+    background-image:
+      linear-gradient(
+        rgba(214, 217, 244, 0.025) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        90deg,
+        rgba(214, 217, 244, 0.025) 1px,
+        transparent 1px
+      );
+
+    background-size: 70px 70px;
+
+    mask-image: radial-gradient(
+      ellipse,
+      black,
+      transparent 80%
+    );
+
+    pointer-events: none;
   }
 
-  .heartbeat {
-    stroke: var(--color-cream);
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+  /* ==========================================
+     CORNER DECORATIONS
+  ========================================== */
+
+  .corner {
+    position: absolute;
+
+    width: 24px;
+    height: 24px;
+
+    border-color: rgba(214, 217, 244, 0.4);
+    border-style: solid;
+    border-width: 0;
+
+    pointer-events: none;
   }
 
-  .preloader-heading {
-    overflow: hidden;
+  .corner-top-left {
+    top: 25px;
+    left: 25px;
+
+    border-top-width: 1px;
+    border-left-width: 1px;
   }
 
-  .preloader-heading h2 {
-    font-size: clamp(32px, 5vw, 70px);
-    font-weight: 400;
-    line-height: 1.2;
+  .corner-top-right {
+    top: 25px;
+    right: 25px;
+
+    border-top-width: 1px;
+    border-right-width: 1px;
   }
 
-  .preloader-heading em {
-    color: var(--color-accent);
+  .corner-bottom-left {
+    bottom: 25px;
+    left: 25px;
+
+    border-bottom-width: 1px;
+    border-left-width: 1px;
   }
 
-  .preloader-description {
-    margin-top: 18px;
+  .corner-bottom-right {
+    bottom: 25px;
+    right: 25px;
 
-    font-size: 11px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
+    border-bottom-width: 1px;
+    border-right-width: 1px;
+  }
+
+  /* ==========================================
+     TOP LABELS
+  ========================================== */
+
+  .preloader-top {
+    position: absolute;
+
+    top: 48px;
+    left: 55px;
+    right: 55px;
+
+    display: flex;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    font-family: var(--font-display);
+    font-size: 9px;
+    font-weight: 500;
+
+    letter-spacing: 0.18em;
+
+    color: #d6d9f4;
 
     opacity: 0.65;
   }
 
-  .loading-footer {
-    position: absolute;
+  /* ==========================================
+     MAIN CONTENT
+  ========================================== */
 
-    bottom: 40px;
-    left: 5%;
-    right: 5%;
+  .preloader-content {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+
+    padding: 24px;
+
+    text-align: center;
   }
 
-  .loading-info {
+  /* ==========================================
+     MEDICAL SYMBOL
+  ========================================== */
+
+  .medical-symbol {
+    position: relative;
+
+    width: clamp(140px, 22vw, 240px);
+
+    margin-bottom: 25px;
+  }
+
+  .medical-svg {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    overflow: visible;
+  }
+
+  .heartbeat-path {
+    filter: drop-shadow(
+      0 0 7px rgba(170, 181, 255, 0.7)
+    );
+  }
+
+  /* ==========================================
+     COLLEGE TITLE
+  ========================================== */
+
+  .preloader-title-mask {
+    overflow: hidden;
+
+    padding: 0.1em 0.15em;
+  }
+
+  .preloader-title {
+    font-family: var(--font-heading);
+
+    font-size: clamp(32px, 5.5vw, 78px);
+    font-weight: 500;
+
+    line-height: 1.1;
+
+    letter-spacing: -0.04em;
+
+    color: #fcf9f3;
+  }
+
+  .preloader-subtitle {
+    margin-top: 10px;
+
+    font-family: var(--font-display);
+
+    font-size: clamp(11px, 1.5vw, 16px);
+    font-weight: 500;
+
+    letter-spacing: 0.45em;
+
+    text-transform: uppercase;
+
+    color: #d6d9f4;
+  }
+
+  .preloader-divider {
+    width: 60px;
+    height: 1px;
+
+    margin-top: 26px;
+    margin-bottom: 20px;
+
+    background: linear-gradient(
+      90deg,
+      transparent,
+      #aab5ff,
+      transparent
+    );
+  }
+
+  .preloader-tagline {
+    font-family: var(--font-display);
+
+    font-size: 10px;
+
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+
+    color: #aab5ff;
+  }
+
+  /* ==========================================
+     BOTTOM LOADING AREA
+  ========================================== */
+
+  .preloader-bottom {
+    position: absolute;
+
+    bottom: 55px;
+    left: 55px;
+    right: 55px;
+  }
+
+  /* ==========================================
+     PROGRESS BAR
+  ========================================== */
+
+  .loading-progress {
+    position: relative;
+
+    width: 100%;
+    height: 2px;
+
+    overflow: hidden;
+
+    background: rgba(214, 217, 244, 0.15);
+  }
+
+  .loading-progress-fill {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+      90deg,
+      #737fe0,
+      #d6d9f4,
+      #fcf9f3
+    );
+
+    transform: scaleX(0);
+    transform-origin: left center;
+
+    will-change: transform;
+  }
+
+  /* ==========================================
+     LOADING INFORMATION
+  ========================================== */
+
+  .loading-information {
     display: flex;
     align-items: center;
     justify-content: space-between;
 
-    margin-bottom: 15px;
+    gap: 15px;
+
+    margin-top: 16px;
   }
 
   .loading-label {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+  }
+
+  .loading-dot {
+    width: 6px;
+    height: 6px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #aab5ff;
+
+    box-shadow: 0 0 12px #737fe0;
+  }
+
+  .loading-text {
+    font-family: var(--font-display);
+
     font-size: 10px;
+
     letter-spacing: 0.15em;
-    color: var(--color-accent);
+    text-transform: uppercase;
+
+    color: #d6d9f4;
   }
 
   .loading-percentage {
-    font-family: var(--font-heading);
-    font-size: 32px;
+    font-family: var(--font-display);
+
+    font-size: 22px;
+    font-weight: 500;
+
     font-variant-numeric: tabular-nums;
+
+    color: #fcf9f3;
   }
 
-  .loading-track {
-    width: 100%;
-    height: 2px;
-    background: rgba(248, 233, 210, 0.15);
-  }
+  /* ==========================================
+     TABLET RESPONSIVE
+  ========================================== */
 
-  .loading-bar {
-    width: 100%;
-    height: 100%;
-    background: var(--color-accent);
-    transform: scaleX(0);
-    transform-origin: left center;
-  }
+  @media (max-width: 768px) {
 
-  :global(html.is-loading),
-  :global(html.is-loading body) {
-    overflow: hidden;
-  }
+    .preloader-top {
+      top: 35px;
+      left: 30px;
+      right: 30px;
 
-  @media (max-width: 600px) {
-
-    .preloader-brand {
-      font-size: 9px;
-      letter-spacing: 0.12em;
+      font-size: 8px;
     }
 
-    .loading-footer {
-      bottom: 25px;
+    .preloader-top span:last-child {
+      display: none;
     }
 
-    .loading-label {
-      font-size: 9px;
+    .preloader-bottom {
+      bottom: 35px;
+      left: 30px;
+      right: 30px;
+    }
+
+    .corner {
+      width: 16px;
+      height: 16px;
+    }
+
+    .corner-top-left {
+      top: 15px;
+      left: 15px;
+    }
+
+    .corner-top-right {
+      top: 15px;
+      right: 15px;
+    }
+
+    .corner-bottom-left {
+      bottom: 15px;
+      left: 15px;
+    }
+
+    .corner-bottom-right {
+      bottom: 15px;
+      right: 15px;
+    }
+
+  }
+
+  /* ==========================================
+     MOBILE RESPONSIVE
+  ========================================== */
+
+  @media (max-width: 480px) {
+
+    .medical-symbol {
+      width: 150px;
+
+      margin-bottom: 20px;
+    }
+
+    .preloader-title {
+      font-size: clamp(28px, 8vw, 38px);
+    }
+
+    .preloader-subtitle {
+      font-size: 10px;
+      letter-spacing: 0.3em;
+    }
+
+    .preloader-tagline {
+      font-size: 8px;
+      letter-spacing: 0.2em;
+    }
+
+    .loading-text {
+      font-size: 8px;
+      letter-spacing: 0.1em;
+    }
+
+    .loading-percentage {
+      font-size: 18px;
+    }
+
+    .preloader-divider {
+      margin-top: 20px;
+      margin-bottom: 15px;
+    }
+
+  }
+
+  /* ==========================================
+     SHORT SCREEN SUPPORT
+  ========================================== */
+
+  @media (max-height: 500px) {
+
+    .medical-symbol {
+      width: 100px;
+      margin-bottom: 10px;
+    }
+
+    .preloader-title {
+      font-size: 30px;
+    }
+
+    .preloader-divider {
+      margin-block: 10px;
+    }
+
+    .preloader-top {
+      top: 20px;
+    }
+
+    .preloader-bottom {
+      bottom: 20px;
+    }
+
+  }
+
+  /* ==========================================
+     REDUCED MOTION
+  ========================================== */
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .preloader-glow {
+      will-change: auto;
+    }
+
+    .heartbeat-path {
+      filter: none;
     }
 
   }
 
 </style>
-
-<noscript>
-  <style>
-    .preloader {
-      display: none !important;
-    }
-  </style>
-</noscript>
