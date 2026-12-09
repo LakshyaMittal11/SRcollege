@@ -186,7 +186,9 @@ export default function Academic() {
             track,
             {
               x: () => -getDistance(),
+
               duration: 1,
+
               ease: "none",
             },
             0
@@ -203,7 +205,9 @@ export default function Academic() {
             },
             {
               scaleX: 1,
+
               duration: 1,
+
               ease: "none",
             },
             0
@@ -308,7 +312,7 @@ export default function Academic() {
 
   return (
     <section
-      id="academic"
+      id="academics"
       ref={sectionRef}
       className="academic-section"
       aria-labelledby="academic-heading"
@@ -322,13 +326,17 @@ export default function Academic() {
         <div className="academic-topbar">
 
           <span className="academic-label">
+
             <span className="academic-dot" />
 
             The Learning Experience
+
           </span>
 
           <span className="academic-section-number">
+
             02 / ACADEMICS
+
           </span>
 
         </div>
@@ -343,14 +351,19 @@ export default function Academic() {
             className="academic-heading"
             id="academic-heading"
           >
+
             Knowledge beyond
+
             <em> the classroom.</em>
+
           </h2>
 
           <p className="academic-intro">
+
             Discover an educational journey that connects
             medical knowledge, practical learning and
             compassionate healthcare.
+
           </p>
 
         </div>
@@ -404,14 +417,18 @@ export default function Academic() {
                 <div className="academic-card-top">
 
                   <span className="academic-card-number">
+
                     {item.id}
+
                   </span>
 
                   <span
                     className="academic-card-symbol"
                     aria-hidden="true"
                   >
+
                     ✳
+
                   </span>
 
                 </div>
@@ -421,15 +438,21 @@ export default function Academic() {
                 <div className="academic-card-content">
 
                   <span className="academic-category">
+
                     {item.category}
+
                   </span>
 
                   <h3>
+
                     {item.title}
+
                   </h3>
 
                   <p>
+
                     {item.description}
+
                   </p>
 
                 </div>
@@ -452,7 +475,9 @@ export default function Academic() {
         >
 
           <span>
+
             SCROLL TO EXPLORE
+
           </span>
 
           <div className="academic-progress">
@@ -462,12 +487,15 @@ export default function Academic() {
           </div>
 
           <span className="academic-direction">
+
             →
+
           </span>
 
         </div>
 
       </div>
+
     </section>
   );
 }

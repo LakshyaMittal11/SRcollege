@@ -1,0 +1,1016 @@
+/* ==========================================
+   HOSPITAL EXPERIENCE
+========================================== */
+
+.hospital-experience {
+  --he-accent: #b8cb93;
+  --he-white: #f3f2e9;
+  --he-text: #c5d2c6;
+
+  position: relative;
+
+  width: 100%;
+
+  padding: 110px 0 70px;
+
+  color: var(--he-white);
+
+  overflow: visible;
+}
+
+/* ==========================================
+   INTRODUCTION
+========================================== */
+
+.he-introduction {
+  width: 90%;
+  max-width: 1000px;
+
+  margin: 0 auto 65px;
+
+  text-align: center;
+}
+
+.he-eyebrow {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  color: var(--he-accent);
+
+  font-size: 11px;
+  font-weight: 600;
+
+  letter-spacing: 2px;
+}
+
+.he-dot {
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+
+  background: var(--he-accent);
+
+  box-shadow: 0 0 20px #b8cb9360;
+}
+
+.he-introduction h3 {
+  margin: 25px 0;
+
+  font-family: Georgia, serif;
+
+  font-size: clamp(42px, 5.5vw, 88px);
+
+  font-weight: 400;
+
+  line-height: 1.08;
+
+  letter-spacing: -2px;
+}
+
+.he-introduction h3 em {
+  color: var(--he-accent);
+
+  font-weight: 400;
+}
+
+.he-introduction p {
+  max-width: 700px;
+
+  margin: 0 auto;
+
+  color: var(--he-text);
+
+  font-size: 17px;
+
+  line-height: 1.8;
+}
+
+/* ==========================================
+   SCROLL AREA
+
+   No CSS sticky.
+   No manually calculated scroll height.
+   GSAP manages the pin spacing.
+========================================== */
+
+.he-scroll-area {
+  position: relative;
+
+  width: 88%;
+  max-width: 1600px;
+
+  height: auto;
+
+  margin: 0 auto;
+
+  padding: 0;
+
+  overflow: visible;
+}
+
+/* ==========================================
+   MAIN STAGE
+========================================== */
+
+.he-stage {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+
+  padding: 32px 5%;
+
+  background-color: #102d23;
+
+  background-image:
+    radial-gradient(
+      ellipse at 25% 45%,
+      rgba(184, 203, 147, 0.055),
+      transparent 65%
+    );
+
+  border: 1px solid rgba(184, 203, 147, 0.15);
+
+  border-radius: 30px;
+
+  box-sizing: border-box;
+
+  overflow: hidden;
+}
+
+/* ==========================================
+   STAGE HEADER
+========================================== */
+
+.he-stage-header {
+  position: relative;
+
+  z-index: 10;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  flex-shrink: 0;
+
+  color: var(--he-accent);
+
+  font-size: 10px;
+  font-weight: 600;
+
+  letter-spacing: 1.8px;
+}
+
+/* ==========================================
+   MORPH SVG
+========================================== */
+
+.he-morph-svg {
+  position: absolute;
+
+  top: 65px;
+  right: 5%;
+
+  width: 150px;
+  height: 150px;
+
+  color: var(--he-accent);
+
+  opacity: 0.35;
+
+  pointer-events: none;
+}
+
+/* ==========================================
+   CHAPTER CONTAINER
+========================================== */
+
+.he-chapters {
+  position: relative;
+
+  flex: 1;
+
+  min-width: 0;
+  min-height: 0;
+}
+
+/* ==========================================
+   CHAPTER
+========================================== */
+
+.he-chapter {
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1fr);
+
+  align-items: center;
+
+  gap: 6%;
+
+  width: 100%;
+
+  box-sizing: border-box;
+
+  padding: 40px 0;
+
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ==========================================
+   WATERMARK
+========================================== */
+
+.he-watermark {
+  position: absolute;
+
+  left: 0;
+  bottom: -15px;
+
+  color: var(--he-accent);
+
+  font-family: Georgia, serif;
+
+  font-size: clamp(140px, 18vw, 280px);
+
+  font-weight: 400;
+
+  line-height: 1;
+
+  opacity: 0.055;
+
+  pointer-events: none;
+
+  user-select: none;
+}
+
+/* ==========================================
+   CIRCLE VISUAL
+========================================== */
+
+.he-visual {
+  position: relative;
+
+  z-index: 2;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-width: 0;
+}
+
+.he-circle-motion {
+  position: relative;
+
+  width: min(82%, 440px);
+
+  aspect-ratio: 1 / 1;
+
+  flex-shrink: 0;
+}
+
+/* ==========================================
+   CIRCLE IMAGE
+========================================== */
+
+.he-circle {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  border-radius: 50%;
+
+  clip-path: circle(50% at 50% 50%);
+
+  overflow: hidden;
+
+  background-color: #1b392e;
+}
+
+.he-image {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+}
+
+.he-image-overlay {
+  position: absolute;
+
+  inset: 0;
+
+  background: linear-gradient(
+    to top,
+    rgba(5, 22, 16, 0.55),
+    transparent 55%
+  );
+
+  pointer-events: none;
+}
+
+.he-image-label {
+  position: absolute;
+
+  z-index: 2;
+
+  left: 50%;
+  bottom: 13%;
+
+  transform: translateX(-50%);
+
+  color: #ffffff;
+
+  font-size: 10px;
+
+  font-weight: 500;
+
+  letter-spacing: 0.5px;
+
+  white-space: nowrap;
+}
+
+/* ==========================================
+   DECORATIVE RING
+========================================== */
+
+.he-ring {
+  position: absolute;
+
+  inset: -13px;
+
+  border: 1px solid rgba(184, 203, 147, 0.4);
+
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+/* ==========================================
+   ORBIT
+========================================== */
+
+.he-orbit {
+  position: absolute;
+
+  inset: -28px;
+
+  border: 1px dashed rgba(184, 203, 147, 0.2);
+
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+.he-orbit-dot {
+  position: absolute;
+
+  top: -5px;
+  left: calc(50% - 5px);
+
+  width: 10px;
+  height: 10px;
+
+  border-radius: 50%;
+
+  background-color: var(--he-accent);
+
+  box-shadow: 0 0 22px rgba(184, 203, 147, 0.5);
+}
+
+/* ==========================================
+   CHAPTER CONTENT
+========================================== */
+
+.he-content {
+  position: relative;
+
+  z-index: 3;
+
+  min-width: 0;
+
+  opacity: 1;
+  visibility: visible;
+}
+
+.he-chapter-label {
+  display: block;
+
+  margin-bottom: 20px;
+
+  color: var(--he-accent);
+
+  font-size: 11px;
+  font-weight: 600;
+
+  letter-spacing: 1.6px;
+
+  line-height: 1.6;
+
+  text-transform: uppercase;
+}
+
+/* ==========================================
+   CHAPTER TITLE
+========================================== */
+
+.he-title {
+  margin: 0;
+
+  color: var(--he-white);
+
+  font-family: Georgia, serif;
+
+  font-size: clamp(36px, 4vw, 66px);
+
+  font-weight: 400;
+
+  line-height: 1.1;
+
+  letter-spacing: -1.8px;
+
+  overflow-wrap: break-word;
+}
+
+/* ==========================================
+   HEARTBEAT
+========================================== */
+
+.he-heartbeat {
+  display: block;
+
+  width: min(100%, 270px);
+
+  height: 55px;
+
+  margin: 16px 0;
+}
+
+.he-heartbeat-background {
+  fill: none;
+
+  stroke: rgba(184, 203, 147, 0.12);
+
+  stroke-width: 1.5;
+}
+
+.he-heartbeat-path {
+  fill: none;
+
+  stroke: var(--he-accent);
+
+  stroke-width: 1.8;
+
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ==========================================
+   DESCRIPTION
+========================================== */
+
+.he-description {
+  max-width: 560px;
+
+  margin: 0;
+
+  color: var(--he-text);
+
+  font-size: clamp(14px, 1.15vw, 17px);
+
+  line-height: 1.8;
+}
+
+/* ==========================================
+   FEATURES
+========================================== */
+
+.he-features {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  margin-top: 22px;
+}
+
+.he-feature {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 10px 14px;
+
+  border: 1px solid rgba(184, 203, 147, 0.18);
+
+  border-radius: 30px;
+
+  background: rgba(184, 203, 147, 0.045);
+
+  color: var(--he-text);
+
+  font-size: 11px;
+
+  line-height: 1.4;
+}
+
+.he-feature svg {
+  flex-shrink: 0;
+
+  color: var(--he-accent);
+}
+
+/* ==========================================
+   STAGE FOOTER
+========================================== */
+
+.he-stage-footer {
+  position: relative;
+
+  z-index: 10;
+
+  flex-shrink: 0;
+}
+
+.he-progress {
+  width: 100%;
+  height: 2px;
+
+  background-color: rgba(184, 203, 147, 0.18);
+
+  overflow: hidden;
+}
+
+.he-progress-fill {
+  width: 100%;
+  height: 100%;
+
+  background-color: var(--he-accent);
+
+  transform-origin: left center;
+
+  transform: scaleX(0);
+}
+
+.he-footer-info {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  margin-top: 20px;
+
+  color: var(--he-accent);
+
+  font-size: 9px;
+
+  font-weight: 600;
+
+  letter-spacing: 1.4px;
+}
+
+.he-footer-info span {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 10px;
+}
+
+/* ==========================================
+   DESKTOP GSAP PIN LAYOUT
+========================================== */
+
+@media (min-width: 1024px)
+  and (min-height: 650px)
+  and (prefers-reduced-motion: no-preference) {
+
+  .hospital-experience {
+    overflow: visible;
+  }
+
+  .he-scroll-area {
+    height: auto;
+
+    min-height: 0;
+
+    overflow: visible;
+  }
+
+  .he-stage {
+    position: relative;
+
+    top: auto;
+
+    width: 100%;
+
+    height: calc(100svh - 140px);
+
+    min-height: 0;
+
+    max-height: none;
+
+    overflow: hidden;
+  }
+
+  .he-chapters {
+    position: relative;
+
+    flex: 1;
+
+    min-height: 0;
+  }
+
+  .he-chapter {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 20px 0;
+  }
+
+  .he-circle-motion {
+    width: min(
+      82%,
+      440px,
+      calc(100svh - 340px)
+    );
+  }
+}
+
+/* ==========================================
+   DESKTOP SHORT HEIGHT ADJUSTMENTS
+========================================== */
+
+@media (min-width: 1024px)
+  and (min-height: 650px)
+  and (max-height: 800px) {
+
+  .he-stage {
+    padding: 24px 5%;
+  }
+
+  .he-title {
+    font-size: clamp(32px, 3.5vw, 52px);
+  }
+
+  .he-chapter-label {
+    margin-bottom: 12px;
+  }
+
+  .he-heartbeat {
+    height: 42px;
+
+    margin: 10px 0;
+  }
+
+  .he-description {
+    font-size: 14px;
+
+    line-height: 1.6;
+  }
+
+  .he-features {
+    margin-top: 15px;
+
+    gap: 7px;
+  }
+
+  .he-feature {
+    padding: 8px 11px;
+  }
+
+  .he-morph-svg {
+    width: 100px;
+    height: 100px;
+
+    top: 45px;
+  }
+
+  .he-footer-info {
+    margin-top: 14px;
+  }
+}
+
+/* ==========================================
+   TABLET / SHORT SCREENS
+========================================== */
+
+@media (max-width: 1023px),
+       (max-height: 649px) {
+
+  .hospital-experience {
+    padding: 75px 0 50px;
+  }
+
+  .he-introduction {
+    margin-bottom: 40px;
+  }
+
+  .he-scroll-area {
+    width: 92%;
+
+    height: auto;
+  }
+
+  .he-stage {
+    position: relative;
+
+    height: auto;
+
+    padding: 30px 5%;
+
+    border-radius: 24px;
+  }
+
+  .he-chapters {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 30px;
+  }
+
+  .he-chapter {
+    position: relative;
+
+    inset: auto;
+
+    min-height: 400px;
+
+    padding: 55px 0;
+
+    border-bottom: 1px solid
+      rgba(184, 203, 147, 0.12);
+  }
+
+  .he-chapter:last-child {
+    border-bottom: none;
+  }
+
+  .he-circle-motion {
+    width: min(80%, 350px);
+  }
+
+  .he-title {
+    font-size: clamp(32px, 4vw, 48px);
+  }
+
+  .he-morph-svg {
+    width: 100px;
+    height: 100px;
+  }
+
+  .he-stage-footer {
+    display: none;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 767px) {
+
+  .hospital-experience {
+    padding: 65px 0 40px;
+  }
+
+  .he-introduction {
+    width: 90%;
+
+    margin-bottom: 35px;
+  }
+
+  .he-introduction h3 {
+    font-size: clamp(36px, 9vw, 52px);
+
+    letter-spacing: -1px;
+  }
+
+  .he-introduction p {
+    font-size: 14px;
+  }
+
+  .he-eyebrow {
+    font-size: 9px;
+
+    letter-spacing: 1.4px;
+  }
+
+  .he-stage {
+    padding: 24px 6%;
+
+    border-radius: 20px;
+  }
+
+  .he-stage-header {
+    font-size: 8px;
+
+    letter-spacing: 0.8px;
+
+    gap: 10px;
+  }
+
+  .he-chapters {
+    gap: 0;
+  }
+
+  .he-chapter {
+    display: grid;
+
+    grid-template-columns: 1fr;
+
+    gap: 42px;
+
+    min-height: 0;
+
+    padding: 55px 0;
+  }
+
+  .he-visual {
+    width: 100%;
+  }
+
+  .he-circle-motion {
+    width: min(75%, 300px);
+  }
+
+  .he-ring {
+    inset: -9px;
+  }
+
+  .he-orbit {
+    inset: -19px;
+  }
+
+  .he-watermark {
+    left: -5px;
+    top: 90px;
+    bottom: auto;
+
+    font-size: 140px;
+  }
+
+  .he-content {
+    width: 100%;
+  }
+
+  .he-chapter-label {
+    font-size: 9px;
+
+    margin-bottom: 12px;
+  }
+
+  .he-title {
+    font-size: clamp(30px, 8vw, 42px);
+
+    letter-spacing: -1px;
+  }
+
+  .he-heartbeat {
+    width: 210px;
+
+    height: 42px;
+
+    margin: 10px 0;
+  }
+
+  .he-description {
+    font-size: 14px;
+
+    line-height: 1.7;
+  }
+
+  .he-features {
+    gap: 8px;
+
+    margin-top: 18px;
+  }
+
+  .he-feature {
+    font-size: 10px;
+
+    padding: 9px 11px;
+  }
+
+  .he-morph-svg {
+    width: 75px;
+    height: 75px;
+
+    top: 50px;
+    right: 5%;
+  }
+
+  .he-image-label {
+    font-size: 9px;
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .he-scroll-area {
+    height: auto;
+  }
+
+  .he-stage {
+    position: relative;
+
+    height: auto;
+
+    min-height: 0;
+  }
+
+  .he-chapters {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 30px;
+  }
+
+  .he-chapter {
+    position: relative;
+
+    inset: auto;
+
+    height: auto;
+
+    min-height: 350px;
+
+    padding: 40px 0;
+
+    opacity: 1;
+
+    visibility: visible;
+  }
+
+  .he-circle {
+    clip-path: circle(50% at 50% 50%);
+  }
+
+  .he-content,
+  .he-reveal,
+  .he-feature {
+    opacity: 1;
+
+    visibility: visible;
+  }
+
+  .he-stage-footer {
+    display: none;
+  }
+
+  .he-morph-svg {
+    display: none;
+  }
+}
+/* One explicit track; the frame moves only within its bounds. */
+.hospital-experience .he-pin-frame { position: relative; width: 100%; }
+@media (min-width: 1024px) and (min-height: 650px) and (prefers-reduced-motion: no-preference) {
+  #hospital .he-scroll-area {
+    height: calc(100svh - 140px + var(--he-scroll-distance));
+    min-height: 0;
+    display: block;
+    overflow: visible;
+  }
+  .hospital-experience .he-pin-frame { height: calc(100svh - 140px); }
+  .hospital-experience .he-stage { height: 100%; }
+}
+
+@media (min-width: 1024px) and (min-height: 650px) and (prefers-reduced-motion: no-preference) {
+  #hospital .he-pin-frame { position: relative; top: auto; margin: 0; }
+  #hospital .hospital-experience { padding-bottom: 24px; }
+  #hospital .hospital-services { margin-top: 32px; }
+}

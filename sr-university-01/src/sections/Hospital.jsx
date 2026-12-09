@@ -1,7 +1,4 @@
-import {
-  useRef,
-  useState,
-} from "react";
+import { useRef, useState } from "react";
 
 import {
   Hospital as HospitalIcon,
@@ -19,7 +16,10 @@ import {
   useGSAP,
   SplitText,
   Flip,
+  ScrollTrigger,
 } from "../animations/gsapConfig";
+
+import HospitalExperience from "../components/HospitalExperience";
 
 import hospitalData from "../data/hospitalData";
 
@@ -42,6 +42,24 @@ const iconMap = {
   activity: Activity,
   stethoscope: Stethoscope,
 };
+
+// ==========================================
+// HEARTBEAT SVG PATH
+// ==========================================
+
+const heartbeatPath = `
+  M0 55
+  H100
+  L115 40
+  L130 55
+  H155
+  L170 80
+  L190 10
+  L210 100
+  L230 35
+  L245 55
+  H420
+`;
 
 // ==========================================
 // REUSABLE SERVICE ICON
@@ -88,144 +106,264 @@ export default function Hospital() {
     () => {
       const section = sectionRef.current;
 
+      if (!section) return;
+
       const mm = gsap.matchMedia();
 
       mm.add(
         "(prefers-reduced-motion: no-preference)",
+
         () => {
+          const select = gsap.utils.selector(
+            section
+          );
+
+          // ==================================
+          // SCROLLTRIGGER CONFIGURATION
+          // ==================================
+
+          const createScrollTrigger = (
+            trigger,
+            start = "top 90%"
+          ) => ({
+            trigger: select(trigger)[0],
+
+            start,
+
+            once: true,
+
+            toggleActions:
+              "play none none none",
+
+            invalidateOnRefresh: true,
+
+            markers: false,
+          });
 
           // ==================================
           // 1. SPLIT TEXT HEADING
           // ==================================
 
+          const heading = select(
+            ".hospital-heading"
+          )[0];
+
           const split = new SplitText(
-            ".hospital-heading",
+            heading,
             {
               type: "words",
             }
           );
 
-          gsap.from(split.words, {
-            y: 55,
-            opacity: 0,
-            rotation: 3,
-            duration: 1,
-            stagger: 0.07,
-            ease: "power4.out",
-
-            scrollTrigger: {
-              trigger: ".hospital-heading",
-              start: "top 88%",
-              once: true,
+          gsap.fromTo(
+            split.words,
+            {
+              y: 35,
+              opacity: 0.3,
+              rotation: 3,
             },
-          });
+            {
+              y: 0,
+              opacity: 1,
+              rotation: 0,
+
+              duration: 0.9,
+              stagger: 0.06,
+
+              ease: "power3.out",
+
+              immediateRender: false,
+
+              scrollTrigger:
+                createScrollTrigger(
+                  ".hospital-heading",
+                  "top 95%"
+                ),
+            }
+          );
 
           // ==================================
           // 2. HEADER ANIMATION
           // ==================================
 
-          gsap.from(".hospital-eyebrow", {
-            x: -30,
-            opacity: 0,
-            duration: 0.8,
-            ease: "power3.out",
-
-            scrollTrigger: {
-              trigger: ".hospital-header",
-              start: "top 90%",
-              once: true,
+          gsap.fromTo(
+            select(".hospital-eyebrow"),
+            {
+              x: -20,
+              opacity: 0.5,
             },
-          });
+            {
+              x: 0,
+              opacity: 1,
+
+              duration: 0.7,
+
+              ease: "power3.out",
+
+              immediateRender: false,
+
+              scrollTrigger:
+                createScrollTrigger(
+                  ".hospital-header",
+                  "top 95%"
+                ),
+            }
+          );
 
           // ==================================
           // 3. DECORATIVE DIVIDER
           // ==================================
 
-          gsap.from(".hospital-divider", {
-            scaleX: 0,
-            transformOrigin: "left center",
-            duration: 1.2,
-            ease: "power3.inOut",
+          gsap.fromTo(
+            select(".hospital-divider"),
+            {
+              scaleX: 0,
 
-            scrollTrigger: {
-              trigger: ".hospital-divider",
-              start: "top 92%",
-              once: true,
+              transformOrigin:
+                "left center",
             },
-          });
+            {
+              scaleX: 1,
+
+              duration: 1.1,
+
+              ease: "power3.inOut",
+
+              immediateRender: false,
+
+              scrollTrigger:
+                createScrollTrigger(
+                  ".hospital-divider",
+                  "top 95%"
+                ),
+            }
+          );
 
           // ==================================
           // 4. INTRO DESCRIPTION
           // ==================================
 
-          gsap.from(".hospital-description", {
-            y: 30,
-            opacity: 0,
-            duration: 0.9,
-            ease: "power3.out",
-
-            scrollTrigger: {
-              trigger: ".hospital-intro",
-              start: "top 85%",
-              once: true,
+          gsap.fromTo(
+            select(".hospital-description"),
+            {
+              y: 25,
+              opacity: 0.5,
             },
-          });
+            {
+              y: 0,
+              opacity: 1,
+
+              duration: 0.8,
+
+              ease: "power3.out",
+
+              immediateRender: false,
+
+              scrollTrigger:
+                createScrollTrigger(
+                  ".hospital-description",
+                  "top 95%"
+                ),
+            }
+          );
 
           // ==================================
           // 5. DRAW SVG HEARTBEAT
           // ==================================
 
-          gsap.from(".hospital-heartbeat-path", {
-            drawSVG: "0%",
-            duration: 2.5,
-            ease: "power2.inOut",
-
-            scrollTrigger: {
-              trigger: ".hospital-heartbeat",
-              start: "top 90%",
-              once: true,
+          gsap.fromTo(
+            select(".hospital-heartbeat-path"),
+            {
+              drawSVG: "0%",
             },
-          });
+            {
+              drawSVG: "100%",
+
+              duration: 2,
+
+              ease: "power2.inOut",
+
+              immediateRender: false,
+
+              scrollTrigger:
+                createScrollTrigger(
+                  ".hospital-heartbeat",
+                  "top 95%"
+                ),
+            }
+          );
 
           // ==================================
-          // 6. CINEMATIC IMAGE REVEAL
+          // 6. HOSPITAL HERO IMAGE
           // ==================================
 
           const imageTimeline = gsap.timeline({
-            scrollTrigger: {
-              trigger: ".hospital-hero",
-              start: "top 85%",
-              once: true,
+            defaults: {
+              immediateRender: false,
             },
+
+            scrollTrigger:
+              createScrollTrigger(
+                ".hospital-hero",
+                "top 90%"
+              ),
           });
 
           imageTimeline
 
-            .from(".hospital-image-wrapper", {
-              clipPath: "inset(0% 0% 100% 0%)",
-              duration: 1.4,
-              ease: "power4.inOut",
-            })
+            // IMAGE REVEAL
 
-            .from(
-              ".hospital-hero-image",
+            .fromTo(
+              select(".hospital-image-wrapper"),
               {
-                scale: 1.15,
-                duration: 1.5,
+                clipPath:
+                  "inset(0% 0% 30% 0%)",
+              },
+              {
+                clipPath:
+                  "inset(0% 0% 0% 0%)",
+
+                duration: 1.2,
+
+                ease: "power3.inOut",
+              },
+              0
+            )
+
+            // IMAGE ZOOM
+
+            .fromTo(
+              select(".hospital-hero-image"),
+              {
+                scale: 1.12,
+              },
+              {
+                scale: 1,
+
+                duration: 1.4,
+
                 ease: "power3.out",
               },
               0
             )
 
-            .from(
-              ".hospital-capacity-card",
+            // CAPACITY CARD
+
+            .fromTo(
+              select(".hospital-capacity-card"),
               {
-                y: 50,
-                opacity: 0,
-                duration: 0.9,
+                y: 30,
+                opacity: 0.5,
+              },
+              {
+                y: 0,
+                opacity: 1,
+
+                duration: 0.8,
+
                 ease: "power3.out",
               },
-              "-=0.5"
+              0.4
             );
 
           // ==================================
@@ -233,19 +371,29 @@ export default function Hospital() {
           // ==================================
 
           gsap.fromTo(
-            ".hospital-hero-image",
+            select(".hospital-hero-image"),
             {
               yPercent: -4,
             },
             {
               yPercent: 4,
+
               ease: "none",
 
               scrollTrigger: {
-                trigger: ".hospital-hero",
+                trigger: select(
+                  ".hospital-hero"
+                )[0],
+
                 start: "top bottom",
+
                 end: "bottom top",
+
                 scrub: 1,
+
+                invalidateOnRefresh: true,
+
+                markers: false,
               },
             }
           );
@@ -261,26 +409,31 @@ export default function Hospital() {
           };
 
           if (counter) {
-            counter.textContent = "0";
-
             gsap.to(counterValue, {
-              value: hospitalData.capacity.value,
+              value:
+                hospitalData.capacity.value,
 
-              duration: 2,
+              duration: 1.8,
 
               ease: "power2.out",
 
               onUpdate: () => {
-                counter.textContent = Math.round(
-                  counterValue.value
-                );
+                counter.textContent =
+                  Math.round(
+                    counterValue.value
+                  );
               },
 
-              scrollTrigger: {
-                trigger: ".hospital-capacity-card",
-                start: "top 90%",
-                once: true,
+              onComplete: () => {
+                counter.textContent =
+                  hospitalData.capacity.value;
               },
+
+              scrollTrigger:
+                createScrollTrigger(
+                  ".hospital-capacity-card",
+                  "top 95%"
+                ),
             });
           }
 
@@ -288,53 +441,138 @@ export default function Hospital() {
           // 9. SERVICES HEADING
           // ==================================
 
-          gsap.from(".hospital-services-header", {
-            y: 35,
-            opacity: 0,
-            duration: 0.9,
-            ease: "power3.out",
-
-            scrollTrigger: {
-              trigger: ".hospital-services-header",
-              start: "top 90%",
-              once: true,
+          gsap.fromTo(
+            select(".hospital-services-header"),
+            {
+              y: 25,
+              opacity: 0.5,
             },
-          });
+            {
+              y: 0,
+              opacity: 1,
+
+              duration: 0.8,
+
+              ease: "power3.out",
+
+              immediateRender: false,
+
+              scrollTrigger:
+                createScrollTrigger(
+                  ".hospital-services-header",
+                  "top 95%"
+                ),
+            }
+          );
 
           // ==================================
-          // 10. SERVICES STAGGER
+          // 10. SERVICE BUTTONS STAGGER
           // ==================================
 
-          gsap.from(".hospital-service-button", {
-            y: 30,
-            opacity: 0,
-            duration: 0.75,
-            stagger: 0.12,
-            ease: "power3.out",
-
-            scrollTrigger: {
-              trigger: ".hospital-service-list",
-              start: "top 90%",
-              once: true,
+          gsap.fromTo(
+            select(".hospital-service-button"),
+            {
+              y: 20,
+              opacity: 0.6,
             },
-          });
+            {
+              y: 0,
+              opacity: 1,
+
+              duration: 0.65,
+
+              stagger: 0.1,
+
+              ease: "power3.out",
+
+              immediateRender: false,
+
+              scrollTrigger:
+                createScrollTrigger(
+                  ".hospital-service-list",
+                  "top 95%"
+                ),
+            }
+          );
 
           // ==================================
           // 11. SERVICE PANEL REVEAL
           // ==================================
 
-          gsap.from(".hospital-service-panel", {
-            y: 45,
-            opacity: 0,
-            duration: 1,
-            ease: "power3.out",
-
-            scrollTrigger: {
-              trigger: ".hospital-service-panel",
-              start: "top 90%",
-              once: true,
+          gsap.fromTo(
+            select(".hospital-service-panel"),
+            {
+              y: 30,
+              opacity: 0.6,
             },
+            {
+              y: 0,
+              opacity: 1,
+
+              duration: 0.85,
+
+              ease: "power3.out",
+
+              immediateRender: false,
+
+              scrollTrigger:
+                createScrollTrigger(
+                  ".hospital-service-panel",
+                  "top 95%"
+                ),
+            }
+          );
+
+          // ==================================
+          // 12. FOOTER CTA ANIMATION
+          // ==================================
+
+          const footerTimeline = gsap.timeline({
+            defaults: {
+              immediateRender: false,
+            },
+
+            scrollTrigger:
+              createScrollTrigger(
+                ".hospital-footer",
+                "top 95%"
+              ),
           });
+
+          footerTimeline
+
+            .fromTo(
+              select(".hospital-footer h3"),
+              {
+                y: 25,
+                opacity: 0.5,
+              },
+              {
+                y: 0,
+                opacity: 1,
+
+                duration: 0.8,
+
+                ease: "power3.out",
+              }
+            )
+
+            .fromTo(
+              select(".hospital-contact-button"),
+              {
+                x: 20,
+                opacity: 0.5,
+              },
+              {
+                x: 0,
+                opacity: 1,
+
+                duration: 0.7,
+
+                ease: "power3.out",
+              },
+              0.2
+            );
 
           // ==================================
           // CLEANUP
@@ -353,7 +591,16 @@ export default function Hospital() {
         section
       );
 
-      return () => mm.revert();
+      // ======================================
+      // COMPONENT CLEANUP
+      //
+      // HospitalExperience and App handle
+      // the initial ScrollTrigger refresh.
+      // ======================================
+
+      return () => {
+        mm.revert();
+      };
     },
 
     {
@@ -374,12 +621,9 @@ export default function Hospital() {
 
     if (!reduceMotion) {
       const indicator =
-        sectionRef.current.querySelector(
+        sectionRef.current?.querySelector(
           ".hospital-active-indicator"
         );
-
-      // Capture previous position before
-      // React updates the active service.
 
       if (indicator) {
         Flip.killFlipsOf(indicator);
@@ -387,6 +631,8 @@ export default function Hospital() {
         flipStateRef.current =
           Flip.getState(indicator);
       }
+    } else {
+      flipStateRef.current = null;
     }
 
     setActiveIndex(index);
@@ -408,15 +654,16 @@ export default function Hospital() {
 
       if (reduceMotion) {
         flipStateRef.current = null;
+
         return;
       }
 
-      // Do not animate initial rendering.
+      // Skip animation on initial render.
 
       if (!flipStateRef.current) return;
 
       // ======================================
-      // 12. FLIP ACTIVE INDICATOR
+      // 13. FLIP ACTIVE INDICATOR
       // ======================================
 
       const indicator =
@@ -427,8 +674,11 @@ export default function Hospital() {
       if (indicator) {
         Flip.from(flipStateRef.current, {
           targets: indicator,
-          duration: 0.65,
+
+          duration: 0.6,
+
           ease: "power3.inOut",
+
           absolute: true,
         });
       }
@@ -436,7 +686,7 @@ export default function Hospital() {
       flipStateRef.current = null;
 
       // ======================================
-      // 13. SERVICE TRANSITION TIMELINE
+      // 14. SERVICE TRANSITION TIMELINE
       // ======================================
 
       serviceTimelineRef.current?.kill();
@@ -463,6 +713,10 @@ export default function Hospital() {
 
       timeline
 
+        // ====================================
+        // IMAGE CLIP PATH
+        // ====================================
+
         .fromTo(
           imageWrapper,
           {
@@ -472,65 +726,147 @@ export default function Hospital() {
           {
             clipPath:
               "inset(0% 0% 0% 0%)",
-            duration: 0.85,
-            ease: "power4.inOut",
-          }
+
+            duration: 0.8,
+
+            ease: "power3.inOut",
+          },
+          0
         )
+
+        // ====================================
+        // IMAGE ZOOM
+        // ====================================
 
         .fromTo(
           image,
           {
-            scale: 1.15,
+            scale: 1.12,
           },
           {
             scale: 1,
-            duration: 1.1,
+
+            duration: 1,
+
             ease: "power3.out",
           },
           0
         )
 
+        // ====================================
+        // CONTENT STAGGER
+        // ====================================
+
         .fromTo(
           content,
           {
-            y: 25,
-            opacity: 0,
+            y: 20,
+            opacity: 0.4,
           },
           {
             y: 0,
             opacity: 1,
-            duration: 0.7,
-            stagger: 0.09,
+
+            duration: 0.65,
+
+            stagger: 0.07,
+
             ease: "power3.out",
           },
-          0.15
+          0.1
         )
+
+        // ====================================
+        // FEATURES STAGGER
+        // ====================================
 
         .fromTo(
           features,
           {
-            x: 20,
-            opacity: 0,
+            x: 15,
+            opacity: 0.4,
           },
           {
             x: 0,
             opacity: 1,
+
             duration: 0.5,
-            stagger: 0.08,
+
+            stagger: 0.07,
+
             ease: "power3.out",
           },
-          0.4
+          0.3
         );
 
       return () => {
         timeline.kill();
+
+        serviceTimelineRef.current = null;
       };
     },
 
     {
       scope: sectionRef,
+
       dependencies: [activeIndex],
+
       revertOnUpdate: true,
+    }
+  );
+
+  // ========================================
+  // REFRESH ONLY WHEN SERVICE PANEL SIZE
+  // ACTUALLY CHANGES
+  // ========================================
+
+  useGSAP(
+    () => {
+      const panel = panelRef.current;
+
+      if (!panel) return;
+
+      let previousHeight = panel.offsetHeight;
+
+      let frame;
+
+      const observer = new ResizeObserver(() => {
+        const currentHeight = panel.offsetHeight;
+
+        if (
+          Math.abs(
+            currentHeight - previousHeight
+          ) < 2
+        ) {
+          return;
+        }
+
+        previousHeight = currentHeight;
+
+        if (frame !== undefined) {
+          cancelAnimationFrame(frame);
+        }
+
+        frame = requestAnimationFrame(() => {
+          ScrollTrigger.refresh();
+
+          frame = undefined;
+        });
+      });
+
+      observer.observe(panel);
+
+      return () => {
+        observer.disconnect();
+
+        if (frame !== undefined) {
+          cancelAnimationFrame(frame);
+        }
+      };
+    },
+
+    {
+      scope: sectionRef,
     }
   );
 
@@ -583,6 +919,7 @@ export default function Hospital() {
               className="hospital-heading"
               id="hospital-heading"
             >
+
               Where healing
 
               <em>
@@ -613,36 +950,12 @@ export default function Hospital() {
 
               <path
                 className="hospital-heartbeat-background"
-                d="
-                  M0 55
-                  H100
-                  L115 40
-                  L130 55
-                  H155
-                  L170 80
-                  L190 10
-                  L210 100
-                  L230 35
-                  L245 55
-                  H420
-                "
+                d={heartbeatPath}
               />
 
               <path
                 className="hospital-heartbeat-path"
-                d="
-                  M0 55
-                  H100
-                  L115 40
-                  L130 55
-                  H155
-                  L170 80
-                  L190 10
-                  L210 100
-                  L230 35
-                  L245 55
-                  H420
-                "
+                d={heartbeatPath}
               />
 
             </svg>
@@ -732,8 +1045,10 @@ export default function Hospital() {
             <h3>
 
               <span className="hospital-sr-only">
+
                 {hospitalData.capacity.value}
                 {" "}
+
               </span>
 
               {hospitalData.capacity.label}
@@ -759,7 +1074,29 @@ export default function Hospital() {
         </div>
 
         {/* ==================================
+            PREMIUM CINEMATIC EXPERIENCE
+
+            CSS Sticky
+            Circle Opening
+            Circle Closing
+            MotionPath
+            MorphSVG
+            DrawSVG
+            SplitText
+            ScrollTrigger
+            Reverse Animation
+
+            Render only once.
+        ================================== */}
+
+        <HospitalExperience />
+
+        {/* ==================================
             HEALTHCARE SERVICES
+
+            Normal document flow.
+            No pinning.
+            No duplicate cinematic experience.
         ================================== */}
 
         <div className="hospital-services">
@@ -806,7 +1143,6 @@ export default function Hospital() {
 
               {hospitalData.services.map(
                 (service, index) => {
-
                   const isActive =
                     activeIndex === index;
 
@@ -885,7 +1221,9 @@ export default function Hospital() {
               <div className="hospital-service-image-wrapper">
 
                 <img
-                  src={getImage(activeService.image)}
+                  src={getImage(
+                    activeService.image
+                  )}
                   alt={
                     `Illustrative ${activeService.title}`
                   }
