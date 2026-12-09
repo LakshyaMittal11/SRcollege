@@ -1,0 +1,2746 @@
+---
+const tabs = [
+  {
+    id: "overview",
+    label: "Overview",
+    title: "Your journey into medicine.",
+    description:
+      "The Bachelor of Medicine and Bachelor of Surgery (MBBS) programme provides a foundation in medical science, clinical knowledge, professional ethics and patient-centred healthcare.",
+    points: [
+      "Foundational medical sciences",
+      "Practical laboratory learning",
+      "Clinical education and patient care",
+      "Professional ethics and communication",
+    ],
+  },
+  {
+    id: "eligibility",
+    label: "Eligibility",
+    title: "The first step towards your future.",
+    description:
+      "Admission to the MBBS programme is subject to applicable NEET-UG, National Medical Commission and counselling authority requirements.",
+    points: [
+      "10+2 or equivalent with required science subjects",
+      "Physics, Chemistry, Biology or Biotechnology and English as prescribed",
+      "Qualification in NEET-UG",
+      "Applicable age, eligibility and counselling requirements",
+    ],
+  },
+  {
+    id: "curriculum",
+    label: "Curriculum",
+    title: "Knowledge that becomes experience.",
+    description:
+      "The medical curriculum combines foundational sciences, disease mechanisms, clinical disciplines and practical learning to support the development of future medical professionals.",
+    points: [
+      "Anatomy, Physiology and Biochemistry",
+      "Pathology, Pharmacology and Microbiology",
+      "Community Medicine and clinical disciplines",
+      "Clinical postings and competency-based learning",
+    ],
+  },
+  {
+    id: "internship",
+    label: "Internship",
+    title: "From learning to responsibility.",
+    description:
+      "The compulsory rotating medical internship provides supervised practical experience across prescribed medical disciplines in accordance with applicable regulations.",
+    points: [
+      "12 months of compulsory rotating internship",
+      "Supervised clinical experience",
+      "Patient assessment and communication",
+      "Professional responsibility and teamwork",
+    ],
+  },
+];
+
+const curriculum = [
+  {
+    number: "01",
+    phase: "FOUNDATION",
+    title: "Understanding the human body.",
+    description:
+      "Develop a foundation in the structure, function and biochemical processes of the human body.",
+    subjects: [
+      "Anatomy",
+      "Physiology",
+      "Biochemistry",
+    ],
+  },
+  {
+    number: "02",
+    phase: "MEDICAL SCIENCES",
+    title: "Understanding health and disease.",
+    description:
+      "Explore disease mechanisms, microorganisms and the principles of medical treatment.",
+    subjects: [
+      "Pathology",
+      "Pharmacology",
+      "Microbiology",
+    ],
+  },
+  {
+    number: "03",
+    phase: "CLINICAL EDUCATION",
+    title: "Connecting science with care.",
+    description:
+      "Develop clinical understanding through medical disciplines, community healthcare and supervised practical learning.",
+    subjects: [
+      "Community Medicine",
+      "Forensic Medicine",
+      "ENT",
+      "Ophthalmology",
+    ],
+  },
+  {
+    number: "04",
+    phase: "ADVANCED CLINICAL LEARNING",
+    title: "Preparing for professional practice.",
+    description:
+      "Strengthen clinical reasoning, patient assessment and professional understanding across major medical disciplines.",
+    subjects: [
+      "General Medicine",
+      "General Surgery",
+      "Paediatrics",
+      "Obstetrics & Gynaecology",
+      "Orthopaedics",
+    ],
+  },
+  {
+    number: "05",
+    phase: "INTERNSHIP",
+    title: "Knowledge becomes responsibility.",
+    description:
+      "Apply medical knowledge through supervised clinical experience during the compulsory rotating internship.",
+    subjects: [
+      "Clinical Rotations",
+      "Patient Care",
+      "Medical Ethics",
+      "Practical Experience",
+    ],
+  },
+];
+
+const departments = [
+  {
+    number: "01",
+    category: "PRE-CLINICAL",
+    title: "Anatomy",
+    description:
+      "Explore the structure and organisation of the human body.",
+    icon: "anatomy",
+  },
+  {
+    number: "02",
+    category: "PRE-CLINICAL",
+    title: "Physiology",
+    description:
+      "Understand how the human body functions and maintains balance.",
+    icon: "pulse",
+  },
+  {
+    number: "03",
+    category: "PRE-CLINICAL",
+    title: "Biochemistry",
+    description:
+      "Study the chemical processes that support human life and health.",
+    icon: "science",
+  },
+  {
+    number: "04",
+    category: "PARA-CLINICAL",
+    title: "Pathology",
+    description:
+      "Explore the causes, mechanisms and effects of diseases.",
+    icon: "science",
+  },
+  {
+    number: "05",
+    category: "PARA-CLINICAL",
+    title: "Pharmacology",
+    description:
+      "Understand medicines, therapeutic principles and drug actions.",
+    icon: "medicine",
+  },
+  {
+    number: "06",
+    category: "PARA-CLINICAL",
+    title: "Microbiology",
+    description:
+      "Study microorganisms and their relationship with human health.",
+    icon: "science",
+  },
+  {
+    number: "07",
+    category: "CLINICAL",
+    title: "General Medicine",
+    description:
+      "Develop an understanding of clinical assessment and medical management.",
+    icon: "clinical",
+  },
+  {
+    number: "08",
+    category: "CLINICAL",
+    title: "General Surgery",
+    description:
+      "Explore surgical principles and the foundations of surgical care.",
+    icon: "clinical",
+  },
+  {
+    number: "09",
+    category: "CLINICAL",
+    title: "Paediatrics",
+    description:
+      "Understand the healthcare needs of infants, children and adolescents.",
+    icon: "heart",
+  },
+  {
+    number: "10",
+    category: "CLINICAL",
+    title: "Obstetrics & Gynaecology",
+    description:
+      "Study maternal health, reproductive health and related clinical care.",
+    icon: "heart",
+  },
+  {
+    number: "11",
+    category: "CLINICAL",
+    title: "Orthopaedics",
+    description:
+      "Understand musculoskeletal health, injuries and related conditions.",
+    icon: "anatomy",
+  },
+  {
+    number: "12",
+    category: "COMMUNITY HEALTH",
+    title: "Community Medicine",
+    description:
+      "Explore preventive healthcare, public health and community well-being.",
+    icon: "clinical",
+  },
+];
+
+const iconPaths = {
+  anatomy:
+    "M12 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM12 9v7M5 12h14M12 16l-4 6m4-6 4 6",
+  pulse:
+    "M2 12h5l3-7 4 14 3-7h5",
+  science:
+    "M9 3h6M10 3v7l-6 9a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2l-6-9V3M7 15h10",
+  medicine:
+    "M5 19a5 5 0 0 1 0-7L12 5a5 5 0 0 1 7 7l-7 7a5 5 0 0 1-7 0ZM8.5 8.5l7 7",
+  clinical:
+    "M4 4h16v16H4zM12 7v10M7 12h10",
+  heart:
+    "M12 21 4 13C-3 6 7-1 12 6c5-7 15 0 8 7Z",
+};
+---
+
+<section
+  id="courses"
+  class="courses-section"
+>
+
+  <!-- Ambient Background -->
+
+  <div
+    class="courses-orb"
+    aria-hidden="true"
+  ></div>
+
+  <div
+    class="courses-background"
+    aria-hidden="true"
+  >
+    MBBS
+  </div>
+
+  <!-- Section Header -->
+
+  <header class="courses-header">
+
+    <div class="courses-label">
+
+      <span></span>
+
+      ACADEMIC PROGRAMS
+
+    </div>
+
+    <span>MEDICAL EDUCATION</span>
+
+  </header>
+
+  <!-- Main Heading -->
+
+  <div class="courses-title">
+
+    <span class="eyebrow">
+
+      YOUR FUTURE IN MEDICINE
+
+    </span>
+
+    <h2 class="courses-heading">
+
+      From aspiration
+
+      <em>to profession.</em>
+
+    </h2>
+
+    <p class="courses-intro">
+
+      Discover a journey of medical education,
+      clinical learning and professional
+      development at S.R. Medical College
+      & Hospital.
+
+    </p>
+
+  </div>
+
+  <!-- MBBS Course -->
+
+  <div class="course-layout">
+
+    <!-- Course Image -->
+
+    <div class="course-media">
+
+      <img
+        src="/images/academics/clinical.png"
+        alt="Medical students participating in clinical learning"
+        loading="lazy"
+        decoding="async"
+        width="1000"
+        height="1200"
+      />
+
+      <div class="course-overlay"></div>
+
+      <div class="course-image-glass">
+
+        <span class="glass-dot"></span>
+
+        <div>
+
+          <span>
+
+            UNDERGRADUATE PROGRAMME
+
+          </span>
+
+          <h3>Medicine with purpose.</h3>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Course Information -->
+
+    <div class="course-content">
+
+      <span class="course-eyebrow">
+
+        UNDERGRADUATE MEDICAL PROGRAMME
+
+      </span>
+
+      <h3 class="mbbs-title">
+
+        MBBS
+
+      </h3>
+
+      <h3 class="course-full-name">
+
+        Bachelor of Medicine &
+
+        <em>Bachelor of Surgery.</em>
+
+      </h3>
+
+      <p class="course-description">
+
+        The MBBS programme is designed to
+        develop a foundation in medical
+        knowledge, clinical skills, scientific
+        understanding and ethical professional
+        practice.
+
+      </p>
+
+      <p class="course-description">
+
+        Through academic education and
+        supervised clinical learning, students
+        prepare for the responsibilities of
+        healthcare and patient-centred medical
+        practice.
+
+      </p>
+
+      <!-- Course Stats -->
+
+      <div class="course-stats">
+
+        <article class="course-stat">
+
+          <div class="stat-number">
+
+            <span
+              data-count="5.5"
+              data-decimals="1"
+            >
+              5.5
+            </span>
+
+          </div>
+
+          <span class="stat-label">
+
+            YEARS DURATION
+
+          </span>
+
+        </article>
+
+        <article class="course-stat">
+
+          <div class="stat-number">
+
+            <span data-count="1">1</span>
+
+          </div>
+
+          <span class="stat-label">
+
+            YEAR INTERNSHIP
+
+          </span>
+
+        </article>
+
+        <article class="course-stat">
+
+          <div class="stat-number neet">
+
+            NEET
+
+          </div>
+
+          <span class="stat-label">
+
+            ENTRANCE EXAM
+
+          </span>
+
+        </article>
+
+      </div>
+
+      <div class="course-action">
+
+        <a
+          href="#admissions"
+          class="primary-button"
+        >
+
+          Explore Admissions
+
+          <span aria-hidden="true">↗</span>
+
+        </a>
+
+        <a
+          href="#contact"
+          class="secondary-button"
+        >
+
+          Enquire Now
+
+          <span aria-hidden="true">↗</span>
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Interactive Course Details -->
+
+  <div class="course-details">
+
+    <div class="details-heading">
+
+      <span class="eyebrow">
+
+        EVERYTHING YOU NEED TO KNOW
+
+      </span>
+
+      <h2>
+
+        Explore the
+
+        <em>programme.</em>
+
+      </h2>
+
+    </div>
+
+    <!-- Interactive Tabs -->
+
+    <div
+      class="course-tabs"
+      role="tablist"
+      aria-label="MBBS programme information"
+    >
+
+      <div
+        class="tab-indicator"
+        aria-hidden="true"
+      ></div>
+
+      {tabs.map((tab, index) => (
+
+        <button
+          type="button"
+          class:list={[
+            "course-tab",
+            { active: index === 0 },
+          ]}
+          id={`course-tab-${tab.id}`}
+          role="tab"
+          aria-selected={index === 0 ? "true" : "false"}
+          aria-controls={`course-panel-${tab.id}`}
+          tabindex={index === 0 ? 0 : -1}
+        >
+
+          {tab.label}
+
+        </button>
+
+      ))}
+
+    </div>
+
+    <!-- Tab Panels -->
+
+    <div class="course-panels">
+
+      {tabs.map((tab, index) => (
+
+        <article
+          class="course-panel"
+          id={`course-panel-${tab.id}`}
+          role="tabpanel"
+          aria-labelledby={`course-tab-${tab.id}`}
+          hidden={index !== 0}
+          tabindex="0"
+        >
+
+          <div class="panel-text">
+
+            <span class="eyebrow">
+
+              {tab.label.toUpperCase()}
+
+            </span>
+
+            <h3>{tab.title}</h3>
+
+            <p>{tab.description}</p>
+
+          </div>
+
+          <div class="panel-points">
+
+            {tab.points.map((point, pointIndex) => (
+
+              <div class="panel-point">
+
+                <span class="point-number">
+
+                  {String(pointIndex + 1).padStart(2, "0")}
+
+                </span>
+
+                <p>{point}</p>
+
+                <span
+                  class="point-arrow"
+                  aria-hidden="true"
+                >
+                  ↗
+                </span>
+
+              </div>
+
+            ))}
+
+          </div>
+
+        </article>
+
+      ))}
+
+    </div>
+
+    <noscript>
+
+      <p class="course-note">
+
+        Enable JavaScript to explore the interactive
+        programme tabs.
+
+      </p>
+
+    </noscript>
+
+  </div>
+
+  <!-- Curriculum Timeline -->
+
+  <div class="curriculum-section">
+
+    <div class="curriculum-heading">
+
+      <span class="eyebrow">
+
+        THE MEDICAL LEARNING JOURNEY
+
+      </span>
+
+      <h2>
+
+        Every step.
+
+        <em>A new discovery.</em>
+
+      </h2>
+
+      <p>
+
+        From foundational medical sciences to
+        supervised clinical practice, explore
+        the learning areas that shape a
+        medical professional.
+
+      </p>
+
+    </div>
+
+    <div class="curriculum-timeline">
+
+      <div
+        class="curriculum-line"
+        aria-hidden="true"
+      >
+
+        <div class="curriculum-line-fill"></div>
+
+      </div>
+
+      {curriculum.map((item) => (
+
+        <article class="curriculum-item">
+
+          <div class="curriculum-marker">
+
+            {item.number}
+
+          </div>
+
+          <div class="curriculum-content">
+
+            <span class="eyebrow">
+
+              {item.phase}
+
+            </span>
+
+            <h3>{item.title}</h3>
+
+            <p>{item.description}</p>
+
+            <div class="subject-tags">
+
+              {item.subjects.map((subject) => (
+
+                <span>{subject}</span>
+
+              ))}
+
+            </div>
+
+          </div>
+
+        </article>
+
+      ))}
+
+    </div>
+
+    <p class="course-note">
+
+      The learning areas above are an illustrative
+      overview of MBBS education. The applicable
+      university and NMC curriculum determines
+      the official academic schedule.
+
+    </p>
+
+  </div>
+
+  <!-- Academic Departments -->
+
+  <div
+    id="departments"
+    class="departments-section"
+  >
+
+    <div class="departments-heading">
+
+      <span class="eyebrow">
+
+        EXPLORE MEDICAL DISCIPLINES
+
+      </span>
+
+      <h2>
+
+        Many disciplines.
+
+        <em>One shared purpose.</em>
+
+      </h2>
+
+      <p>
+
+        Discover the medical sciences and
+        clinical disciplines that contribute
+        to a comprehensive medical education.
+
+      </p>
+
+    </div>
+
+    <div class="departments-grid">
+
+      {departments.map((department) => (
+
+        <div class="department-wrapper">
+
+          <article class="department-card">
+
+            <div
+              class="department-glow"
+              aria-hidden="true"
+            ></div>
+
+            <div class="department-top">
+
+              <div class="department-icon">
+
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+
+                  <path
+                    d={iconPaths[department.icon as keyof typeof iconPaths]}
+                  />
+
+                </svg>
+
+              </div>
+
+              <span class="department-number">
+
+                {department.number}
+
+              </span>
+
+            </div>
+
+            <span class="department-category">
+
+              {department.category}
+
+            </span>
+
+            <h3>{department.title}</h3>
+
+            <p>{department.description}</p>
+
+            <div class="department-line"></div>
+
+          </article>
+
+        </div>
+
+      ))}
+
+    </div>
+
+    <p class="course-note">
+
+      These cards describe common MBBS academic
+      disciplines. Contact the college for its
+      current official department list and
+      programme information.
+
+    </p>
+
+  </div>
+
+  <!-- Closing Admission CTA -->
+
+  <div class="courses-closing">
+
+    <div class="closing-content">
+
+      <span class="eyebrow">
+
+        YOUR FUTURE STARTS HERE
+
+      </span>
+
+      <h2>
+
+        The next chapter
+
+        <em>belongs to you.</em>
+
+      </h2>
+
+      <p>
+
+        Take the first step towards a future
+        shaped by knowledge, compassion
+        and the purpose of healing.
+
+      </p>
+
+      <a
+        href="#admissions"
+        class="closing-button"
+      >
+
+        Begin Your Admission Journey
+
+        <span aria-hidden="true">↗</span>
+
+      </a>
+
+    </div>
+
+    <div
+      class="closing-decoration"
+      aria-hidden="true"
+    >
+
+      <svg
+        viewBox="0 0 300 300"
+        fill="none"
+      >
+
+        <circle
+          cx="150"
+          cy="150"
+          r="140"
+        />
+
+        <circle
+          cx="150"
+          cy="150"
+          r="115"
+        />
+
+        <circle
+          cx="150"
+          cy="150"
+          r="90"
+        />
+
+        <path
+          d="M150 75v150M75 150h150"
+        />
+
+      </svg>
+
+    </div>
+
+  </div>
+
+  <!-- Section Footer -->
+
+  <footer class="courses-footer">
+
+    <span>
+
+      S.R. MEDICAL COLLEGE & HOSPITAL
+
+    </span>
+
+    <span>
+
+      LEARN · DISCOVER · HEAL
+
+    </span>
+
+  </footer>
+
+</section>
+
+<script>
+
+  import {
+    initializeCourses
+  } from "../animations/coursesAnimation.js";
+
+  const section =
+    document.querySelector("#courses");
+
+  let cleanup: (() => void) | null = null;
+
+  let disposed = false;
+
+  async function initialize() {
+
+    await document.fonts.ready;
+
+    if (disposed || !section) return;
+
+    cleanup = initializeCourses(section);
+
+  }
+
+  initialize();
+
+  function destroy() {
+
+    disposed = true;
+
+    cleanup?.();
+
+  }
+
+  document.addEventListener(
+
+    "astro:before-swap",
+
+    destroy,
+
+    { once: true }
+
+  );
+
+  if (import.meta.hot) {
+
+    import.meta.hot.dispose(() => {
+
+      document.removeEventListener(
+
+        "astro:before-swap",
+
+        destroy
+
+      );
+
+      destroy();
+
+    });
+
+  }
+
+</script>
+
+<style>
+
+  /* ========================================
+     MAIN SECTION
+  ======================================== */
+
+  .courses-section {
+
+    position: relative;
+
+    isolation: isolate;
+
+    overflow: hidden;
+
+    padding: 120px 7vw 45px;
+
+    background: #f8e9d2;
+
+    color: #651e32;
+
+    scroll-margin-top: 90px;
+
+  }
+
+  .courses-orb {
+
+    position: absolute;
+
+    top: 5%;
+
+    right: -30%;
+
+    width: 100vw;
+
+    height: 100vw;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+
+      circle,
+
+      rgba(196, 154, 128, 0.35),
+
+      transparent 65%
+
+    );
+
+    pointer-events: none;
+
+    z-index: -1;
+
+  }
+
+  .courses-background {
+
+    position: absolute;
+
+    top: 30px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    font-family: var(--font-heading);
+
+    font-size: 30vw;
+
+    line-height: 1;
+
+    color: rgba(101, 30, 50, 0.035);
+
+    pointer-events: none;
+
+    z-index: -1;
+
+  }
+
+  /* ========================================
+     HEADER
+  ======================================== */
+
+  .courses-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 20px;
+
+    font-size: 10px;
+
+    letter-spacing: 0.16em;
+
+  }
+
+  .courses-label {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+  }
+
+  .courses-label span {
+
+    width: 40px;
+
+    height: 1px;
+
+    background: #651e32;
+
+  }
+
+  .eyebrow,
+
+  .course-eyebrow {
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    letter-spacing: 0.16em;
+
+    color: #956e59;
+
+  }
+
+  /* ========================================
+     MAIN HEADING
+  ======================================== */
+
+  .courses-title {
+
+    max-width: 1200px;
+
+    margin: 100px auto 85px;
+
+    text-align: center;
+
+    perspective: 1000px;
+
+  }
+
+  .courses-heading {
+
+    font-family: var(--font-heading);
+
+    font-size: clamp(48px, 7.5vw, 115px);
+
+    font-weight: 400;
+
+    line-height: 1.05;
+
+    letter-spacing: -0.045em;
+
+    margin: 25px 0;
+
+  }
+
+  .courses-heading em {
+
+    display: block;
+
+    font-weight: 400;
+
+    color: #956e59;
+
+  }
+
+  .courses-intro {
+
+    max-width: 650px;
+
+    margin: auto;
+
+    font-size: 17px;
+
+    line-height: 1.85;
+
+    color: rgba(101, 30, 50, 0.75);
+
+  }
+
+  /* ========================================
+     COURSE LAYOUT
+  ======================================== */
+
+  .course-layout {
+
+    display: grid;
+
+    grid-template-columns:
+
+      minmax(0, 1fr)
+
+      minmax(0, 1fr);
+
+    align-items: center;
+
+    gap: 6vw;
+
+    max-width: 1450px;
+
+    margin: auto;
+
+  }
+
+  /* ========================================
+     COURSE IMAGE
+  ======================================== */
+
+  .course-media {
+
+    position: relative;
+
+    height: clamp(550px, 52vw, 780px);
+
+    border-radius: 25px;
+
+    overflow: hidden;
+
+    isolation: isolate;
+
+    background: #d9c3ad;
+
+  }
+
+  .course-media img {
+
+    position: absolute;
+
+    top: -10%;
+
+    left: 0;
+
+    width: 100%;
+
+    height: 120%;
+
+    object-fit: cover;
+
+  }
+
+  .course-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    background: linear-gradient(
+
+      transparent 30%,
+
+      rgba(41, 16, 25, 0.15) 55%,
+
+      rgba(41, 16, 25, 0.75)
+
+    );
+
+    pointer-events: none;
+
+  }
+
+  .course-image-glass {
+
+    position: absolute;
+
+    left: 20px;
+
+    right: 20px;
+
+    bottom: 20px;
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 15px;
+
+    padding: 25px;
+
+    border-radius: 20px;
+
+    background: rgba(41, 16, 25, 0.45);
+
+    backdrop-filter: blur(15px);
+
+    -webkit-backdrop-filter: blur(15px);
+
+    border:
+
+      1px solid rgba(248, 233, 210, 0.25);
+
+    color: #f8e9d2;
+
+  }
+
+  .glass-dot {
+
+    width: 8px;
+
+    height: 8px;
+
+    margin-top: 5px;
+
+    border-radius: 50%;
+
+    background: #c49a80;
+
+    flex-shrink: 0;
+
+  }
+
+  .course-image-glass div > span {
+
+    font-size: 10px;
+
+    letter-spacing: 0.14em;
+
+    color: #c49a80;
+
+  }
+
+  .course-image-glass h3 {
+
+    font-family: var(--font-heading);
+
+    font-size: clamp(25px, 3vw, 40px);
+
+    font-weight: 400;
+
+    line-height: 1.15;
+
+    margin-top: 12px;
+
+  }
+
+  /* ========================================
+     COURSE INFORMATION
+  ======================================== */
+
+  .mbbs-title {
+
+    font-family: var(--font-heading);
+
+    font-size: clamp(65px, 8vw, 125px);
+
+    font-weight: 400;
+
+    line-height: 1;
+
+    letter-spacing: -0.05em;
+
+    margin: 20px 0;
+
+  }
+
+  .course-full-name {
+
+    font-family: var(--font-heading);
+
+    font-size: clamp(27px, 3vw, 45px);
+
+    font-weight: 400;
+
+    line-height: 1.2;
+
+    margin-bottom: 25px;
+
+  }
+
+  .course-full-name em {
+
+    display: block;
+
+    font-weight: 400;
+
+    color: #956e59;
+
+  }
+
+  .course-description {
+
+    font-size: 15px;
+
+    line-height: 1.85;
+
+    color: rgba(101, 30, 50, 0.78);
+
+    margin-bottom: 18px;
+
+  }
+
+  /* ========================================
+     COURSE STATS
+  ======================================== */
+
+  .course-stats {
+
+    display: grid;
+
+    grid-template-columns:
+
+      repeat(3, minmax(0, 1fr));
+
+    gap: 12px;
+
+    margin: 35px 0;
+
+  }
+
+  .course-stat {
+
+    min-width: 0;
+
+    padding: 22px 15px;
+
+    border-radius: 18px;
+
+    background: linear-gradient(
+
+      145deg,
+
+      rgba(255, 255, 255, 0.65),
+
+      rgba(255, 255, 255, 0.15)
+
+    );
+
+    border:
+
+      1px solid rgba(255, 255, 255, 0.8);
+
+    backdrop-filter: blur(10px);
+
+    -webkit-backdrop-filter: blur(10px);
+
+    box-shadow:
+
+      0 10px 30px rgba(101, 30, 50, 0.05);
+
+  }
+
+  .stat-number {
+
+    font-family: var(--font-heading);
+
+    font-size: clamp(30px, 4vw, 55px);
+
+    line-height: 1;
+
+    font-variant-numeric: tabular-nums;
+
+    margin-bottom: 15px;
+
+  }
+
+  .stat-number.neet {
+
+    font-size: clamp(23px, 3vw, 40px);
+
+  }
+
+  .stat-label {
+
+    font-size: 9px;
+
+    letter-spacing: 0.08em;
+
+    line-height: 1.5;
+
+    color: #956e59;
+
+  }
+
+  /* ========================================
+     BUTTONS
+  ======================================== */
+
+  .course-action {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+  }
+
+  .primary-button,
+
+  .secondary-button,
+
+  .closing-button {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 20px;
+
+    padding: 17px 25px;
+
+    border-radius: 50px;
+
+    text-decoration: none;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    transition:
+
+      background 0.3s ease,
+
+      color 0.3s ease,
+
+      transform 0.3s ease;
+
+  }
+
+  .primary-button {
+
+    background: #651e32;
+
+    color: #f8e9d2;
+
+    border: 1px solid #651e32;
+
+  }
+
+  .secondary-button {
+
+    background: transparent;
+
+    color: #651e32;
+
+    border:
+
+      1px solid rgba(101, 30, 50, 0.3);
+
+  }
+
+  .primary-button:hover {
+
+    background: #291019;
+
+    transform: translateY(-3px);
+
+  }
+
+  .secondary-button:hover {
+
+    background: #651e32;
+
+    color: #f8e9d2;
+
+    transform: translateY(-3px);
+
+  }
+
+  /* ========================================
+     COURSE DETAILS
+  ======================================== */
+
+  .course-details {
+
+    max-width: 1350px;
+
+    margin: 140px auto 0;
+
+  }
+
+  .details-heading,
+
+  .curriculum-heading,
+
+  .departments-heading {
+
+    max-width: 900px;
+
+    margin: 0 auto 60px;
+
+    text-align: center;
+
+  }
+
+  .details-heading h2,
+
+  .curriculum-heading h2,
+
+  .departments-heading h2 {
+
+    font-family: var(--font-heading);
+
+    font-size: clamp(42px, 6vw, 90px);
+
+    font-weight: 400;
+
+    line-height: 1.1;
+
+    margin: 20px 0;
+
+  }
+
+  .details-heading em,
+
+  .curriculum-heading em,
+
+  .departments-heading em {
+
+    display: block;
+
+    font-weight: 400;
+
+    color: #956e59;
+
+  }
+
+  .curriculum-heading p,
+
+  .departments-heading p {
+
+    font-size: 16px;
+
+    line-height: 1.85;
+
+    color: rgba(101, 30, 50, 0.75);
+
+  }
+
+  /* ========================================
+     GSAP FLIP TABS
+  ======================================== */
+
+  .course-tabs {
+
+    position: relative;
+
+    isolation: isolate;
+
+    display: grid;
+
+    grid-template-columns:
+
+      repeat(4, minmax(0, 1fr));
+
+    gap: 6px;
+
+    padding: 7px;
+
+    border-radius: 50px;
+
+    background: rgba(101, 30, 50, 0.06);
+
+    border:
+
+      1px solid rgba(101, 30, 50, 0.12);
+
+    margin-bottom: 25px;
+
+  }
+
+  .tab-indicator {
+
+    position: absolute;
+
+    top: 7px;
+
+    left: 7px;
+
+    width: calc((100% - 32px) / 4);
+
+    height: calc(100% - 14px);
+
+    border-radius: 50px;
+
+    background: #651e32;
+
+    pointer-events: none;
+
+    z-index: 0;
+
+  }
+
+  .course-tab {
+
+    position: relative;
+
+    z-index: 1;
+
+    min-width: 0;
+
+    padding: 18px 10px;
+
+    border: none;
+
+    border-radius: 50px;
+
+    background: transparent;
+
+    color: #651e32;
+
+    font-family: var(--font-body);
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: color 0.25s ease;
+
+  }
+
+  .course-tab.active {
+
+    color: #f8e9d2;
+
+  }
+
+  .course-tab:focus-visible {
+
+    outline: 2px solid #956e59;
+
+    outline-offset: 3px;
+
+  }
+
+  /* ========================================
+     TAB PANELS
+  ======================================== */
+
+  .course-panel {
+
+    display: grid;
+
+    grid-template-columns:
+
+      minmax(0, 0.9fr)
+
+      minmax(0, 1.1fr);
+
+    align-items: center;
+
+    gap: 5vw;
+
+    min-height: 340px;
+
+    padding: 45px;
+
+    border-radius: 28px;
+
+    background: linear-gradient(
+
+      145deg,
+
+      rgba(255, 255, 255, 0.65),
+
+      rgba(255, 255, 255, 0.2)
+
+    );
+
+    border:
+
+      1px solid rgba(255, 255, 255, 0.8);
+
+    backdrop-filter: blur(12px);
+
+    -webkit-backdrop-filter: blur(12px);
+
+    box-shadow:
+
+      0 20px 50px rgba(101, 30, 50, 0.06);
+
+  }
+
+  .course-panel[hidden] {
+
+    display: none;
+
+  }
+
+  .panel-text h3 {
+
+    font-family: var(--font-heading);
+
+    font-size: clamp(30px, 4vw, 55px);
+
+    font-weight: 400;
+
+    line-height: 1.15;
+
+    margin: 20px 0;
+
+  }
+
+  .panel-text p {
+
+    font-size: 15px;
+
+    line-height: 1.85;
+
+    color: rgba(101, 30, 50, 0.75);
+
+  }
+
+  .panel-point {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 20px 0;
+
+    border-bottom:
+
+      1px solid rgba(101, 30, 50, 0.12);
+
+  }
+
+  .point-number {
+
+    font-family: var(--font-heading);
+
+    font-size: 23px;
+
+    color: #956e59;
+
+    flex-shrink: 0;
+
+  }
+
+  .panel-point p {
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    flex: 1;
+
+  }
+
+  .point-arrow {
+
+    color: #956e59;
+
+    flex-shrink: 0;
+
+  }
+
+  /* ========================================
+     CURRICULUM TIMELINE
+  ======================================== */
+
+  .curriculum-section {
+
+    margin: 140px auto 0;
+
+    max-width: 1200px;
+
+  }
+
+  .curriculum-timeline {
+
+    position: relative;
+
+    max-width: 1000px;
+
+    margin: auto;
+
+  }
+
+  .curriculum-line {
+
+    position: absolute;
+
+    top: 30px;
+
+    bottom: 30px;
+
+    left: 29px;
+
+    width: 2px;
+
+    background: rgba(101, 30, 50, 0.12);
+
+  }
+
+  .curriculum-line-fill {
+
+    width: 100%;
+
+    height: 100%;
+
+    background: #651e32;
+
+    transform-origin: top center;
+
+  }
+
+  .curriculum-item {
+
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns:
+
+      60px minmax(0, 1fr);
+
+    gap: 30px;
+
+    align-items: start;
+
+    padding-bottom: 40px;
+
+  }
+
+  .curriculum-item:last-child {
+
+    padding-bottom: 0;
+
+  }
+
+  .curriculum-marker {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 60px;
+
+    height: 60px;
+
+    border-radius: 50%;
+
+    background: #651e32;
+
+    color: #f8e9d2;
+
+    font-family: var(--font-heading);
+
+    font-size: 25px;
+
+    z-index: 1;
+
+    box-shadow:
+
+      0 0 0 7px #f8e9d2;
+
+  }
+
+  .curriculum-content {
+
+    padding: 35px;
+
+    border-radius: 25px;
+
+    background: rgba(255, 255, 255, 0.35);
+
+    border:
+
+      1px solid rgba(255, 255, 255, 0.8);
+
+  }
+
+  .curriculum-content h3 {
+
+    font-family: var(--font-heading);
+
+    font-size: clamp(27px, 3.5vw, 45px);
+
+    font-weight: 400;
+
+    line-height: 1.2;
+
+    margin: 18px 0;
+
+  }
+
+  .curriculum-content p {
+
+    font-size: 15px;
+
+    line-height: 1.8;
+
+    color: rgba(101, 30, 50, 0.75);
+
+  }
+
+  .subject-tags {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: 25px;
+
+  }
+
+  .subject-tags span {
+
+    padding: 9px 14px;
+
+    border-radius: 30px;
+
+    border:
+
+      1px solid rgba(101, 30, 50, 0.15);
+
+    background: rgba(101, 30, 50, 0.04);
+
+    font-size: 11px;
+
+    line-height: 1.5;
+
+  }
+
+  .course-note {
+
+    max-width: 900px;
+
+    margin: 30px auto 0;
+
+    text-align: center;
+
+    font-size: 12px;
+
+    line-height: 1.7;
+
+    color: #785748;
+
+  }
+
+  /* ========================================
+     DEPARTMENTS
+  ======================================== */
+
+  .departments-section {
+
+    max-width: 1450px;
+
+    margin: 140px auto 0;
+
+    scroll-margin-top: 100px;
+
+  }
+
+  .departments-grid {
+
+    display: grid;
+
+    grid-template-columns:
+
+      repeat(3, minmax(0, 1fr));
+
+    gap: 22px;
+
+  }
+
+  .department-wrapper {
+
+    display: flex;
+
+    min-width: 0;
+
+    perspective: 1000px;
+
+  }
+
+  .department-card {
+
+    --mouse-x: 50%;
+
+    --mouse-y: 50%;
+
+    --glow-opacity: 0;
+
+    position: relative;
+
+    isolation: isolate;
+
+    overflow: hidden;
+
+    display: flex;
+
+    flex-direction: column;
+
+    width: 100%;
+
+    min-height: 290px;
+
+    padding: 28px;
+
+    border-radius: 25px;
+
+    background: linear-gradient(
+
+      145deg,
+
+      rgba(255, 255, 255, 0.65),
+
+      rgba(255, 255, 255, 0.15)
+
+    );
+
+    border:
+
+      1px solid rgba(255, 255, 255, 0.8);
+
+    box-shadow:
+
+      0 15px 40px rgba(101, 30, 50, 0.05);
+
+  }
+
+  .department-glow {
+
+    position: absolute;
+
+    inset: 0;
+
+    background: radial-gradient(
+
+      280px circle at
+
+      var(--mouse-x) var(--mouse-y),
+
+      rgba(196, 154, 128, 0.4),
+
+      transparent 70%
+
+    );
+
+    opacity: var(--glow-opacity);
+
+    transition: opacity 0.3s ease;
+
+    pointer-events: none;
+
+    z-index: -1;
+
+  }
+
+  .department-top {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 25px;
+
+  }
+
+  .department-icon {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 60px;
+
+    height: 60px;
+
+    border-radius: 50%;
+
+    background: rgba(101, 30, 50, 0.05);
+
+    border:
+
+      1px solid rgba(101, 30, 50, 0.12);
+
+  }
+
+  .department-icon svg {
+
+    width: 30px;
+
+    height: 30px;
+
+  }
+
+  .department-number {
+
+    font-family: var(--font-heading);
+
+    font-size: 30px;
+
+    color: #956e59;
+
+  }
+
+  .department-category {
+
+    font-size: 10px;
+
+    letter-spacing: 0.13em;
+
+    color: #956e59;
+
+  }
+
+  .department-card h3 {
+
+    font-family: var(--font-heading);
+
+    font-size: clamp(26px, 2.8vw, 40px);
+
+    font-weight: 400;
+
+    line-height: 1.15;
+
+    margin: 15px 0;
+
+  }
+
+  .department-card p {
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+    color: rgba(101, 30, 50, 0.75);
+
+    flex: 1;
+
+  }
+
+  .department-line {
+
+    width: 40px;
+
+    height: 1px;
+
+    background: #956e59;
+
+    margin-top: 25px;
+
+    transition: width 0.4s ease;
+
+  }
+
+  @media (hover: hover) {
+
+    .department-card:hover .department-line {
+
+      width: 100%;
+
+    }
+
+  }
+
+  /* ========================================
+     CLOSING CTA
+  ======================================== */
+
+  .courses-closing {
+
+    position: relative;
+
+    isolation: isolate;
+
+    overflow: hidden;
+
+    max-width: 1450px;
+
+    margin: 120px auto 70px;
+
+    padding: 75px 6vw;
+
+    border-radius: 30px;
+
+    background: #651e32;
+
+    color: #f8e9d2;
+
+  }
+
+  .closing-content {
+
+    position: relative;
+
+    max-width: 750px;
+
+    z-index: 1;
+
+  }
+
+  .closing-content .eyebrow {
+
+    color: #c49a80;
+
+  }
+
+  .closing-content h2 {
+
+    font-family: var(--font-heading);
+
+    font-size: clamp(42px, 6vw, 85px);
+
+    font-weight: 400;
+
+    line-height: 1.1;
+
+    margin: 25px 0;
+
+  }
+
+  .closing-content em {
+
+    display: block;
+
+    font-weight: 400;
+
+    color: #c49a80;
+
+  }
+
+  .closing-content p {
+
+    max-width: 500px;
+
+    font-size: 16px;
+
+    line-height: 1.85;
+
+    color: rgba(248, 233, 210, 0.75);
+
+  }
+
+  .closing-button {
+
+    margin-top: 30px;
+
+    background: #f8e9d2;
+
+    color: #651e32;
+
+  }
+
+  .closing-button:hover {
+
+    background: #c49a80;
+
+    transform: translateY(-3px);
+
+  }
+
+  .closing-decoration {
+
+    position: absolute;
+
+    right: -5%;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: 45%;
+
+    opacity: 0.12;
+
+    pointer-events: none;
+
+    z-index: -1;
+
+  }
+
+  .closing-decoration svg {
+
+    width: 100%;
+
+    stroke: #f8e9d2;
+
+    stroke-width: 0.7;
+
+  }
+
+  /* ========================================
+     SECTION FOOTER
+  ======================================== */
+
+  .courses-footer {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding-top: 25px;
+
+    border-top:
+
+      1px solid rgba(101, 30, 50, 0.15);
+
+    font-size: 10px;
+
+    letter-spacing: 0.12em;
+
+  }
+
+  /* ========================================
+     KEYBOARD ACCESSIBILITY
+  ======================================== */
+
+  a:focus-visible,
+
+  .course-panel:focus-visible {
+
+    outline: 2px solid #956e59;
+
+    outline-offset: 5px;
+
+  }
+
+  /* ========================================
+     TABLET
+  ======================================== */
+
+  @media (max-width: 900px) {
+
+    .courses-section {
+
+      padding: 100px 6vw 40px;
+
+    }
+
+    .courses-title {
+
+      margin: 70px auto 55px;
+
+    }
+
+    .course-layout {
+
+      grid-template-columns: 1fr;
+
+      gap: 40px;
+
+    }
+
+    .course-media {
+
+      height: 600px;
+
+    }
+
+    .course-panel {
+
+      grid-template-columns: 1fr;
+
+      gap: 30px;
+
+      padding: 30px;
+
+    }
+
+    .departments-grid {
+
+      grid-template-columns:
+
+        repeat(2, minmax(0, 1fr));
+
+    }
+
+    .course-details,
+
+    .curriculum-section,
+
+    .departments-section {
+
+      margin-top: 90px;
+
+    }
+
+  }
+
+  /* ========================================
+     MOBILE
+  ======================================== */
+
+  @media (max-width: 650px) {
+
+    .courses-header {
+
+      font-size: 9px;
+
+      gap: 10px;
+
+    }
+
+    .courses-label {
+
+      gap: 8px;
+
+    }
+
+    .courses-label span {
+
+      width: 18px;
+
+    }
+
+    .courses-heading {
+
+      font-size: clamp(42px, 10vw, 65px);
+
+    }
+
+    .courses-intro {
+
+      font-size: 15px;
+
+    }
+
+    .course-media {
+
+      height: 450px;
+
+    }
+
+    .course-image-glass {
+
+      left: 12px;
+
+      right: 12px;
+
+      bottom: 12px;
+
+      padding: 18px;
+
+      backdrop-filter: blur(8px);
+
+    }
+
+    .course-stats {
+
+      gap: 8px;
+
+    }
+
+    .course-stat {
+
+      padding: 18px 10px;
+
+      border-radius: 15px;
+
+    }
+
+    .stat-label {
+
+      font-size: 8px;
+
+    }
+
+    .course-action {
+
+      align-items: stretch;
+
+      flex-direction: column;
+
+    }
+
+    .course-tabs {
+
+      grid-template-columns:
+
+        repeat(2, minmax(0, 1fr));
+
+      border-radius: 20px;
+
+    }
+
+    .tab-indicator {
+
+      width: calc((100% - 20px) / 2);
+
+      height: calc((100% - 20px) / 2);
+
+      border-radius: 15px;
+
+    }
+
+    .course-tab {
+
+      font-size: 12px;
+
+      padding: 16px 8px;
+
+      border-radius: 15px;
+
+    }
+
+    .course-panel {
+
+      padding: 25px;
+
+      min-height: auto;
+
+    }
+
+    .curriculum-item {
+
+      grid-template-columns:
+
+        40px minmax(0, 1fr);
+
+      gap: 15px;
+
+      padding-bottom: 25px;
+
+    }
+
+    .curriculum-marker {
+
+      width: 40px;
+
+      height: 40px;
+
+      font-size: 19px;
+
+      box-shadow:
+
+        0 0 0 4px #f8e9d2;
+
+    }
+
+    .curriculum-line {
+
+      left: 19px;
+
+      top: 20px;
+
+      bottom: 20px;
+
+    }
+
+    .curriculum-content {
+
+      padding: 20px;
+
+      border-radius: 18px;
+
+    }
+
+    .curriculum-content p {
+
+      font-size: 14px;
+
+    }
+
+    .subject-tags {
+
+      gap: 7px;
+
+    }
+
+    .subject-tags span {
+
+      font-size: 10px;
+
+      padding: 7px 10px;
+
+    }
+
+    .departments-grid {
+
+      grid-template-columns: 1fr;
+
+      gap: 15px;
+
+    }
+
+    .department-card {
+
+      min-height: auto;
+
+      padding: 25px;
+
+    }
+
+    .courses-closing {
+
+      margin: 75px auto 45px;
+
+      padding: 45px 25px;
+
+      border-radius: 25px;
+
+    }
+
+    .closing-decoration {
+
+      width: 85%;
+
+      right: -30%;
+
+    }
+
+    .closing-button {
+
+      font-size: 12px;
+
+      padding: 16px 20px;
+
+      gap: 12px;
+
+    }
+
+    .courses-footer {
+
+      flex-direction: column;
+
+      font-size: 9px;
+
+    }
+
+  }
+
+  /* ========================================
+     REDUCED MOTION
+  ======================================== */
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .primary-button,
+
+    .secondary-button,
+
+    .closing-button,
+
+    .course-tab,
+
+    .department-glow,
+
+    .department-line {
+
+      transition: none;
+
+    }
+
+    .primary-button:hover,
+
+    .secondary-button:hover,
+
+    .closing-button:hover {
+
+      transform: none;
+
+    }
+
+  }
+
+</style>

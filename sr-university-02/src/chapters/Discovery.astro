@@ -1,0 +1,1063 @@
+---
+const discoveries = [
+  {
+    number: "01",
+    category: "HUMAN ANATOMY",
+    title: "Understanding Life",
+    description:
+      "Explore the remarkable structure of the human body and build a strong foundation in medical science.",
+    image: "/images/academics/anatomy.png",
+    alt: "Human anatomy learning environment",
+    tag: "Explore. Understand. Discover.",
+  },
+  {
+    number: "02",
+    category: "LABORATORY",
+    title: "Science in Practice",
+    description:
+      "Transform theoretical knowledge into practical understanding through observation and experimentation.",
+    image: "/images/academics/laboratory.png",
+    alt: "Medical science laboratory",
+    tag: "Observe. Experiment. Learn.",
+  },
+  {
+    number: "03",
+    category: "CLINICAL LEARNING",
+    title: "Knowledge into Action",
+    description:
+      "Develop clinical understanding, confidence and the skills needed to approach patient care with compassion.",
+    image: "/images/academics/clinical.png",
+    alt: "Medical students learning clinical skills",
+    tag: "Practice. Experience. Grow.",
+  },
+  {
+    number: "04",
+    category: "LIBRARY",
+    title: "Beyond the Classroom",
+    description:
+      "Discover new perspectives through reading, research, independent study and continuous learning.",
+    image: "/images/academics/library.png",
+    alt: "Medical academic library",
+    tag: "Read. Research. Evolve.",
+  },
+];
+---
+
+<!-- ========================================
+     CHAPTER 03 — DISCOVERY
+========================================= -->
+
+<section
+  id="academics"
+  class="discovery-section"
+>
+
+  <!-- Ambient Background -->
+
+  <div
+    class="discovery-orb"
+    aria-hidden="true"
+  ></div>
+
+  <div
+    class="background-grid"
+    aria-hidden="true"
+  ></div>
+
+  <div
+    class="background-number"
+    aria-hidden="true"
+  >
+    03
+  </div>
+
+  <!-- Chapter Header -->
+
+  <header class="discovery-header">
+
+    <div class="discovery-label">
+
+      <span class="label-line"></span>
+
+      CHAPTER 03 — THE DISCOVERY
+
+    </div>
+
+    <span class="chapter-index">
+      03 / 05
+    </span>
+
+  </header>
+
+  <!-- Main Heading -->
+
+  <div class="discovery-title">
+
+    <span class="eyebrow">
+      THE SCIENCE OF LIFE
+    </span>
+
+    <h2 class="discovery-heading">
+
+      Curiosity becomes
+
+      <em>discovery.</em>
+
+    </h2>
+
+    <p class="discovery-intro">
+
+      Beyond textbooks. Beyond boundaries.
+      Every question opens a new possibility
+      in the journey of medical education.
+
+    </p>
+
+  </div>
+
+  <!-- ======================================
+       GLASSMORPHISM CARDS
+  ======================================= -->
+
+  <div class="discovery-grid">
+
+    {discoveries.map((item) => (
+
+      <div class="card-wrapper">
+
+        <article class="glass-card">
+
+          <div
+            class="card-glow"
+            aria-hidden="true"
+          ></div>
+
+          <!-- Card Header -->
+
+          <div class="card-top">
+
+            <span class="card-number">
+              {item.number}
+            </span>
+
+            <span class="card-category">
+              {item.category}
+            </span>
+
+          </div>
+
+          <!-- Card Image -->
+
+          <div class="card-media">
+
+            <img
+              src={item.image}
+              alt={item.alt}
+              loading="lazy"
+              decoding="async"
+              width="800"
+              height="500"
+            />
+
+            <div class="image-overlay"></div>
+
+            <span class="image-tag">
+              {item.category}
+            </span>
+
+          </div>
+
+          <!-- Card Content -->
+
+          <div class="card-content">
+
+            <h3>{item.title}</h3>
+
+            <p>{item.description}</p>
+
+          </div>
+
+          <!-- Card Footer -->
+
+          <div class="card-footer">
+
+            <span>{item.tag}</span>
+
+            <span
+              class="card-arrow"
+              aria-hidden="true"
+            >
+              ↗
+            </span>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    ))}
+
+  </div>
+
+  <!-- ======================================
+       CLOSING STATEMENT
+  ======================================= -->
+
+  <div class="discovery-closing">
+
+    <span class="closing-line"></span>
+
+    <p>
+
+      Knowledge is the beginning.
+
+      <em>Compassion is the purpose.</em>
+
+    </p>
+
+    <span class="closing-line"></span>
+
+  </div>
+
+  <!-- Chapter Footer -->
+
+  <footer class="discovery-footer">
+
+    <span>
+      S.R. MEDICAL COLLEGE & HOSPITAL
+    </span>
+
+    <span>
+      THE JOURNEY CONTINUES ↓
+    </span>
+
+  </footer>
+
+</section>
+
+<!-- ========================================
+     ANIMATION SCRIPT
+========================================= -->
+
+<script>
+
+  import {
+    initializeDiscovery
+  } from "../animations/discoveryAnimation.js";
+
+  const section =
+    document.querySelector<HTMLElement>(
+      "#academics"
+    );
+
+  let cleanup: (() => void) | null = null;
+
+  let disposed = false;
+
+  // ======================================
+  // INITIALIZE ANIMATIONS
+  // ======================================
+
+  async function initialize() {
+
+    await document.fonts.ready;
+
+    if (disposed || !section) return;
+
+    cleanup = initializeDiscovery(section);
+
+  }
+
+  initialize();
+
+  // ======================================
+  // CLEANUP
+  // ======================================
+
+  function destroy() {
+
+    if (disposed) return;
+
+    disposed = true;
+
+    cleanup?.();
+
+    cleanup = null;
+
+    document.removeEventListener(
+      "astro:before-swap",
+      destroy
+    );
+
+  }
+
+  document.addEventListener(
+
+    "astro:before-swap",
+
+    destroy,
+
+    { once: true }
+
+  );
+
+  // ======================================
+  // HOT MODULE REPLACEMENT
+  // ======================================
+
+  if (import.meta.hot) {
+
+    import.meta.hot.dispose(() => {
+
+      destroy();
+
+    });
+
+  }
+
+</script>
+
+<style>
+
+  /* ========================================
+     MAIN SECTION
+  ======================================== */
+
+  .discovery-section {
+
+    position: relative;
+
+    isolation: isolate;
+
+    overflow: hidden;
+
+    padding: 130px 7vw 50px;
+
+    background: #291019;
+
+    color: #f8e9d2;
+
+  }
+
+  /* ========================================
+     AMBIENT BACKGROUND
+  ======================================== */
+
+  .discovery-orb {
+
+    position: absolute;
+
+    top: 15%;
+
+    right: -10%;
+
+    width: 65vw;
+
+    height: 65vw;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+      circle,
+      rgba(160, 65, 90, 0.35),
+      rgba(101, 30, 50, 0.12) 45%,
+      transparent 70%
+    );
+
+    z-index: -1;
+
+    pointer-events: none;
+
+  }
+
+  .background-grid {
+
+    position: absolute;
+
+    inset: 0;
+
+    background-image:
+
+      linear-gradient(
+        rgba(248, 233, 210, 0.025) 1px,
+        transparent 1px
+      ),
+
+      linear-gradient(
+        90deg,
+        rgba(248, 233, 210, 0.025) 1px,
+        transparent 1px
+      );
+
+    background-size: 80px 80px;
+
+    z-index: -1;
+
+    pointer-events: none;
+
+  }
+
+  .background-number {
+
+    position: absolute;
+
+    top: 40px;
+
+    right: -30px;
+
+    font-family: var(--font-heading);
+
+    font-size: 38vw;
+
+    line-height: 1;
+
+    color: rgba(248, 233, 210, 0.025);
+
+    z-index: -1;
+
+    pointer-events: none;
+
+  }
+
+  /* ========================================
+     CHAPTER HEADER
+  ======================================== */
+
+  .discovery-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 20px;
+
+  }
+
+  .discovery-label {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    font-size: 11px;
+
+    letter-spacing: 0.18em;
+
+    font-weight: 600;
+
+  }
+
+  .label-line {
+
+    width: 40px;
+
+    height: 1px;
+
+    background: #c49a80;
+
+  }
+
+  .chapter-index {
+
+    font-size: 11px;
+
+    letter-spacing: 0.2em;
+
+    color: #c49a80;
+
+  }
+
+  /* ========================================
+     HEADING
+  ======================================== */
+
+  .discovery-title {
+
+    text-align: center;
+
+    max-width: 1000px;
+
+    margin: 100px auto 85px;
+
+    perspective: 1000px;
+
+  }
+
+  .eyebrow {
+
+    font-size: 11px;
+
+    letter-spacing: 0.25em;
+
+    color: #c49a80;
+
+  }
+
+  .discovery-heading {
+
+    font-family: var(--font-heading);
+
+    font-size: clamp(50px, 7.5vw, 115px);
+
+    font-weight: 400;
+
+    letter-spacing: -0.05em;
+
+    line-height: 1.05;
+
+    margin: 25px 0;
+
+  }
+
+  .discovery-heading em {
+
+    display: block;
+
+    color: #c49a80;
+
+    font-weight: 400;
+
+  }
+
+  .discovery-intro {
+
+    max-width: 600px;
+
+    margin: auto;
+
+    font-size: 17px;
+
+    line-height: 1.8;
+
+    color: rgba(248, 233, 210, 0.7);
+
+  }
+
+  /* ========================================
+     CARD GRID
+  ======================================== */
+
+  .discovery-grid {
+
+    display: grid;
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 30px;
+
+    max-width: 1300px;
+
+    margin: auto;
+
+  }
+
+  .card-wrapper {
+
+    perspective: 1200px;
+
+    min-width: 0;
+
+    display: flex;
+
+  }
+
+  /* ========================================
+     GLASSMORPHISM
+  ======================================== */
+
+  .glass-card {
+
+    --mouse-x: 50%;
+
+    --mouse-y: 50%;
+
+    --glow-opacity: 0;
+
+    position: relative;
+
+    width: 100%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    padding: 25px;
+
+    border-radius: 26px;
+
+    background: linear-gradient(
+      145deg,
+      rgba(248, 233, 210, 0.10),
+      rgba(248, 233, 210, 0.025)
+    );
+
+    border:
+      1px solid rgba(248, 233, 210, 0.16);
+
+    backdrop-filter: blur(14px);
+
+    -webkit-backdrop-filter: blur(14px);
+
+    box-shadow:
+      0 15px 45px rgba(0, 0, 0, 0.16),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+    transform-style: preserve-3d;
+
+    overflow: hidden;
+
+    isolation: isolate;
+
+  }
+
+  .card-glow {
+
+    position: absolute;
+
+    inset: 0;
+
+    background: radial-gradient(
+      350px circle at var(--mouse-x) var(--mouse-y),
+      rgba(196, 154, 128, 0.20),
+      transparent 70%
+    );
+
+    opacity: var(--glow-opacity);
+
+    transition: opacity 0.4s ease;
+
+    pointer-events: none;
+
+    z-index: -1;
+
+  }
+
+  /* ========================================
+     CARD TOP
+  ======================================== */
+
+  .card-top {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-bottom: 22px;
+
+  }
+
+  .card-number {
+
+    font-family: var(--font-heading);
+
+    font-size: 32px;
+
+    color: #c49a80;
+
+  }
+
+  .card-category {
+
+    font-size: 10px;
+
+    letter-spacing: 0.16em;
+
+    color: rgba(248, 233, 210, 0.65);
+
+  }
+
+  /* ========================================
+     CARD IMAGE
+  ======================================== */
+
+  .card-media {
+
+    position: relative;
+
+    aspect-ratio: 16 / 10;
+
+    border-radius: 16px;
+
+    overflow: hidden;
+
+    background: #3c202b;
+
+  }
+
+  .card-media img {
+
+    position: absolute;
+
+    top: -10%;
+
+    left: 0;
+
+    display: block;
+
+    width: 100%;
+
+    height: 120%;
+
+    object-fit: cover;
+
+  }
+
+  .image-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    background: linear-gradient(
+      transparent 40%,
+      rgba(41, 16, 25, 0.65)
+    );
+
+    pointer-events: none;
+
+  }
+
+  .image-tag {
+
+    position: absolute;
+
+    left: 16px;
+
+    bottom: 16px;
+
+    padding: 9px 14px;
+
+    border-radius: 30px;
+
+    background: rgba(41, 16, 25, 0.65);
+
+    border:
+      1px solid rgba(248, 233, 210, 0.25);
+
+    backdrop-filter: blur(8px);
+
+    -webkit-backdrop-filter: blur(8px);
+
+    font-size: 9px;
+
+    letter-spacing: 0.1em;
+
+  }
+
+  /* ========================================
+     CARD CONTENT
+  ======================================== */
+
+  .card-content {
+
+    padding: 26px 0;
+
+    flex: 1;
+
+  }
+
+  .card-content h3 {
+
+    font-family: var(--font-heading);
+
+    font-size: clamp(28px, 3vw, 46px);
+
+    font-weight: 400;
+
+    line-height: 1.15;
+
+    margin-bottom: 15px;
+
+  }
+
+  .card-content p {
+
+    font-size: 15px;
+
+    line-height: 1.8;
+
+    color: rgba(248, 233, 210, 0.65);
+
+  }
+
+  /* ========================================
+     CARD FOOTER
+  ======================================== */
+
+  .card-footer {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding-top: 18px;
+
+    border-top:
+      1px solid rgba(248, 233, 210, 0.12);
+
+  }
+
+  .card-footer > span:first-child {
+
+    color: #c49a80;
+
+    font-size: 12px;
+
+  }
+
+  .card-arrow {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 42px;
+
+    height: 42px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    border:
+      1px solid rgba(248, 233, 210, 0.25);
+
+    font-size: 20px;
+
+    transition:
+      background 0.3s ease,
+      color 0.3s ease,
+      transform 0.3s ease;
+
+  }
+
+  @media (hover: hover) {
+
+    .glass-card:hover .card-arrow {
+
+      background: #f8e9d2;
+
+      color: #651e32;
+
+      transform: rotate(10deg);
+
+    }
+
+  }
+
+  /* ========================================
+     CLOSING STATEMENT
+  ======================================== */
+
+  .discovery-closing {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 30px;
+
+    margin: 110px auto 80px;
+
+  }
+
+  .closing-line {
+
+    width: 80px;
+
+    height: 1px;
+
+    background:
+      rgba(248, 233, 210, 0.25);
+
+  }
+
+  .discovery-closing p {
+
+    font-family: var(--font-heading);
+
+    font-size: clamp(24px, 3vw, 42px);
+
+    line-height: 1.4;
+
+    text-align: center;
+
+  }
+
+  .discovery-closing em {
+
+    display: block;
+
+    color: #c49a80;
+
+  }
+
+  /* ========================================
+     FOOTER
+  ======================================== */
+
+  .discovery-footer {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    font-size: 10px;
+
+    letter-spacing: 0.12em;
+
+    color: rgba(248, 233, 210, 0.6);
+
+    border-top:
+      1px solid rgba(248, 233, 210, 0.12);
+
+    padding-top: 30px;
+
+  }
+
+  /* ========================================
+     TABLET
+  ======================================== */
+
+  @media (max-width: 900px) {
+
+    .discovery-section {
+
+      padding: 100px 6vw 40px;
+
+    }
+
+    .discovery-title {
+
+      margin: 70px auto 55px;
+
+    }
+
+    .discovery-grid {
+
+      gap: 20px;
+
+    }
+
+    .glass-card {
+
+      padding: 18px;
+
+      backdrop-filter: blur(8px);
+
+      -webkit-backdrop-filter: blur(8px);
+
+    }
+
+  }
+
+  /* ========================================
+     MOBILE
+  ======================================== */
+
+  @media (max-width: 650px) {
+
+    .discovery-grid {
+
+      grid-template-columns: 1fr;
+
+    }
+
+    .discovery-heading {
+
+      font-size: clamp(45px, 11vw, 70px);
+
+    }
+
+    .discovery-intro {
+
+      font-size: 15px;
+
+    }
+
+    .discovery-label {
+
+      font-size: 9px;
+
+    }
+
+    .label-line {
+
+      width: 25px;
+
+    }
+
+    .discovery-closing {
+
+      margin: 65px auto 45px;
+
+      gap: 15px;
+
+    }
+
+    .closing-line {
+
+      width: 20px;
+
+    }
+
+    .discovery-footer {
+
+      flex-direction: column;
+
+      font-size: 9px;
+
+    }
+
+    .discovery-orb {
+
+      width: 100vw;
+
+      height: 100vw;
+
+    }
+
+  }
+
+  /* ========================================
+     REDUCED MOTION
+  ======================================== */
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .card-glow,
+    .card-arrow {
+
+      transition: none;
+
+    }
+
+    .glass-card:hover .card-arrow {
+
+      transform: none;
+
+    }
+
+  }
+
+</style>

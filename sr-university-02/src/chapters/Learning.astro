@@ -1,0 +1,1814 @@
+---
+const MODEL_URL =
+  "https://sketchfab.com/3d-models/lecture-hall-935e67a3c0fa4bd4aaced13021dba0c3";
+---
+
+<section id="journey" class="learning-section">
+
+  <!-- Background Chapter Number -->
+
+  <div class="chapter-background" aria-hidden="true">
+    02
+  </div>
+
+  <!-- ======================================
+       CHAPTER HEADER
+  ======================================= -->
+
+  <div class="learning-header">
+
+    <div class="chapter-label">
+      <span></span>
+      CHAPTER 02 — THE LEARNING
+    </div>
+
+    <span class="chapter-index">
+      02 / 05
+    </span>
+
+  </div>
+
+  <!-- ======================================
+       MAIN CONTENT
+  ======================================= -->
+
+  <div class="learning-layout">
+
+    <div class="learning-text">
+
+      <!-- First Story -->
+
+      <div class="lecture-content">
+
+        <span class="eyebrow">
+          THE FIRST LECTURE
+        </span>
+
+        <h2>
+          Where dreams
+          <br />
+          become
+          <br />
+          <em>knowledge.</em>
+        </h2>
+
+        <p>
+          Every medical journey begins with
+          curiosity. Inside the classroom,
+          questions become understanding
+          and ambition becomes purpose.
+        </p>
+
+        <div class="chapter-detail">
+
+          <span>01</span>
+
+          <div>
+
+            <strong>Academic Excellence</strong>
+
+            <small>
+              Building the foundation of medicine.
+            </small>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Second Story -->
+
+      <div class="learning-content">
+
+        <span class="eyebrow">
+          LEARNING WITH PURPOSE
+        </span>
+
+        <h2>
+          Beyond
+          <br />
+          the pages
+          <br />
+          <em>of a book.</em>
+        </h2>
+
+        <p>
+          Medical education brings together
+          scientific knowledge, practical
+          experience and the responsibility
+          of caring for human life.
+        </p>
+
+        <div class="chapter-detail">
+
+          <span>02</span>
+
+          <div>
+
+            <strong>Clinical Foundations</strong>
+
+            <small>
+              Preparing for real-world healthcare.
+            </small>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ====================================
+         SKETCHFAB 3D VIEWER
+    ===================================== -->
+
+    <div class="lecture-visual">
+
+      <div class="lecture-frame">
+
+        <iframe
+          id="lecture-viewer"
+          title="Interactive 3D Lecture Hall"
+          allow="autoplay; fullscreen; xr-spatial-tracking"
+          allowfullscreen
+        ></iframe>
+
+        <!-- Loading State -->
+
+        <div
+          class="viewer-loading"
+          role="status"
+        >
+
+          <div class="loading-ring"></div>
+
+          <span>
+            LOADING 3D ENVIRONMENT
+          </span>
+
+          <small>
+            Preparing your first lecture...
+          </small>
+
+        </div>
+
+        <!-- Error State -->
+
+        <div
+          class="viewer-error"
+          role="alert"
+          hidden
+        >
+
+          <span class="error-icon">
+            !
+          </span>
+
+          <p>
+            Unable to load the 3D classroom.
+          </p>
+
+          <small>
+            Please check your internet connection
+            and try again.
+          </small>
+
+          <button
+            type="button"
+            id="retry-viewer"
+          >
+            Try Again
+          </button>
+
+        </div>
+
+        <!-- Prevent iframe from capturing scroll -->
+
+        <div
+          class="viewer-scroll-shield"
+          aria-hidden="true"
+        ></div>
+
+        <!-- Cinematic Overlay -->
+
+        <div
+          class="cinematic-overlay"
+          aria-hidden="true"
+        ></div>
+
+        <!-- Camera Movement Indicator -->
+
+        <div
+          class="camera-indicator"
+          aria-hidden="true"
+        >
+
+          <span class="camera-dot"></span>
+
+          SCROLL TO EXPLORE
+
+        </div>
+
+      </div>
+
+      <!-- Viewer Information -->
+
+      <div class="viewer-caption">
+
+        <span>
+          <i></i>
+          INTERACTIVE 3D ENVIRONMENT
+        </span>
+
+        <a
+          href={MODEL_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Lecture Hall by Zeps3D · Sketchfab ↗
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ======================================
+       CHAPTER FOOTER
+  ======================================= -->
+
+  <div class="learning-footer">
+
+    <span>
+      S.R. MEDICAL COLLEGE & HOSPITAL
+    </span>
+
+    <div class="lecture-progress">
+
+      <span>
+        CONTINUE THE JOURNEY
+      </span>
+
+      <div class="lecture-progress-track">
+
+        <div class="lecture-progress-fill"></div>
+
+      </div>
+
+      <span>↓</span>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ========================================
+     SKETCHFAB VIEWER API + GSAP
+========================================= -->
+
+<script>
+
+  import {
+    initializeClassroomCamera
+  } from "../three/classroom/ClassroomCamera.js";
+
+  // ========================================
+  // CONFIGURATION
+  // ========================================
+
+  const MODEL_UID =
+    "935e67a3c0fa4bd4aaced13021dba0c3";
+
+  const API_VERSION = "1.12.1";
+
+  const API_URL =
+    "https://static.sketchfab.com/api/sketchfab-viewer-1.12.1.js";
+
+  // ========================================
+  // DOM ELEMENTS
+  // ========================================
+
+  const section =
+    document.querySelector("#journey");
+
+  const iframe =
+    document.querySelector("#lecture-viewer");
+
+  const loading =
+    section?.querySelector(".viewer-loading");
+
+  const errorPanel =
+    section?.querySelector(".viewer-error");
+
+  const retryButton =
+    document.querySelector("#retry-viewer");
+
+  // ========================================
+  // VIEWER STATE
+  // ========================================
+
+  let viewerApi = null;
+
+  let cleanupCamera = null;
+
+  let observer = null;
+
+  let timeoutId = null;
+
+  let apiPromise = null;
+
+  let initialized = false;
+
+  let disposed = false;
+
+  let ready = false;
+
+  // ========================================
+  // LOAD SKETCHFAB API SCRIPT
+  // ========================================
+
+  function loadSketchfabAPI() {
+
+    if (window.Sketchfab) {
+
+      return Promise.resolve(window.Sketchfab);
+
+    }
+
+    if (apiPromise) {
+
+      return apiPromise;
+
+    }
+
+    apiPromise = new Promise((resolve, reject) => {
+
+      const script =
+        document.createElement("script");
+
+      script.src = API_URL;
+
+      script.async = true;
+
+      script.onload = () => {
+
+        if (window.Sketchfab) {
+
+          resolve(window.Sketchfab);
+
+        } else {
+
+          script.remove();
+
+          reject(
+            new Error("Sketchfab API unavailable")
+          );
+
+        }
+
+      };
+
+      script.onerror = () => {
+
+        script.remove();
+
+        reject(
+          new Error("Sketchfab API script failed")
+        );
+
+      };
+
+      document.head.appendChild(script);
+
+    }).catch((error) => {
+
+      apiPromise = null;
+
+      throw error;
+
+    });
+
+    return apiPromise;
+
+  }
+
+  // ========================================
+  // LOADING HANDLER
+  // ========================================
+
+  function showLoading() {
+
+    section?.classList.remove("viewer-ready");
+
+    if (loading) {
+
+      loading.hidden = false;
+
+    }
+
+    if (errorPanel) {
+
+      errorPanel.hidden = true;
+
+    }
+
+  }
+
+  // ========================================
+  // ERROR HANDLER
+  // ========================================
+
+  function showError(error) {
+
+    if (disposed || ready) return;
+
+    clearTimeout(timeoutId);
+
+    section?.classList.remove("viewer-ready");
+
+    if (loading) {
+
+      loading.hidden = true;
+
+    }
+
+    if (errorPanel) {
+
+      errorPanel.hidden = false;
+
+    }
+
+    console.error(
+      "SKETCHFAB ERROR:",
+      error
+    );
+
+  }
+
+  // ========================================
+  // VIEWER READY
+  // ========================================
+
+  function handleViewerReady(api) {
+
+    if (disposed || ready) return;
+
+    ready = true;
+
+    clearTimeout(timeoutId);
+
+    section?.classList.add("viewer-ready");
+
+    console.log(
+      "LECTURE HALL VIEWER READY"
+    );
+
+    if (loading) {
+
+      loading.hidden = true;
+
+    }
+
+    if (errorPanel) {
+
+      errorPanel.hidden = true;
+
+    }
+
+    // ======================================
+    // CONNECT CINEMATIC CAMERA CONTROLLER
+    // ======================================
+
+    try {
+
+      cleanupCamera =
+        initializeClassroomCamera(
+          api,
+          section
+        );
+
+    } catch (error) {
+
+      console.error(
+        "CLASSROOM CAMERA ERROR:",
+        error
+      );
+
+    }
+
+    // ======================================
+    // CAMERA DEBUGGING
+    // ======================================
+
+    window.lectureCamera = {
+
+      // Get actual camera coordinates
+
+      getPosition() {
+
+        api.getCameraLookAt(
+          (error, camera) => {
+
+            if (error) {
+
+              console.error(
+                "CAMERA POSITION ERROR:",
+                error
+              );
+
+              return;
+
+            }
+
+            console.log(
+              "CAMERA POSITION:",
+              camera.position
+            );
+
+            console.log(
+              "CAMERA TARGET:",
+              camera.target
+            );
+
+            console.log(
+              "FULL CAMERA DATA:",
+              JSON.stringify(camera)
+            );
+
+          }
+        );
+
+      },
+
+      // Manually test camera position
+
+      move(position, target) {
+
+        api.setCameraLookAt(
+          position,
+          target,
+          2
+        );
+
+      },
+
+      // Enable manual camera interaction
+      // for debugging outside scroll animation
+
+      enableInteraction() {
+
+        api.setUserInteraction?.(true);
+
+        section?.classList.add(
+          "manual-camera-mode"
+        );
+
+        console.log(
+          "MANUAL CAMERA INTERACTION ENABLED"
+        );
+
+      },
+
+      // Disable manual interaction
+
+      disableInteraction() {
+
+        api.setUserInteraction?.(false);
+
+        section?.classList.remove(
+          "manual-camera-mode"
+        );
+
+        console.log(
+          "SCROLL CAMERA MODE ENABLED"
+        );
+
+      },
+
+    };
+
+  }
+
+  // ========================================
+  // INITIALIZE SKETCHFAB VIEWER
+  // ========================================
+
+  async function initializeViewer() {
+
+    if (initialized || disposed) return;
+
+    if (!section || !iframe) return;
+
+    initialized = true;
+
+    showLoading();
+
+    // Maximum loading time
+
+    timeoutId = setTimeout(() => {
+
+      showError(
+        new Error("Viewer loading timeout")
+      );
+
+    }, 60000);
+
+    try {
+
+      console.log(
+        "LOADING SKETCHFAB API..."
+      );
+
+      const Sketchfab =
+        await loadSketchfabAPI();
+
+      if (disposed) return;
+
+      console.log(
+        "SKETCHFAB API LOADED"
+      );
+
+      // ====================================
+      // CREATE VIEWER CLIENT
+      // ====================================
+
+      const client = new Sketchfab(
+        API_VERSION,
+        iframe
+      );
+
+      // ====================================
+      // INITIALIZE ACTUAL 3D MODEL
+      // ====================================
+
+      client.init(MODEL_UID, {
+
+        // Loading Configuration
+
+        autostart: 1,
+
+        preload: 1,
+
+        // Viewer Interface
+
+        ui_infos: 0,
+
+        ui_controls: 0,
+
+        ui_hint: 0,
+
+        ui_help: 0,
+
+        ui_stop: 0,
+
+        ui_inspector: 0,
+
+        ui_settings: 0,
+
+        ui_vr: 0,
+
+        ui_ar: 0,
+
+        ui_fullscreen: 0,
+
+        ui_annotations: 0,
+
+        // Keep creator branding visible
+
+        ui_watermark: 1,
+
+        // ==================================
+        // SUCCESS CALLBACK
+        // ==================================
+
+        success(api) {
+
+          if (disposed) {
+
+            api.stop();
+
+            return;
+
+          }
+
+          viewerApi = api;
+
+          console.log(
+            "SKETCHFAB INITIALIZED"
+          );
+
+          // Wait for actual model to load
+
+          api.addEventListener(
+            "viewerready",
+            () => {
+
+              handleViewerReady(api);
+
+            }
+          );
+
+          api.start();
+
+        },
+
+        // ==================================
+        // ERROR CALLBACK
+        // ==================================
+
+        error(error) {
+
+          showError(error);
+
+        },
+
+      });
+
+    } catch (error) {
+
+      showError(error);
+
+    }
+
+  }
+
+  // ========================================
+  // RETRY VIEWER
+  // ========================================
+
+  function retryViewer() {
+
+    window.location.reload();
+
+  }
+
+  retryButton?.addEventListener(
+    "click",
+    retryViewer
+  );
+
+  // ========================================
+  // LAZY LOAD CLASSROOM
+  // ========================================
+
+  if (section) {
+
+    if ("IntersectionObserver" in window) {
+
+      observer = new IntersectionObserver(
+
+        (entries) => {
+
+          const isVisible =
+            entries.some(
+              entry => entry.isIntersecting
+            );
+
+          if (isVisible) {
+
+            observer?.disconnect();
+
+            initializeViewer();
+
+          }
+
+        },
+
+        {
+
+          rootMargin: "1500px 0px",
+
+        }
+
+      );
+
+      observer.observe(section);
+
+    } else {
+
+      initializeViewer();
+
+    }
+
+  }
+
+  // ========================================
+  // CLEANUP
+  // ========================================
+
+  function cleanup() {
+
+    if (disposed) return;
+
+    disposed = true;
+
+    clearTimeout(timeoutId);
+
+    observer?.disconnect();
+
+    retryButton?.removeEventListener(
+      "click",
+      retryViewer
+    );
+
+    cleanupCamera?.();
+
+    viewerApi?.stop();
+
+    section?.classList.remove(
+      "viewer-ready",
+      "manual-camera-mode"
+    );
+
+    delete window.lectureCamera;
+
+  }
+
+  // ========================================
+  // ASTRO PAGE CLEANUP
+  // ========================================
+
+  document.addEventListener(
+    "astro:before-swap",
+    cleanup,
+    { once: true }
+  );
+
+  // ========================================
+  // DEVELOPMENT HMR CLEANUP
+  // ========================================
+
+  if (import.meta.hot) {
+
+    import.meta.hot.dispose(() => {
+
+      document.removeEventListener(
+        "astro:before-swap",
+        cleanup
+      );
+
+      cleanup();
+
+    });
+
+  }
+
+</script>
+
+<style>
+
+  /* ========================================
+     MAIN SECTION
+  ========================================= */
+
+  .learning-section {
+
+    position: relative;
+
+    min-height: 100svh;
+
+    padding: 120px 7vw 90px;
+
+    background: #f8e9d2;
+
+    color: #651e32;
+
+    overflow: hidden;
+
+    isolation: isolate;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+  }
+
+  .chapter-background {
+
+    position: absolute;
+
+    top: 50%;
+
+    right: -3vw;
+
+    transform: translateY(-50%);
+
+    font-family: var(--font-heading);
+
+    font-size: 45vw;
+
+    line-height: 1;
+
+    color: rgba(101, 30, 50, 0.035);
+
+    pointer-events: none;
+
+    z-index: -1;
+
+  }
+
+  /* ========================================
+     CHAPTER HEADER
+  ========================================= */
+
+  .learning-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 35px;
+
+  }
+
+  .chapter-label {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    letter-spacing: 0.18em;
+
+  }
+
+  .chapter-label span {
+
+    width: 40px;
+
+    height: 1px;
+
+    background: #651e32;
+
+  }
+
+  .chapter-index {
+
+    font-size: 11px;
+
+    letter-spacing: 0.2em;
+
+  }
+
+  /* ========================================
+     MAIN GRID
+  ========================================= */
+
+  .learning-layout {
+
+    display: grid;
+
+    grid-template-columns:
+      minmax(0, 0.85fr)
+      minmax(0, 1.15fr);
+
+    align-items: center;
+
+    gap: 5vw;
+
+  }
+
+  .learning-text {
+
+    display: grid;
+
+    gap: 50px;
+
+    min-width: 0;
+
+  }
+
+  .lecture-content,
+  .learning-content {
+
+    position: relative;
+
+    min-width: 0;
+
+  }
+
+  .eyebrow {
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+    letter-spacing: 0.2em;
+
+    color: #956e59;
+
+  }
+
+  h2 {
+
+    font-family: var(--font-heading);
+
+    font-size: clamp(42px, 5.5vw, 88px);
+
+    font-weight: 400;
+
+    line-height: 1.05;
+
+    letter-spacing: -0.04em;
+
+    margin: 25px 0;
+
+  }
+
+  h2 em {
+
+    color: #a47861;
+
+    font-weight: 400;
+
+  }
+
+  p {
+
+    max-width: 420px;
+
+    font-size: 17px;
+
+    line-height: 1.8;
+
+    color: rgba(101, 30, 50, 0.75);
+
+  }
+
+  /* ========================================
+     ACADEMIC DETAIL
+  ========================================= */
+
+  .chapter-detail {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+
+    margin-top: 30px;
+
+    padding-top: 20px;
+
+    border-top:
+      1px solid rgba(101, 30, 50, 0.15);
+
+  }
+
+  .chapter-detail > span {
+
+    font-family: var(--font-heading);
+
+    font-size: 35px;
+
+    color: #a47861;
+
+  }
+
+  .chapter-detail strong {
+
+    display: block;
+
+    font-size: 16px;
+
+    font-weight: 600;
+
+  }
+
+  .chapter-detail small {
+
+    display: block;
+
+    margin-top: 5px;
+
+    font-size: 12px;
+
+    opacity: 0.7;
+
+  }
+
+  /* ========================================
+     3D VIEWER
+  ========================================= */
+
+  .lecture-visual {
+
+    min-width: 0;
+
+  }
+
+  .lecture-frame {
+
+    position: relative;
+
+    width: 100%;
+
+    height: min(58svh, 650px);
+
+    min-height: 350px;
+
+    background: #291019;
+
+    border-radius: 180px 180px 18px 18px;
+
+    overflow: hidden;
+
+    border:
+      1px solid rgba(101, 30, 50, 0.2);
+
+    isolation: isolate;
+
+  }
+
+  #lecture-viewer {
+
+    display: block;
+
+    width: 100%;
+
+    height: 100%;
+
+    border: 0;
+
+    background: transparent;
+
+  }
+
+  /* ========================================
+     SCROLL SHIELD
+  ========================================= */
+
+  .viewer-scroll-shield {
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 2;
+
+    display: none;
+
+    background: transparent;
+
+  }
+
+  .is-cinematic .viewer-scroll-shield {
+
+    display: block;
+
+  }
+
+  .is-cinematic #lecture-viewer {
+
+    pointer-events: none;
+
+  }
+
+  /* Manual camera debugging */
+
+  .manual-camera-mode .viewer-scroll-shield {
+
+    display: none;
+
+  }
+
+  .manual-camera-mode #lecture-viewer {
+
+    pointer-events: auto;
+
+  }
+
+  /* ========================================
+     CINEMATIC OVERLAY
+  ========================================= */
+
+  .cinematic-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 1;
+
+    opacity: 0;
+
+    background:
+      linear-gradient(
+        180deg,
+        rgba(41, 16, 25, 0.08) 0%,
+        transparent 25%,
+        transparent 75%,
+        rgba(41, 16, 25, 0.15) 100%
+      );
+
+  }
+
+  .viewer-ready .cinematic-overlay {
+
+    opacity: 1;
+
+  }
+
+  /* ========================================
+     CAMERA INDICATOR
+  ========================================= */
+
+  .camera-indicator {
+
+    position: absolute;
+
+    bottom: 22px;
+
+    right: 20px;
+
+    display: none;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 10px 16px;
+
+    border-radius: 30px;
+
+    background: rgba(41, 16, 25, 0.75);
+
+    color: #f8e9d2;
+
+    font-size: 9px;
+
+    font-weight: 600;
+
+    letter-spacing: 0.12em;
+
+    z-index: 3;
+
+    pointer-events: none;
+
+  }
+
+  .viewer-ready.is-cinematic .camera-indicator {
+
+    display: flex;
+
+  }
+
+  .manual-camera-mode .camera-indicator {
+
+    display: none !important;
+
+  }
+
+  .camera-dot {
+
+    width: 6px;
+
+    height: 6px;
+
+    border-radius: 50%;
+
+    background: #f8e9d2;
+
+    animation: cameraPulse 2s ease-in-out infinite;
+
+  }
+
+  @keyframes cameraPulse {
+
+    0%, 100% {
+
+      opacity: 1;
+
+    }
+
+    50% {
+
+      opacity: 0.35;
+
+    }
+
+  }
+
+  /* ========================================
+     LOADING AND ERROR STATES
+  ========================================= */
+
+  .viewer-loading,
+  .viewer-error {
+
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 20px;
+
+    padding: 25px;
+
+    background: #291019;
+
+    color: #f8e9d2;
+
+    z-index: 4;
+
+    text-align: center;
+
+  }
+
+  .viewer-loading[hidden],
+  .viewer-error[hidden] {
+
+    display: none;
+
+  }
+
+  .viewer-loading span {
+
+    font-size: 10px;
+
+    letter-spacing: 0.2em;
+
+  }
+
+  .viewer-loading small,
+  .viewer-error small {
+
+    font-size: 12px;
+
+    line-height: 1.6;
+
+    opacity: 0.65;
+
+  }
+
+  .loading-ring {
+
+    width: 45px;
+
+    height: 45px;
+
+    border:
+      1px solid rgba(248, 233, 210, 0.2);
+
+    border-top-color: #c49a80;
+
+    border-radius: 50%;
+
+    animation: spin 1s linear infinite;
+
+  }
+
+  @keyframes spin {
+
+    to {
+
+      transform: rotate(360deg);
+
+    }
+
+  }
+
+  /* ========================================
+     ERROR PANEL
+  ========================================= */
+
+  .error-icon {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 50px;
+
+    height: 50px;
+
+    border: 1px solid #c49a80;
+
+    border-radius: 50%;
+
+    color: #c49a80;
+
+    font-size: 24px;
+
+  }
+
+  .viewer-error p {
+
+    color: #f8e9d2;
+
+    font-size: 16px;
+
+  }
+
+  #retry-viewer {
+
+    padding: 12px 28px;
+
+    background: #f8e9d2;
+
+    color: #651e32;
+
+    border: none;
+
+    border-radius: 30px;
+
+    font-family: var(--font-body);
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+      background 0.3s ease,
+      transform 0.3s ease;
+
+  }
+
+  #retry-viewer:hover {
+
+    background: #c49a80;
+
+    transform: translateY(-2px);
+
+  }
+
+  #retry-viewer:active {
+
+    transform: scale(0.96);
+
+  }
+
+  #retry-viewer:focus-visible {
+
+    outline: 2px solid #c49a80;
+
+    outline-offset: 4px;
+
+  }
+
+  /* ========================================
+     VIEWER CAPTION
+  ========================================= */
+
+  .viewer-caption {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 12px;
+
+    margin-top: 18px;
+
+    font-size: 9px;
+
+    letter-spacing: 0.08em;
+
+  }
+
+  .viewer-caption span {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+  }
+
+  .viewer-caption i {
+
+    width: 6px;
+
+    height: 6px;
+
+    border-radius: 50%;
+
+    background: #956e59;
+
+  }
+
+  .viewer-caption a {
+
+    color: #651e32;
+
+    text-decoration: underline;
+
+  }
+
+  /* ========================================
+     CHAPTER FOOTER
+  ========================================= */
+
+  .learning-footer {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    margin-top: 40px;
+
+    font-size: 10px;
+
+    letter-spacing: 0.12em;
+
+  }
+
+  .lecture-progress {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+  }
+
+  .lecture-progress-track {
+
+    width: 90px;
+
+    height: 2px;
+
+    background:
+      rgba(101, 30, 50, 0.15);
+
+  }
+
+  .lecture-progress-fill {
+
+    width: 100%;
+
+    height: 100%;
+
+    background: #651e32;
+
+    transform: scaleX(0);
+
+    transform-origin: left center;
+
+  }
+
+  /* ========================================
+     PINNED DESKTOP LAYOUT
+  ========================================= */
+
+  .learning-section.is-cinematic {
+
+    height: 100svh;
+
+    padding-top: 110px;
+
+    padding-bottom: 40px;
+
+  }
+
+  .is-cinematic .lecture-content,
+  .is-cinematic .learning-content {
+
+    grid-column: 1;
+
+    grid-row: 1;
+
+  }
+
+  .is-cinematic h2 {
+
+    font-size: clamp(
+      40px,
+      min(5.5vw, 9vh),
+      88px
+    );
+
+  }
+
+  .is-cinematic .lecture-frame {
+
+    height: min(54svh, 600px);
+
+    min-height: 0;
+
+  }
+
+  /* ========================================
+     SHORT DESKTOP SCREENS
+  ========================================= */
+
+  @media (min-width: 901px) and (max-height: 800px) {
+
+    .is-cinematic .learning-header {
+
+      margin-bottom: 18px;
+
+    }
+
+    .is-cinematic h2 {
+
+      margin: 15px 0;
+
+      font-size: clamp(36px, 7.5vh, 65px);
+
+    }
+
+    .is-cinematic p {
+
+      font-size: 15px;
+
+      line-height: 1.6;
+
+    }
+
+    .is-cinematic .chapter-detail {
+
+      margin-top: 18px;
+
+      padding-top: 12px;
+
+    }
+
+    .is-cinematic .learning-footer {
+
+      margin-top: 22px;
+
+    }
+
+  }
+
+  /* ========================================
+     TABLET RESPONSIVE
+  ========================================= */
+
+  @media (max-width: 900px) {
+
+    .learning-section {
+
+      padding: 100px 6vw 60px;
+
+    }
+
+    .learning-layout {
+
+      grid-template-columns: 1fr;
+
+      gap: 40px;
+
+    }
+
+    .learning-text {
+
+      gap: 40px;
+
+    }
+
+    h2 {
+
+      font-size: clamp(
+        40px,
+        9vw,
+        70px
+      );
+
+    }
+
+    .lecture-frame {
+
+      height: 450px;
+
+      border-radius:
+        100px 100px 15px 15px;
+
+    }
+
+    .learning-footer {
+
+      flex-wrap: wrap;
+
+    }
+
+    .lecture-progress-track {
+
+      display: none;
+
+    }
+
+  }
+
+  /* ========================================
+     MOBILE RESPONSIVE
+  ========================================= */
+
+  @media (max-width: 480px) {
+
+    .lecture-frame {
+
+      height: 350px;
+
+      min-height: 0;
+
+      border-radius:
+        70px 70px 12px 12px;
+
+    }
+
+    .chapter-label {
+
+      font-size: 9px;
+
+    }
+
+    .chapter-label span {
+
+      width: 25px;
+
+    }
+
+    p {
+
+      font-size: 15px;
+
+    }
+
+    .learning-footer {
+
+      font-size: 8px;
+
+    }
+
+    .viewer-caption {
+
+      font-size: 8px;
+
+    }
+
+  }
+
+  /* ========================================
+     REDUCED MOTION
+  ========================================= */
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .loading-ring,
+    .camera-dot {
+
+      animation: none;
+
+    }
+
+    .lecture-progress-track {
+
+      display: none;
+
+    }
+
+    #retry-viewer {
+
+      transition: none;
+
+    }
+
+    #retry-viewer:hover,
+    #retry-viewer:active {
+
+      transform: none;
+
+    }
+
+  }
+
+</style>

@@ -1,0 +1,961 @@
+---
+import BookScene from "../three/book/BookScene.jsx";
+---
+
+<section id="home" class="beginning">
+
+  <!-- ======================================
+       BACKGROUND CHAPTER NUMBER
+  ======================================= -->
+
+  <div class="hero-background" aria-hidden="true">
+
+    <span>01</span>
+
+  </div>
+
+  <!-- ======================================
+       FIRST STORY CONTENT
+  ======================================= -->
+
+  <div class="hero-content">
+
+    <div class="chapter-label">
+
+      <span class="chapter-line"></span>
+
+      CHAPTER 01 — THE BEGINNING
+
+    </div>
+
+    <h1>
+
+      Every great
+
+      <br />
+
+      doctor begins
+
+      <br />
+
+      with <em>a dream.</em>
+
+    </h1>
+
+    <p>
+
+      From your first day on campus to your
+      first day as a doctor. Discover a journey
+      shaped by knowledge, compassion and purpose.
+
+    </p>
+
+    <a href="#journey" class="journey-button">
+
+      Begin your journey
+
+      <span>↘</span>
+
+    </a>
+
+  </div>
+
+  <!-- ======================================
+       SECOND STORY CONTENT
+  ======================================= -->
+
+  <div class="story-content">
+
+    <div class="chapter-label">
+
+      <span class="chapter-line"></span>
+
+      THE PURPOSE — 01
+
+    </div>
+
+    <h2>
+
+      A calling
+
+      <br />
+
+      beyond the
+
+      <br />
+
+      <em>classroom.</em>
+
+    </h2>
+
+    <p>
+
+      Medicine is more than a profession.
+      It is a commitment to learning,
+      healing and making a meaningful
+      difference in human lives.
+
+    </p>
+
+    <a href="#journey" class="journey-button">
+
+      Discover your future
+
+      <span>↘</span>
+
+    </a>
+
+  </div>
+
+  <!-- ======================================
+       ACTUAL 3D ACADEMICS BOOK
+  ======================================= -->
+
+  <div class="hero-visual">
+
+    <div class="visual-circle"></div>
+
+    <div class="visual-ring"></div>
+
+    <div class="visual-inner-ring"></div>
+
+    <div class="visual-cross visual-cross-top">
+
+      +
+
+    </div>
+
+    <div class="visual-cross visual-cross-bottom">
+
+      +
+
+    </div>
+
+    <div class="book-canvas">
+
+      <BookScene client:only="react" />
+
+    </div>
+
+    <div class="visual-caption">
+
+      <span class="caption-dot"></span>
+
+      EVERY PAGE. A NEW DISCOVERY.
+
+    </div>
+
+  </div>
+
+  <!-- ======================================
+       HERO FOOTER
+  ======================================= -->
+
+  <div class="hero-footer">
+
+    <span>
+
+      S.R. MEDICAL COLLEGE & HOSPITAL
+
+    </span>
+
+    <div class="scroll-indicator">
+
+      <span>SCROLL TO EXPLORE</span>
+
+      <div class="scroll-track">
+
+        <div class="progress-fill"></div>
+
+      </div>
+
+      <span>↓</span>
+
+    </div>
+
+  </div>
+
+</section>
+
+<style>
+
+  /* ==========================================
+     MAIN HERO SECTION
+  ========================================== */
+
+  .beginning {
+
+    position: relative;
+
+    min-height: 100svh;
+
+    display: grid;
+
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, 1fr);
+
+    align-items: center;
+
+    padding: 130px 7vw 90px;
+
+    box-sizing: border-box;
+
+    background: #291019;
+
+    color: #f8e9d2;
+
+    overflow: hidden;
+
+    isolation: isolate;
+
+  }
+
+  /* ==========================================
+     BACKGROUND NUMBER
+  ========================================== */
+
+  .hero-background {
+
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    justify-content: flex-end;
+
+    align-items: center;
+
+    pointer-events: none;
+
+    z-index: -1;
+
+  }
+
+  .hero-background span {
+
+    font-family: var(--font-heading);
+
+    font-size: 45vw;
+
+    line-height: 1;
+
+    color: rgba(248, 233, 210, 0.035);
+
+  }
+
+  /* ==========================================
+     STORY CONTENT
+  ========================================== */
+
+  .hero-content,
+  .story-content {
+
+    position: relative;
+
+    grid-column: 1;
+
+    grid-row: 1;
+
+    min-width: 0;
+
+    z-index: 2;
+
+  }
+
+  .story-content {
+
+    opacity: 0;
+
+    visibility: hidden;
+
+  }
+
+  /* ==========================================
+     CHAPTER LABEL
+  ========================================== */
+
+  .chapter-label {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    color: #c49a80;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    letter-spacing: 0.18em;
+
+  }
+
+  .chapter-line {
+
+    width: 40px;
+
+    height: 1px;
+
+    flex-shrink: 0;
+
+    background: #c49a80;
+
+  }
+
+  /* ==========================================
+     TYPOGRAPHY
+  ========================================== */
+
+  .hero-content h1,
+  .story-content h2 {
+
+    font-family: var(--font-heading);
+
+    font-size: clamp(48px, 6.2vw, 105px);
+
+    font-weight: 400;
+
+    line-height: 1.05;
+
+    letter-spacing: -0.04em;
+
+    margin: 30px 0;
+
+  }
+
+  .hero-content h1 em,
+  .story-content h2 em {
+
+    color: #c49a80;
+
+    font-weight: 400;
+
+  }
+
+  .hero-content p,
+  .story-content p {
+
+    max-width: 440px;
+
+    font-family: var(--font-body);
+
+    font-size: 17px;
+
+    line-height: 1.8;
+
+    color: rgba(248, 233, 210, 0.75);
+
+  }
+
+  /* ==========================================
+     JOURNEY BUTTON
+  ========================================== */
+
+  .journey-button {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 35px;
+
+    margin-top: 35px;
+
+    padding: 17px 25px;
+
+    background: #f8e9d2;
+
+    color: #651e32;
+
+    border: 1px solid #f8e9d2;
+
+    border-radius: 100px;
+
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition:
+
+      background 0.35s ease,
+
+      color 0.35s ease,
+
+      transform 0.35s ease;
+
+  }
+
+  .journey-button span {
+
+    display: inline-block;
+
+    transition: transform 0.35s ease;
+
+  }
+
+  .journey-button:hover {
+
+    background: #c49a80;
+
+    border-color: #c49a80;
+
+    transform: translateY(-4px);
+
+  }
+
+  .journey-button:hover span {
+
+    transform: translate(3px, 3px);
+
+  }
+
+  /* ==========================================
+     3D VISUAL CONTAINER
+  ========================================== */
+
+  .hero-visual {
+
+    position: relative;
+
+    grid-column: 2;
+
+    grid-row: 1;
+
+    min-width: 0;
+
+    height: min(70vh, 750px);
+
+    min-height: 420px;
+
+    display: grid;
+
+    place-items: center;
+
+  }
+
+  /* ==========================================
+     MAIN CINEMATIC CIRCLE
+  ========================================== */
+
+  .visual-circle {
+
+    position: absolute;
+
+    width: min(36vw, 560px);
+
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+
+      circle at 40% 30%,
+
+      #a05265 0%,
+
+      #651e32 50%,
+
+      #35101d 100%
+
+    );
+
+    border: 1px solid rgba(
+      196, 154, 128, 0.3
+    );
+
+    transform-origin: center;
+
+    pointer-events: none;
+
+  }
+
+  /* ==========================================
+     OUTER DECORATIVE RING
+  ========================================== */
+
+  .visual-ring {
+
+    position: absolute;
+
+    width: min(39vw, 610px);
+
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(
+      196, 154, 128, 0.5
+    );
+
+    opacity: 0.3;
+
+    pointer-events: none;
+
+  }
+
+  .visual-inner-ring {
+
+    position: absolute;
+
+    width: min(32vw, 500px);
+
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+
+    border: 1px dashed rgba(
+      248, 233, 210, 0.12
+    );
+
+    pointer-events: none;
+
+  }
+
+  /* ==========================================
+     DECORATIVE MARKERS
+  ========================================== */
+
+  .visual-cross {
+
+    position: absolute;
+
+    color: #c49a80;
+
+    font-size: 22px;
+
+    font-weight: 300;
+
+    opacity: 0.6;
+
+    pointer-events: none;
+
+  }
+
+  .visual-cross-top {
+
+    top: 8%;
+
+    right: 10%;
+
+  }
+
+  .visual-cross-bottom {
+
+    bottom: 12%;
+
+    left: 10%;
+
+  }
+
+  /* ==========================================
+     THREE.JS CANVAS
+  ========================================== */
+
+  .book-canvas {
+
+    pointer-events: none;
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 1;
+
+  }
+
+  /* ==========================================
+     VISUAL CAPTION
+  ========================================== */
+
+  .visual-caption {
+
+    position: absolute;
+
+    bottom: 0;
+
+    z-index: 2;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    font-size: 10px;
+
+    letter-spacing: 0.2em;
+
+    color: #c49a80;
+
+    pointer-events: none;
+
+  }
+
+  .caption-dot {
+
+    width: 5px;
+
+    height: 5px;
+
+    background: #c49a80;
+
+    border-radius: 50%;
+
+  }
+
+  /* ==========================================
+     FOOTER
+  ========================================== */
+
+  .hero-footer {
+
+    position: absolute;
+
+    bottom: 30px;
+
+    left: 7vw;
+
+    right: 7vw;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    font-size: 10px;
+
+    letter-spacing: 0.12em;
+
+    color: #c49a80;
+
+  }
+
+  /* ==========================================
+     SCROLL PROGRESS
+  ========================================== */
+
+  .scroll-indicator {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+  }
+
+  .scroll-track {
+
+    position: relative;
+
+    width: 100px;
+
+    height: 2px;
+
+    background: rgba(
+      196, 154, 128, 0.2
+    );
+
+    overflow: hidden;
+
+  }
+
+  .progress-fill {
+
+    position: absolute;
+
+    inset: 0;
+
+    background: #c49a80;
+
+    transform: scaleX(0);
+
+    transform-origin: left center;
+
+  }
+
+  /* ==========================================
+     DESKTOP PINNED LAYOUT
+  ========================================== */
+
+  @media
+    (min-width: 901px)
+    and (min-height: 650px)
+    and (prefers-reduced-motion: no-preference) {
+
+    .beginning {
+
+      height: 100svh;
+
+    }
+
+    .hero-visual {
+
+      height: min(
+        70vh,
+        calc(100svh - 220px)
+      );
+
+      min-height: 0;
+
+    }
+
+    .hero-content h1,
+    .story-content h2 {
+
+      font-size: clamp(
+        42px,
+        min(6.2vw, 10.5vh),
+        105px
+      );
+
+    }
+
+  }
+
+  /* ==========================================
+     SHORT DESKTOP SCREEN
+  ========================================== */
+
+  @media (min-width: 901px) and (max-height: 649px) {
+
+    .story-content {
+
+      grid-column: 1 / -1;
+
+      grid-row: 2;
+
+      opacity: 1;
+
+      visibility: visible;
+
+      padding-block: 60px;
+
+    }
+
+    .scroll-track {
+
+      display: none;
+
+    }
+
+  }
+
+  /* ==========================================
+     TABLET AND MOBILE
+  ========================================== */
+
+  @media (max-width: 900px) {
+
+    .beginning {
+
+      height: auto;
+
+      grid-template-columns: 1fr;
+
+      padding: 120px 6vw 80px;
+
+      gap: 30px;
+
+    }
+
+    .hero-content {
+
+      grid-column: 1;
+
+      grid-row: 1;
+
+    }
+
+    .hero-visual {
+
+      grid-column: 1;
+
+      grid-row: 2;
+
+      height: 55vh;
+
+      min-height: 350px;
+
+    }
+
+    .story-content {
+
+      grid-column: 1;
+
+      grid-row: 3;
+
+      opacity: 1;
+
+      visibility: visible;
+
+      padding-block: 40px;
+
+    }
+
+    .visual-circle {
+
+      width: min(75vw, 450px);
+
+    }
+
+    .visual-ring {
+
+      width: min(81vw, 490px);
+
+    }
+
+    .visual-inner-ring {
+
+      width: min(67vw, 400px);
+
+    }
+
+    .hero-content h1,
+    .story-content h2 {
+
+      font-size: clamp(44px, 9vw, 75px);
+
+    }
+
+    .hero-footer {
+
+      font-size: 8px;
+
+    }
+
+    .scroll-track {
+
+      display: none;
+
+    }
+
+  }
+
+  /* ==========================================
+     SMALL MOBILE
+  ========================================== */
+
+  @media (max-width: 480px) {
+
+    .beginning {
+
+      padding: 110px 6vw 70px;
+
+    }
+
+    .chapter-label {
+
+      font-size: 9px;
+
+      gap: 10px;
+
+    }
+
+    .chapter-line {
+
+      width: 25px;
+
+    }
+
+    .hero-content h1,
+    .story-content h2 {
+
+      font-size: clamp(36px, 10vw, 48px);
+
+    }
+
+    .hero-content p,
+    .story-content p {
+
+      font-size: 15px;
+
+    }
+
+    .hero-visual {
+
+      height: 420px;
+
+      min-height: 0;
+
+    }
+
+    .visual-caption {
+
+      font-size: 8px;
+
+    }
+
+    .hero-footer {
+
+      flex-wrap: wrap;
+
+    }
+
+  }
+
+  /* ==========================================
+     REDUCED MOTION ACCESSIBILITY
+  ========================================== */
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .beginning {
+
+      height: auto;
+
+    }
+
+    .story-content {
+
+      grid-column: 1 / -1;
+
+      grid-row: 2;
+
+      opacity: 1;
+
+      visibility: visible;
+
+      padding-block: 40px;
+
+    }
+
+    .journey-button,
+    .journey-button span {
+
+      transition: none;
+
+    }
+
+    .scroll-track {
+
+      display: none;
+
+    }
+
+  }
+
+  @media
+    (max-width: 900px)
+    and (prefers-reduced-motion: reduce) {
+
+    .story-content {
+
+      grid-row: 3;
+
+    }
+
+  }
+
+</style>

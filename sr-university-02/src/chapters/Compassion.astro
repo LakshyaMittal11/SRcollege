@@ -1,0 +1,1301 @@
+---
+const facilities = [
+  {
+    number: "01",
+    category: "EMERGENCY & TRAUMA CARE",
+    title: "Every moment matters.",
+    description:
+      "Emergency medicine brings together quick decisions, clinical knowledge and coordinated care when patients need it most.",
+    image: "/images/hospital/hospital-emergency.png",
+    alt: "Hospital emergency care environment",
+    tag: "Respond with responsibility.",
+  },
+  {
+    number: "02",
+    category: "INPATIENT CARE",
+    title: "Healing with humanity.",
+    description:
+      "Patient care extends beyond treatment. It is about understanding individual needs, providing comfort and supporting recovery with dignity.",
+    image: "/images/hospital/hospital-ward.png",
+    alt: "Hospital inpatient ward",
+    tag: "Care with compassion.",
+  },
+  {
+    number: "03",
+    category: "OPERATION THEATRES",
+    title: "Precision with purpose.",
+    description:
+      "Surgical care combines medical expertise, discipline, teamwork and attention to detail in the pursuit of better patient outcomes.",
+    image: "/images/hospital/hospital-operation.png",
+    alt: "Hospital operation theatre",
+    tag: "Learn through precision.",
+  },
+  {
+    number: "04",
+    category: "CLINICAL SERVICES",
+    title: "Knowledge becomes care.",
+    description:
+      "Clinical experience connects medical education with real human needs, helping future doctors develop confidence, empathy and professional responsibility.",
+    image: "/images/hospital/hospital-clinical.png",
+    alt: "Clinical healthcare environment",
+    tag: "Serve with understanding.",
+  },
+];
+---
+
+<section
+  id="hospital"
+  class="compassion-section"
+>
+
+  <!-- Background -->
+
+  <div
+    class="chapter-background"
+    aria-hidden="true"
+  >
+    04
+  </div>
+
+  <!-- Chapter Header -->
+
+  <header class="compassion-header">
+
+    <div class="chapter-label">
+
+      <span></span>
+
+      CHAPTER 04 — THE COMPASSION
+
+    </div>
+
+    <span class="chapter-index">
+      04 / 05
+    </span>
+
+  </header>
+
+  <!-- Heading -->
+
+  <div class="compassion-title">
+
+    <span class="eyebrow">
+      MEDICINE WITH A HUMAN TOUCH
+    </span>
+
+    <h2 class="compassion-heading">
+
+      The art of healing.
+
+      <em>The heart of medicine.</em>
+
+    </h2>
+
+    <p class="compassion-intro">
+
+      Every lesson leads to a greater purpose.
+      Beyond science and skill lies the responsibility
+      of caring for another human life.
+
+    </p>
+
+  </div>
+
+  <!-- Animated Heartbeat -->
+
+  <div
+    class="heartbeat-container"
+    aria-hidden="true"
+  >
+
+    <svg
+      viewBox="0 0 1200 100"
+      preserveAspectRatio="xMidYMid meet"
+    >
+
+      <path
+        class="heartbeat-background"
+        d="M0 50 H400 L425 35 L450 65
+           L475 10 L500 90 L525 30
+           L550 50 H1200"
+      />
+
+      <path
+        class="heartbeat-path"
+        d="M0 50 H400 L425 35 L450 65
+           L475 10 L500 90 L525 30
+           L550 50 H1200"
+      />
+
+    </svg>
+
+  </div>
+
+  <!-- Hospital Hero -->
+
+  <div class="hospital-hero">
+
+    <img
+      src="/images/hospital/hospital-main.png"
+      alt="Hospital healthcare environment"
+      loading="lazy"
+      decoding="async"
+      width="1600"
+      height="900"
+    />
+
+    <div class="hero-overlay"></div>
+
+    <div class="hospital-caption">
+
+      <span>
+        S.R. MEDICAL COLLEGE & HOSPITAL
+      </span>
+
+      <h3>
+        Where healing begins.
+      </h3>
+
+    </div>
+
+    <!-- Floating Glassmorphism Panel -->
+
+    <div class="hospital-stats">
+
+      <div class="stat-item">
+
+        <strong data-count="500">
+          500
+        </strong>
+
+        <span>Hospital Beds*</span>
+
+      </div>
+
+      <div class="stat-item">
+
+        <strong>24/7</strong>
+
+        <span>Emergency Care*</span>
+
+      </div>
+
+      <div class="stat-item">
+
+        <strong>01</strong>
+
+        <span>Purpose: Healing</span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <p class="stats-note">
+    *Hospital capacity and service availability
+    are subject to official confirmation.
+  </p>
+
+  <!-- Hospital Facilities -->
+
+  <div class="facilities-heading">
+
+    <span class="eyebrow">
+      FROM LEARNING TO HEALING
+    </span>
+
+    <h2>
+
+      A journey of
+
+      <em>compassion.</em>
+
+    </h2>
+
+  </div>
+
+  <div class="facilities-list">
+
+    {facilities.map((item, index) => (
+
+      <article
+        class:list={[
+          "facility-row",
+          { reverse: index % 2 !== 0 },
+        ]}
+      >
+
+        <div class="facility-media">
+
+          <img
+            src={item.image}
+            alt={item.alt}
+            loading="lazy"
+            decoding="async"
+            width="1000"
+            height="750"
+          />
+
+          <div class="facility-overlay"></div>
+
+          <span class="facility-image-number">
+
+            {item.number}
+
+          </span>
+
+        </div>
+
+        <div class="facility-content">
+
+          <div class="facility-number">
+
+            <span></span>
+
+            {item.number} — {item.category}
+
+          </div>
+
+          <h3>{item.title}</h3>
+
+          <p>{item.description}</p>
+
+          <div class="facility-tag">
+
+            <span class="tag-dot"></span>
+
+            {item.tag}
+
+          </div>
+
+        </div>
+
+      </article>
+
+    ))}
+
+  </div>
+
+  <!-- Closing Quote -->
+
+  <div class="compassion-closing">
+
+    <span class="quote-mark" aria-hidden="true">
+      “
+    </span>
+
+    <p>
+
+      To understand medicine is to learn.
+
+      <em>To care for humanity is to heal.</em>
+
+    </p>
+
+    <span class="closing-label">
+
+      THE PURPOSE OF MEDICINE
+
+    </span>
+
+  </div>
+
+  <!-- Footer -->
+
+  <footer class="compassion-footer">
+
+    <span>
+      S.R. MEDICAL COLLEGE & HOSPITAL
+    </span>
+
+    <span>
+      THE FUTURE AWAITS ↓
+    </span>
+
+  </footer>
+
+</section>
+
+<script>
+
+  import {
+    initializeCompassion
+  } from "../animations/compassionAnimation.js";
+
+  const section =
+    document.querySelector("#hospital");
+
+  let cleanup = null;
+
+  let disposed = false;
+
+  async function initialize() {
+
+    await document.fonts.ready;
+
+    if (disposed || !section) return;
+
+    cleanup = initializeCompassion(section);
+
+  }
+
+  initialize();
+
+  function destroy() {
+
+    disposed = true;
+
+    cleanup?.();
+
+  }
+
+  document.addEventListener(
+    "astro:before-swap",
+    destroy,
+    { once: true }
+  );
+
+  if (import.meta.hot) {
+
+    import.meta.hot.dispose(() => {
+
+      document.removeEventListener(
+        "astro:before-swap",
+        destroy
+      );
+
+      destroy();
+
+    });
+
+  }
+
+</script>
+
+<style>
+
+  /* ========================================
+     MAIN SECTION
+  ======================================== */
+
+  .compassion-section {
+
+    position: relative;
+
+    isolation: isolate;
+
+    overflow: hidden;
+
+    padding: 120px 7vw 45px;
+
+    background: #f8e9d2;
+
+    color: #651e32;
+
+  }
+
+  .chapter-background {
+
+    position: absolute;
+
+    top: 0;
+
+    right: -4vw;
+
+    font-family: var(--font-heading);
+
+    font-size: 42vw;
+
+    line-height: 1;
+
+    color: rgba(101, 30, 50, 0.035);
+
+    pointer-events: none;
+
+    z-index: -1;
+
+  }
+
+  /* ========================================
+     HEADER
+  ======================================== */
+
+  .compassion-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+  }
+
+  .chapter-label {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    letter-spacing: 0.18em;
+
+  }
+
+  .chapter-label span {
+
+    width: 40px;
+
+    height: 1px;
+
+    background: #651e32;
+
+  }
+
+  .chapter-index {
+
+    font-size: 11px;
+
+    letter-spacing: 0.2em;
+
+  }
+
+  /* ========================================
+     MAIN HEADING
+  ======================================== */
+
+  .compassion-title {
+
+    max-width: 1100px;
+
+    margin: 100px auto 30px;
+
+    text-align: center;
+
+    perspective: 1000px;
+
+  }
+
+  .eyebrow {
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    letter-spacing: 0.2em;
+
+    color: #956e59;
+
+  }
+
+  .compassion-heading {
+
+    font-family: var(--font-heading);
+
+    font-size: clamp(48px, 7vw, 110px);
+
+    font-weight: 400;
+
+    line-height: 1.05;
+
+    letter-spacing: -0.045em;
+
+    margin: 25px 0;
+
+  }
+
+  .compassion-heading em {
+
+    display: block;
+
+    color: #a47861;
+
+    font-weight: 400;
+
+  }
+
+  .compassion-intro {
+
+    max-width: 650px;
+
+    margin: auto;
+
+    font-size: 17px;
+
+    line-height: 1.8;
+
+    color: rgba(101, 30, 50, 0.75);
+
+  }
+
+  /* ========================================
+     HEARTBEAT
+  ======================================== */
+
+  .heartbeat-container {
+
+    max-width: 1100px;
+
+    margin: 30px auto;
+
+  }
+
+  .heartbeat-container svg {
+
+    display: block;
+
+    width: 100%;
+
+    height: auto;
+
+    overflow: visible;
+
+  }
+
+  .heartbeat-path,
+  .heartbeat-background {
+
+    fill: none;
+
+    stroke-width: 1.5;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+
+  }
+
+  .heartbeat-background {
+
+    stroke: rgba(101, 30, 50, 0.1);
+
+  }
+
+  .heartbeat-path {
+
+    stroke: #956e59;
+
+  }
+
+  /* ========================================
+     HOSPITAL HERO
+  ======================================== */
+
+  .hospital-hero {
+
+    position: relative;
+
+    min-height: 600px;
+
+    height: min(75svh, 850px);
+
+    border-radius: 200px 200px 25px 25px;
+
+    overflow: hidden;
+
+    isolation: isolate;
+
+    background: #291019;
+
+  }
+
+  .hospital-hero > img {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+  }
+
+  .hero-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    background: linear-gradient(
+
+      180deg,
+
+      transparent 10%,
+
+      rgba(41, 16, 25, 0.12) 35%,
+
+      rgba(41, 16, 25, 0.85) 100%
+
+    );
+
+  }
+
+  .hospital-caption {
+
+    position: absolute;
+
+    left: 5%;
+
+    bottom: 180px;
+
+    right: 5%;
+
+    color: #f8e9d2;
+
+  }
+
+  .hospital-caption span {
+
+    font-size: 11px;
+
+    letter-spacing: 0.18em;
+
+  }
+
+  .hospital-caption h3 {
+
+    font-family: var(--font-heading);
+
+    font-size: clamp(35px, 5vw, 75px);
+
+    font-weight: 400;
+
+    line-height: 1.1;
+
+    margin-top: 15px;
+
+  }
+
+  /* ========================================
+     GLASSMORPHISM STATISTICS
+  ======================================== */
+
+  .hospital-stats {
+
+    position: absolute;
+
+    left: 4%;
+
+    right: 4%;
+
+    bottom: 25px;
+
+    display: grid;
+
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+
+    padding: 25px;
+
+    border-radius: 20px;
+
+    background: rgba(41, 16, 25, 0.45);
+
+    backdrop-filter: blur(16px);
+
+    -webkit-backdrop-filter: blur(16px);
+
+    border:
+      1px solid rgba(248, 233, 210, 0.25);
+
+    box-shadow:
+      0 15px 40px rgba(0, 0, 0, 0.2);
+
+    color: #f8e9d2;
+
+  }
+
+  .stat-item {
+
+    text-align: center;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+    padding: 5px 15px;
+
+  }
+
+  .stat-item + .stat-item {
+
+    border-left:
+      1px solid rgba(248, 233, 210, 0.2);
+
+  }
+
+  .stat-item strong {
+
+    font-family: var(--font-heading);
+
+    font-size: clamp(32px, 4vw, 65px);
+
+    font-weight: 400;
+
+    line-height: 1;
+
+    font-variant-numeric: tabular-nums;
+
+  }
+
+  .stat-item span {
+
+    font-size: 12px;
+
+    color: rgba(248, 233, 210, 0.8);
+
+  }
+
+  .stats-note {
+
+    margin-top: 12px;
+
+    font-size: 11px;
+
+    opacity: 0.7;
+
+    text-align: right;
+
+  }
+
+  /* ========================================
+     FACILITIES HEADING
+  ======================================== */
+
+  .facilities-heading {
+
+    margin: 130px 0 75px;
+
+    text-align: center;
+
+  }
+
+  .facilities-heading h2 {
+
+    font-family: var(--font-heading);
+
+    font-size: clamp(45px, 6vw, 90px);
+
+    font-weight: 400;
+
+    line-height: 1.1;
+
+    margin-top: 20px;
+
+  }
+
+  .facilities-heading em {
+
+    color: #a47861;
+
+    font-weight: 400;
+
+  }
+
+  /* ========================================
+     FACILITY ROWS
+  ======================================== */
+
+  .facilities-list {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 100px;
+
+    max-width: 1400px;
+
+    margin: auto;
+
+  }
+
+  .facility-row {
+
+    display: grid;
+
+    grid-template-columns:
+      minmax(0, 1.15fr)
+      minmax(0, 0.85fr);
+
+    align-items: center;
+
+    gap: 7vw;
+
+  }
+
+  .facility-row.reverse {
+
+    grid-template-columns:
+      minmax(0, 0.85fr)
+      minmax(0, 1.15fr);
+
+  }
+
+  .reverse .facility-media {
+
+    grid-column: 2;
+
+    grid-row: 1;
+
+  }
+
+  .reverse .facility-content {
+
+    grid-column: 1;
+
+    grid-row: 1;
+
+  }
+
+  /* ========================================
+     FACILITY IMAGE
+  ======================================== */
+
+  .facility-media {
+
+    position: relative;
+
+    aspect-ratio: 4 / 3;
+
+    border-radius: 24px;
+
+    overflow: hidden;
+
+    background: #d9c3ad;
+
+  }
+
+  .facility-media img {
+
+    display: block;
+
+    width: 100%;
+
+    height: 112%;
+
+    margin-top: -6%;
+
+    object-fit: cover;
+
+  }
+
+  .facility-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    background: linear-gradient(
+
+      transparent 50%,
+
+      rgba(41, 16, 25, 0.3)
+
+    );
+
+    pointer-events: none;
+
+  }
+
+  .facility-image-number {
+
+    position: absolute;
+
+    bottom: 15px;
+
+    right: 25px;
+
+    font-family: var(--font-heading);
+
+    font-size: 70px;
+
+    line-height: 1;
+
+    color: rgba(248, 233, 210, 0.85);
+
+  }
+
+  /* ========================================
+     FACILITY CONTENT
+  ======================================== */
+
+  .facility-number {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+    letter-spacing: 0.15em;
+
+    color: #956e59;
+
+  }
+
+  .facility-number span {
+
+    width: 25px;
+
+    height: 1px;
+
+    background: #956e59;
+
+    flex-shrink: 0;
+
+  }
+
+  .facility-content h3 {
+
+    font-family: var(--font-heading);
+
+    font-size: clamp(38px, 4.5vw, 70px);
+
+    font-weight: 400;
+
+    line-height: 1.08;
+
+    letter-spacing: -0.035em;
+
+    margin: 25px 0;
+
+  }
+
+  .facility-content p {
+
+    font-size: 16px;
+
+    line-height: 1.85;
+
+    color: rgba(101, 30, 50, 0.75);
+
+  }
+
+  .facility-tag {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: 25px;
+
+    padding: 12px 20px;
+
+    border-radius: 30px;
+
+    background: rgba(255, 255, 255, 0.3);
+
+    border:
+      1px solid rgba(101, 30, 50, 0.15);
+
+    backdrop-filter: blur(10px);
+
+    font-size: 12px;
+
+  }
+
+  .tag-dot {
+
+    width: 6px;
+
+    height: 6px;
+
+    border-radius: 50%;
+
+    background: #a47861;
+
+  }
+
+  /* ========================================
+     CLOSING QUOTE
+  ======================================== */
+
+  .compassion-closing {
+
+    position: relative;
+
+    text-align: center;
+
+    max-width: 1000px;
+
+    margin: 130px auto 90px;
+
+    padding: 60px 20px;
+
+    border-top:
+      1px solid rgba(101, 30, 50, 0.15);
+
+    border-bottom:
+      1px solid rgba(101, 30, 50, 0.15);
+
+  }
+
+  .quote-mark {
+
+    display: block;
+
+    font-family: var(--font-heading);
+
+    font-size: 100px;
+
+    line-height: 0.8;
+
+    color: #a47861;
+
+  }
+
+  .compassion-closing p {
+
+    font-family: var(--font-heading);
+
+    font-size: clamp(28px, 4vw, 55px);
+
+    line-height: 1.35;
+
+  }
+
+  .compassion-closing em {
+
+    display: block;
+
+    color: #a47861;
+
+  }
+
+  .closing-label {
+
+    display: block;
+
+    margin-top: 30px;
+
+    font-size: 10px;
+
+    letter-spacing: 0.2em;
+
+  }
+
+  /* ========================================
+     FOOTER
+  ======================================== */
+
+  .compassion-footer {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    font-size: 10px;
+
+    letter-spacing: 0.12em;
+
+  }
+
+  /* ========================================
+     TABLET
+  ======================================== */
+
+  @media (max-width: 900px) {
+
+    .compassion-section {
+
+      padding: 100px 6vw 40px;
+
+    }
+
+    .compassion-title {
+
+      margin-top: 65px;
+
+    }
+
+    .hospital-hero {
+
+      min-height: 480px;
+
+      height: 65svh;
+
+      border-radius: 100px 100px 20px 20px;
+
+    }
+
+    .facilities-list {
+
+      gap: 70px;
+
+    }
+
+    .facility-row,
+    .facility-row.reverse {
+
+      gap: 35px;
+
+    }
+
+    .facilities-heading {
+
+      margin: 90px 0 50px;
+
+    }
+
+  }
+
+  /* ========================================
+     MOBILE
+  ======================================== */
+
+  @media (max-width: 650px) {
+
+    .chapter-label {
+
+      font-size: 9px;
+
+      gap: 8px;
+
+    }
+
+    .chapter-label span {
+
+      width: 20px;
+
+    }
+
+    .compassion-heading {
+
+      font-size: clamp(42px, 10vw, 65px);
+
+    }
+
+    .compassion-intro {
+
+      font-size: 15px;
+
+    }
+
+    .hospital-hero {
+
+      height: 520px;
+
+      min-height: 0;
+
+      border-radius: 65px 65px 18px 18px;
+
+    }
+
+    .hospital-caption {
+
+      bottom: 155px;
+
+      left: 6%;
+
+    }
+
+    .hospital-caption span {
+
+      font-size: 9px;
+
+    }
+
+    .hospital-stats {
+
+      padding: 18px 5px;
+
+      bottom: 15px;
+
+      backdrop-filter: blur(8px);
+
+    }
+
+    .stat-item {
+
+      padding: 5px;
+
+    }
+
+    .stat-item strong {
+
+      font-size: 30px;
+
+    }
+
+    .stat-item span {
+
+      font-size: 9px;
+
+    }
+
+    .facility-row,
+    .facility-row.reverse {
+
+      grid-template-columns: 1fr;
+
+      gap: 25px;
+
+    }
+
+    .reverse .facility-media,
+    .reverse .facility-content {
+
+      grid-column: auto;
+
+      grid-row: auto;
+
+    }
+
+    .facility-content h3 {
+
+      margin: 18px 0;
+
+    }
+
+    .facility-content p {
+
+      font-size: 15px;
+
+    }
+
+    .facility-image-number {
+
+      font-size: 50px;
+
+    }
+
+    .compassion-closing {
+
+      margin: 75px auto 45px;
+
+      padding: 40px 10px;
+
+    }
+
+    .compassion-footer {
+
+      flex-direction: column;
+
+      font-size: 9px;
+
+    }
+
+  }
+
+</style>

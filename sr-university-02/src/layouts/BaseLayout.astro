@@ -1,0 +1,265 @@
+---
+import "../styles/global.css";
+
+import Navbar from "../components/layout/Navbar.astro";
+import Preloader from "../components/common/Preloader.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "S.R. Medical College & Hospital",
+  description = "A journey of knowledge, compassion and medical excellence.",
+} = Astro.props;
+---
+
+<!doctype html>
+
+<html lang="en">
+
+  <head>
+
+    <meta charset="UTF-8" />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+
+    <meta
+      name="description"
+      content={description}
+    />
+
+    <meta
+      name="theme-color"
+      content="#651e32"
+    />
+
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/favicon.svg"
+    />
+
+    <title>{title}</title>
+
+  </head>
+
+  <body>
+
+    <!-- ======================================
+         CINEMATIC PRELOADER
+    ======================================= -->
+
+    <Preloader />
+
+    <!-- ======================================
+         GLOBAL NAVBAR
+    ======================================= -->
+
+    <Navbar />
+
+    <!-- ======================================
+         PAGE CONTENT
+    ======================================= -->
+
+    <slot />
+
+    <!-- ======================================
+         GLOBAL ANIMATION SYSTEM
+    ======================================= -->
+
+    <script>
+
+      import {
+        initSmoothScroll
+      } from "../animations/smoothScroll.js";
+
+      import {
+        initializeAnimationLifecycle
+      } from "../animations/animationLifecycle.js";
+
+      import {
+        debugScrollTriggers
+      } from "../animations/animationDebug.js";
+
+      // ======================================
+      // GLOBAL STATE
+      // ======================================
+
+      let disposed = false;
+
+      let scrollingStarted = false;
+
+      let cleanupSmoothScroll: () => void =
+        () => {};
+
+      // ======================================
+      // INITIALIZE ANIMATION LIFECYCLE
+      // ======================================
+
+      const destroyAnimationLifecycle =
+        initializeAnimationLifecycle();
+
+      // ======================================
+      // INITIALIZE SMOOTH SCROLLING
+      // ======================================
+
+      function startScrolling() {
+
+        if (disposed || scrollingStarted) {
+
+          return;
+
+        }
+
+        scrollingStarted = true;
+
+        cleanupSmoothScroll =
+          initSmoothScroll();
+
+      }
+
+      // ======================================
+      // PRELOADER DETECTION
+      // ======================================
+
+      const preloader =
+        document.querySelector<HTMLElement>(
+          "#preloader"
+        );
+
+      // ======================================
+      // START AFTER PRELOADER COMPLETES
+      // ======================================
+
+      if (!preloader || preloader.hidden) {
+
+        startScrolling();
+
+      } else {
+
+        window.addEventListener(
+
+          "preloader:complete",
+
+          startScrolling,
+
+          { once: true }
+
+        );
+
+      }
+
+      // ======================================
+      // DEVELOPMENT DEBUGGING
+      // ======================================
+
+      if (import.meta.env.DEV) {
+
+        Object.assign(window, {
+
+          debugScrollTriggers,
+
+        });
+
+        console.log(
+          "ANIMATION DEBUGGING ENABLED"
+        );
+
+      }
+
+      // ======================================
+      // GLOBAL CLEANUP
+      // ======================================
+
+      function destroy() {
+
+        if (disposed) return;
+
+        disposed = true;
+
+        // Remove preloader listener
+
+        window.removeEventListener(
+
+          "preloader:complete",
+
+          startScrolling
+
+        );
+
+        // Remove page transition listener
+
+        document.removeEventListener(
+
+          "astro:before-swap",
+
+          destroy
+
+        );
+
+        // Destroy Lenis smooth scrolling
+
+        cleanupSmoothScroll();
+
+        cleanupSmoothScroll = () => {};
+
+        scrollingStarted = false;
+
+        // Destroy ScrollTrigger manager
+
+        destroyAnimationLifecycle();
+
+        // Remove development debugging
+
+        if (import.meta.env.DEV) {
+
+          Reflect.deleteProperty(
+
+            window,
+
+            "debugScrollTriggers"
+
+          );
+
+        }
+
+      }
+
+      // ======================================
+      // ASTRO PAGE TRANSITION CLEANUP
+      // ======================================
+
+      document.addEventListener(
+
+        "astro:before-swap",
+
+        destroy,
+
+        { once: true }
+
+      );
+
+      // ======================================
+      // HOT MODULE REPLACEMENT CLEANUP
+      // ======================================
+
+      if (import.meta.hot) {
+
+        import.meta.hot.dispose(() => {
+
+          destroy();
+
+        });
+
+      }
+
+    </script>
+
+  </body>
+
+</html>

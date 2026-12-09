@@ -1,0 +1,1100 @@
+---
+const year = new Date().getFullYear();
+
+const footerLinks = [
+  {
+    title: "Explore",
+    links: [
+      { label: "Home", href: "#home" },
+      { label: "About College", href: "#about" },
+      { label: "Vision & Mission", href: "#vision-mission" },
+      { label: "Our Story", href: "#journey" },
+      { label: "Courses", href: "#courses" },
+      { label: "Departments", href: "#departments" },
+      { label: "Academics", href: "#academics" },
+      { label: "Hospital", href: "#hospital" },
+    ],
+  },
+  {
+    title: "Admissions",
+    links: [
+      { label: "MBBS Programme", href: "#courses" },
+      { label: "Admission Journey", href: "#admissions" },
+      { label: "Admission Enquiry", href: "#contact" },
+      { label: "Campus Visit", href: "#contact" },
+    ],
+  },
+  {
+    title: "Connect",
+    links: [
+      { label: "Contact Us", href: "#contact" },
+      { label: "Call Us", href: "tel:+919412280842" },
+      {
+        label: "Email Us",
+        href: "mailto:info@srmedicalcollege.in",
+      },
+    ],
+  },
+];
+---
+
+<footer id="site-footer" class="site-footer">
+
+  <!-- Background Decoration -->
+
+  <div
+    class="footer-orb"
+    aria-hidden="true"
+  ></div>
+
+  <!-- ======================================
+       FOOTER TOP
+  ======================================= -->
+
+  <div class="footer-top">
+
+    <div>
+
+      <span class="footer-eyebrow">
+        THE JOURNEY NEVER ENDS
+      </span>
+
+      <h2 class="footer-heading">
+
+        Keep learning.
+
+        <em>Keep caring.</em>
+
+      </h2>
+
+    </div>
+
+    <a
+      href="#home"
+      class="back-to-top"
+      aria-label="Back to top"
+    >
+
+      <span class="back-arrow" aria-hidden="true">
+
+        ↑
+
+      </span>
+
+      <span class="back-label">
+
+        BACK TO TOP
+
+      </span>
+
+    </a>
+
+  </div>
+
+  <!-- ======================================
+       FOOTER NAVIGATION
+  ======================================= -->
+
+  <div class="footer-main">
+
+    <!-- About College -->
+
+    <div class="footer-about">
+
+      <span class="footer-logo">
+
+        SR
+
+      </span>
+
+      <h3>
+
+        S.R. Medical College & Hospital
+
+      </h3>
+
+      <p>
+
+        A journey shaped by knowledge,
+        guided by compassion and inspired
+        by the purpose of healing.
+
+      </p>
+
+      <span class="footer-location">
+
+        Morena, Madhya Pradesh, India
+
+      </span>
+
+    </div>
+
+    <!-- Dynamic Footer Links -->
+
+    {footerLinks.map((group) => (
+
+      <nav
+        class="footer-links"
+        aria-label={group.title}
+      >
+
+        <h3>{group.title}</h3>
+
+        {group.links.map((link) => (
+
+          <a href={link.href}>
+
+            <span>{link.label}</span>
+
+            <span
+              class="link-arrow"
+              aria-hidden="true"
+            >
+
+              ↗
+
+            </span>
+
+          </a>
+
+        ))}
+
+      </nav>
+
+    ))}
+
+  </div>
+
+  <!-- ======================================
+       LARGE TYPOGRAPHY
+  ======================================= -->
+
+  <div class="footer-brand">
+
+    <div class="brand-mask">
+
+      <div class="brand-text">
+
+        S.R. MEDICAL
+
+      </div>
+
+    </div>
+
+    <span class="brand-subtitle">
+
+      COLLEGE & HOSPITAL
+
+    </span>
+
+  </div>
+
+  <!-- ======================================
+       FOOTER BOTTOM
+  ======================================= -->
+
+  <div class="footer-bottom">
+
+    <span>
+
+      © {year} S.R. Medical College & Hospital.
+
+    </span>
+
+    <span class="footer-purpose">
+
+      KNOWLEDGE · COMPASSION · PURPOSE
+
+    </span>
+
+    <span>
+
+      All Rights Reserved.
+
+    </span>
+
+  </div>
+
+</footer>
+
+<script>
+
+  import gsap from "gsap";
+
+  import {
+    ScrollTrigger
+  } from "gsap/ScrollTrigger";
+
+  import {
+    SplitText
+  } from "gsap/SplitText";
+
+  gsap.registerPlugin(
+    ScrollTrigger,
+    SplitText
+  );
+
+  const footer =
+    document.querySelector<HTMLElement>(
+      "#site-footer"
+    );
+
+  const mm = gsap.matchMedia();
+
+  let disposed = false;
+
+  // ========================================
+  // INITIALIZE FOOTER ANIMATIONS
+  // ========================================
+
+  async function initialize() {
+
+    await document.fonts.ready;
+
+    if (!footer || disposed) return;
+
+    mm.add(
+
+      "(prefers-reduced-motion: no-preference)",
+
+      () => {
+
+        const heading =
+          footer.querySelector(".footer-heading");
+
+        const links =
+          footer.querySelectorAll(".footer-links");
+
+        const brand =
+          footer.querySelector(".brand-text");
+
+        const subtitle =
+          footer.querySelector(".brand-subtitle");
+
+        const footerMain =
+          footer.querySelector(".footer-main");
+
+        const footerBrand =
+          footer.querySelector(".footer-brand");
+
+        if (
+          !heading ||
+          !brand ||
+          !subtitle ||
+          !footerMain ||
+          !footerBrand
+        ) return;
+
+        // ==================================
+        // SPLIT TEXT HEADING ANIMATION
+        // ==================================
+
+        const split = SplitText.create(heading, {
+
+          type: "words",
+
+          aria: "auto",
+
+        });
+
+        gsap.from(split.words, {
+
+          opacity: 0,
+
+          y: 55,
+
+          stagger: 0.09,
+
+          duration: 1,
+
+          ease: "power4.out",
+
+          scrollTrigger: {
+
+            trigger: heading,
+
+            start: "top 88%",
+
+            once: true,
+
+          },
+
+        });
+
+        // ==================================
+        // FOOTER LINKS REVEAL
+        // ==================================
+
+        gsap.from(links, {
+
+          opacity: 0,
+
+          y: 35,
+
+          stagger: 0.15,
+
+          duration: 0.9,
+
+          ease: "power3.out",
+
+          scrollTrigger: {
+
+            trigger: footerMain,
+
+            start: "top 85%",
+
+            once: true,
+
+          },
+
+        });
+
+        // ==================================
+        // LARGE TYPOGRAPHY REVEAL
+        // ==================================
+
+        const brandTimeline = gsap.timeline({
+
+          scrollTrigger: {
+
+            trigger: footerBrand,
+
+            start: "top 90%",
+
+            once: true,
+
+          },
+
+        });
+
+        brandTimeline.from(brand, {
+
+          yPercent: 110,
+
+          rotate: 2,
+
+          duration: 1.4,
+
+          ease: "power4.out",
+
+        });
+
+        brandTimeline.from(subtitle, {
+
+          opacity: 0,
+
+          y: 20,
+
+          duration: 0.7,
+
+          ease: "power3.out",
+
+        }, "-=0.6");
+
+        // ==================================
+        // SPLIT TEXT CLEANUP
+        // ==================================
+
+        return () => {
+
+          split.revert();
+
+        };
+
+      }
+
+    );
+
+  }
+
+  initialize();
+
+  // ========================================
+  // BACK TO TOP
+  // ========================================
+
+  const backToTop =
+    footer?.querySelector<HTMLAnchorElement>(
+      ".back-to-top"
+    );
+
+  function scrollToTop(event: MouseEvent) {
+
+    event.preventDefault();
+
+    const reducedMotion = window.matchMedia(
+
+      "(prefers-reduced-motion: reduce)"
+
+    ).matches;
+
+    window.scrollTo({
+
+      top: 0,
+
+      behavior:
+        reducedMotion ? "instant" : "smooth",
+
+    });
+
+  }
+
+  backToTop?.addEventListener(
+
+    "click",
+
+    scrollToTop
+
+  );
+
+  // ========================================
+  // CLEANUP
+  // ========================================
+
+  function destroy() {
+
+    if (disposed) return;
+
+    disposed = true;
+
+    mm.revert();
+
+    backToTop?.removeEventListener(
+
+      "click",
+
+      scrollToTop
+
+    );
+
+  }
+
+  document.addEventListener(
+
+    "astro:before-swap",
+
+    destroy,
+
+    { once: true }
+
+  );
+
+  if (import.meta.hot) {
+
+    import.meta.hot.dispose(() => {
+
+      document.removeEventListener(
+
+        "astro:before-swap",
+
+        destroy
+
+      );
+
+      destroy();
+
+    });
+
+  }
+
+</script>
+
+<style>
+
+  /* ========================================
+     MAIN FOOTER
+  ======================================== */
+
+  .site-footer {
+
+    position: relative;
+
+    isolation: isolate;
+
+    overflow: hidden;
+
+    padding: 90px 7vw 30px;
+
+    background: #291019;
+
+    color: #f8e9d2;
+
+  }
+
+  .footer-orb {
+
+    position: absolute;
+
+    bottom: -50%;
+
+    left: 10%;
+
+    width: 80vw;
+
+    height: 80vw;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+
+      circle,
+
+      rgba(160, 65, 90, 0.3),
+
+      transparent 65%
+
+    );
+
+    z-index: -1;
+
+    pointer-events: none;
+
+  }
+
+  /* ========================================
+     FOOTER TOP
+  ======================================== */
+
+  .footer-top {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 30px;
+
+    padding-bottom: 60px;
+
+    border-bottom:
+      1px solid rgba(248, 233, 210, 0.15);
+
+  }
+
+  .footer-eyebrow {
+
+    font-size: 10px;
+
+    letter-spacing: 0.2em;
+
+    color: #c49a80;
+
+  }
+
+  .footer-heading {
+
+    font-family: var(--font-heading);
+
+    font-size: clamp(45px, 6.5vw, 95px);
+
+    font-weight: 400;
+
+    line-height: 1.05;
+
+    margin-top: 25px;
+
+  }
+
+  .footer-heading em {
+
+    display: block;
+
+    color: #c49a80;
+
+    font-weight: 400;
+
+  }
+
+  /* ========================================
+     BACK TO TOP BUTTON
+  ======================================== */
+
+  .back-to-top {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 12px;
+
+    text-decoration: none;
+
+    color: #f8e9d2;
+
+    flex-shrink: 0;
+
+  }
+
+  .back-arrow {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 90px;
+
+    height: 90px;
+
+    border-radius: 50%;
+
+    border:
+      1px solid rgba(248, 233, 210, 0.35);
+
+    background:
+      rgba(248, 233, 210, 0.04);
+
+    backdrop-filter: blur(10px);
+
+    -webkit-backdrop-filter: blur(10px);
+
+    font-size: 38px;
+
+    transition:
+
+      background 0.35s ease,
+
+      color 0.35s ease,
+
+      transform 0.35s ease;
+
+  }
+
+  .back-to-top:hover .back-arrow {
+
+    background: #f8e9d2;
+
+    color: #651e32;
+
+    transform: translateY(-5px);
+
+  }
+
+  .back-label {
+
+    font-size: 9px;
+
+    letter-spacing: 0.12em;
+
+  }
+
+  /* ========================================
+     FOOTER GRID
+  ======================================== */
+
+  .footer-main {
+
+    display: grid;
+
+    grid-template-columns:
+
+      minmax(0, 1.5fr)
+
+      repeat(3, minmax(0, 1fr));
+
+    gap: 40px;
+
+    padding: 65px 0;
+
+  }
+
+  .footer-about {
+
+    min-width: 0;
+
+  }
+
+  .footer-logo {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 65px;
+
+    height: 65px;
+
+    border-radius: 50%;
+
+    border:
+      1px solid rgba(248, 233, 210, 0.35);
+
+    font-family: var(--font-heading);
+
+    font-size: 30px;
+
+    color: #c49a80;
+
+    margin-bottom: 20px;
+
+  }
+
+  .footer-about h3 {
+
+    font-family: var(--font-heading);
+
+    font-size: 23px;
+
+    font-weight: 400;
+
+    margin-bottom: 15px;
+
+  }
+
+  .footer-about p {
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+    color: rgba(248, 233, 210, 0.65);
+
+  }
+
+  .footer-location {
+
+    display: block;
+
+    margin-top: 20px;
+
+    font-size: 12px;
+
+    color: #c49a80;
+
+  }
+
+  /* ========================================
+     FOOTER LINKS
+  ======================================== */
+
+  .footer-links {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 15px;
+
+    min-width: 0;
+
+  }
+
+  .footer-links h3 {
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    color: #c49a80;
+
+    margin-bottom: 10px;
+
+  }
+
+  .footer-links a {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+
+    color: rgba(248, 233, 210, 0.75);
+
+    text-decoration: none;
+
+    transition: color 0.3s ease;
+
+  }
+
+  .link-arrow {
+
+    opacity: 0;
+
+    flex-shrink: 0;
+
+    transform: translate(-5px, 5px);
+
+    transition:
+
+      opacity 0.3s ease,
+
+      transform 0.3s ease;
+
+  }
+
+  .footer-links a:hover,
+
+  .footer-links a:focus-visible {
+
+    color: #f8e9d2;
+
+  }
+
+  .footer-links a:hover .link-arrow,
+
+  .footer-links a:focus-visible .link-arrow {
+
+    opacity: 1;
+
+    transform: translate(0, 0);
+
+  }
+
+  /* ========================================
+     LARGE BRAND TYPOGRAPHY
+  ======================================== */
+
+  .footer-brand {
+
+    text-align: center;
+
+    padding: 35px 0 45px;
+
+    border-top:
+      1px solid rgba(248, 233, 210, 0.15);
+
+  }
+
+  .brand-mask {
+
+    overflow: hidden;
+
+    padding-bottom: 10px;
+
+  }
+
+  .brand-text {
+
+    font-family: var(--font-heading);
+
+    font-size: clamp(30px, 11.5vw, 200px);
+
+    font-weight: 400;
+
+    line-height: 1.1;
+
+    letter-spacing: -0.055em;
+
+    white-space: nowrap;
+
+  }
+
+  .brand-subtitle {
+
+    display: block;
+
+    margin-top: 15px;
+
+    font-size: clamp(10px, 1.5vw, 20px);
+
+    letter-spacing: 0.4em;
+
+    color: #c49a80;
+
+  }
+
+  /* ========================================
+     FOOTER BOTTOM
+  ======================================== */
+
+  .footer-bottom {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding-top: 25px;
+
+    border-top:
+      1px solid rgba(248, 233, 210, 0.15);
+
+    font-size: 11px;
+
+    color: rgba(248, 233, 210, 0.6);
+
+  }
+
+  .footer-purpose {
+
+    font-size: 9px;
+
+    letter-spacing: 0.12em;
+
+    color: #c49a80;
+
+  }
+
+  /* ========================================
+     KEYBOARD ACCESSIBILITY
+  ======================================== */
+
+  .back-to-top:focus-visible,
+
+  .footer-links a:focus-visible {
+
+    outline: 2px solid #c49a80;
+
+    outline-offset: 5px;
+
+    border-radius: 4px;
+
+  }
+
+  /* ========================================
+     TABLET
+  ======================================== */
+
+  @media (max-width: 900px) {
+
+    .site-footer {
+
+      padding: 70px 6vw 25px;
+
+    }
+
+    .footer-main {
+
+      grid-template-columns:
+
+        repeat(2, minmax(0, 1fr));
+
+      gap: 40px;
+
+    }
+
+    .footer-bottom {
+
+      flex-wrap: wrap;
+
+    }
+
+  }
+
+  /* ========================================
+     MOBILE
+  ======================================== */
+
+  @media (max-width: 650px) {
+
+    .footer-top {
+
+      gap: 15px;
+
+      padding-bottom: 40px;
+
+    }
+
+    .footer-heading {
+
+      font-size: clamp(32px, 8vw, 55px);
+
+    }
+
+    .back-arrow {
+
+      width: 55px;
+
+      height: 55px;
+
+      font-size: 26px;
+
+    }
+
+    .back-label {
+
+      font-size: 7px;
+
+    }
+
+    .footer-main {
+
+      gap: 35px 20px;
+
+      padding: 45px 0;
+
+    }
+
+    .footer-about {
+
+      grid-column: 1 / -1;
+
+    }
+
+    .footer-links {
+
+      gap: 13px;
+
+    }
+
+    .footer-links a {
+
+      font-size: 13px;
+
+    }
+
+    .footer-brand {
+
+      padding: 30px 0;
+
+    }
+
+    .brand-subtitle {
+
+      letter-spacing: 0.25em;
+
+    }
+
+    .footer-bottom {
+
+      flex-direction: column;
+
+      align-items: flex-start;
+
+      gap: 12px;
+
+    }
+
+  }
+
+  /* ========================================
+     REDUCED MOTION
+  ======================================== */
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .back-arrow,
+
+    .footer-links a,
+
+    .link-arrow {
+
+      transition: none;
+
+    }
+
+    .back-to-top:hover .back-arrow {
+
+      transform: none;
+
+    }
+
+  }
+
+</style>

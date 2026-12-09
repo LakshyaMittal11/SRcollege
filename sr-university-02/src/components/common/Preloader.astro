@@ -1,0 +1,501 @@
+<div
+  id="preloader"
+  class="preloader"
+  role="status"
+  aria-label="Preparing website"
+>
+
+  <div class="preloader-content">
+
+    <span class="preloader-brand">
+      S.R. MEDICAL COLLEGE & HOSPITAL
+    </span>
+
+    <!-- Medical Symbol Animation -->
+
+    <div class="medical-symbol">
+
+      <svg
+        viewBox="0 0 200 200"
+        fill="none"
+        aria-hidden="true"
+      >
+
+        <circle
+          class="outer-ring"
+          cx="100"
+          cy="100"
+          r="90"
+        />
+
+        <circle
+          class="inner-ring"
+          cx="100"
+          cy="100"
+          r="76"
+        />
+
+        <circle
+          class="progress-ring"
+          cx="100"
+          cy="100"
+          r="90"
+        />
+
+        <path
+          class="heartbeat"
+          d="M30 100
+             H65
+             L78 65
+             L95 135
+             L112 80
+             L125 100
+             H170"
+        />
+
+      </svg>
+
+    </div>
+
+    <!-- Heading -->
+
+    <div class="preloader-heading">
+
+      <h2>
+        A journey of <em>purpose.</em>
+      </h2>
+
+    </div>
+
+    <p class="preloader-description">
+      Preparing your experience
+    </p>
+
+  </div>
+
+  <!-- Loading Progress -->
+
+  <div class="loading-footer">
+
+    <div class="loading-info">
+
+      <span class="loading-label">
+        INITIALIZING EXPERIENCE
+      </span>
+
+      <span class="loading-percentage">
+        <span id="loading-counter">0</span>%
+      </span>
+
+    </div>
+
+    <div class="loading-track">
+
+      <div class="loading-bar"></div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+  import {
+    gsap,
+    DrawSVGPlugin,
+    ScrollTrigger,
+  } from "../../animations/gsap";
+
+  gsap.registerPlugin(DrawSVGPlugin);
+
+  const preloader =
+    document.querySelector<HTMLElement>("#preloader");
+
+  const counter =
+    document.querySelector("#loading-counter");
+
+  if (preloader && counter) {
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    const progress = {
+      value: 0,
+    };
+
+    let completed = false;
+
+    const finishLoading = () => {
+
+      if (completed) return;
+
+      completed = true;
+
+      gsap.to(progress, {
+        value: 100,
+        duration: reducedMotion ? 0 : 0.5,
+        ease: "power2.out",
+
+        onUpdate: updateProgress,
+
+        onComplete: () => {
+
+          const exitTimeline = gsap.timeline({
+
+            onComplete: () => {
+
+              preloader.hidden = true;
+
+              document.documentElement.classList.remove(
+                "is-loading"
+              );
+
+              ringAnimation?.kill();
+              heartbeatAnimation?.kill();
+
+              ScrollTrigger.refresh();
+
+              window.dispatchEvent(
+                new CustomEvent("preloader:complete")
+              );
+
+            },
+
+          });
+
+          exitTimeline
+            .to(".preloader-content, .loading-footer", {
+              opacity: 0,
+              y: -35,
+              duration: reducedMotion ? 0 : 0.45,
+              ease: "power2.inOut",
+            })
+
+            .to(preloader, {
+              clipPath: "inset(0% 0% 100% 0%)",
+              duration: reducedMotion ? 0 : 0.85,
+              ease: "power4.inOut",
+            });
+
+        },
+
+      });
+
+    };
+
+    function updateProgress() {
+
+      const value = Math.round(progress.value);
+
+      if (counter) {
+        counter.textContent = String(value);
+      }
+
+      gsap.set(".loading-bar", {
+        scaleX: value / 100,
+      });
+
+      gsap.set(".progress-ring", {
+        drawSVG: `0% ${value}%`,
+      });
+
+    }
+
+    document.documentElement.classList.add(
+      "is-loading"
+    );
+
+    gsap.set(".loading-bar", {
+      scaleX: 0,
+      transformOrigin: "left center",
+    });
+
+    gsap.set(".progress-ring", {
+      drawSVG: "0%",
+    });
+
+    // Rotating circular ring
+
+    const ringAnimation = reducedMotion
+      ? null
+      : gsap.to(".inner-ring", {
+          rotation: 360,
+          transformOrigin: "50% 50%",
+          duration: 12,
+          repeat: -1,
+          ease: "none",
+        });
+
+    // Heartbeat drawing animation
+
+    const heartbeatAnimation = reducedMotion
+      ? null
+      : gsap.fromTo(
+          ".heartbeat",
+          {
+            drawSVG: "0%",
+          },
+          {
+            drawSVG: "100%",
+            duration: 1.4,
+            repeat: -1,
+            repeatDelay: 0.4,
+            ease: "power1.inOut",
+          }
+        );
+
+    // Intro animation
+
+    if (!reducedMotion) {
+
+      gsap.from(
+        [
+          ".preloader-brand",
+          ".medical-symbol",
+          ".preloader-heading h2",
+          ".preloader-description",
+        ],
+        {
+          opacity: 0,
+          y: 25,
+          duration: 0.8,
+          stagger: 0.12,
+          ease: "power3.out",
+        }
+      );
+
+    }
+
+    // Wait for initial page resources.
+    // Actual GLB loading will be connected later.
+
+    const pageReady =
+      document.readyState === "complete"
+        ? Promise.resolve()
+        : new Promise<void>((resolve) => {
+
+            window.addEventListener(
+              "load",
+              () => resolve(),
+              { once: true }
+            );
+
+          });
+
+    const fontsReady = document.fonts.ready;
+
+    const timeout = new Promise<void>((resolve) => {
+      window.setTimeout(resolve, 8000);
+    });
+
+    if (reducedMotion) {
+
+      finishLoading();
+
+    } else {
+
+      // Temporary visual progress, not actual GLB progress.
+
+      const progressTween = gsap.to(progress, {
+        value: 90,
+        duration: 2,
+        ease: "power1.out",
+        onUpdate: updateProgress,
+      });
+
+      Promise.race([
+        Promise.all([
+          pageReady,
+          fontsReady,
+          new Promise<void>((resolve) => {
+            window.setTimeout(resolve, 1200);
+          }),
+        ]),
+        timeout,
+      ]).then(() => {
+
+        progressTween.kill();
+
+        finishLoading();
+
+      });
+
+    }
+
+  }
+
+</script>
+
+<style>
+
+  .preloader {
+    position: fixed;
+    inset: 0;
+
+    z-index: 10000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--color-dark);
+    color: var(--color-cream);
+
+    clip-path: inset(0% 0% 0% 0%);
+  }
+
+  .preloader[hidden] {
+    display: none;
+  }
+
+  .preloader-content {
+    width: 100%;
+    padding: 24px;
+    text-align: center;
+  }
+
+  .preloader-brand {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    color: var(--color-accent);
+  }
+
+  .medical-symbol {
+    width: clamp(130px, 18vw, 210px);
+    margin: 35px auto;
+  }
+
+  .medical-symbol svg {
+    width: 100%;
+    overflow: visible;
+  }
+
+  .outer-ring {
+    stroke: var(--color-accent);
+    stroke-width: 0.7;
+    opacity: 0.2;
+  }
+
+  .inner-ring {
+    stroke: var(--color-accent);
+    stroke-width: 1;
+    stroke-dasharray: 2 7;
+    opacity: 0.5;
+  }
+
+  .progress-ring {
+    stroke: var(--color-accent);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+
+    transform: rotate(-90deg);
+    transform-origin: 50% 50%;
+  }
+
+  .heartbeat {
+    stroke: var(--color-cream);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .preloader-heading {
+    overflow: hidden;
+  }
+
+  .preloader-heading h2 {
+    font-size: clamp(32px, 5vw, 70px);
+    font-weight: 400;
+    line-height: 1.2;
+  }
+
+  .preloader-heading em {
+    color: var(--color-accent);
+  }
+
+  .preloader-description {
+    margin-top: 18px;
+
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+
+    opacity: 0.65;
+  }
+
+  .loading-footer {
+    position: absolute;
+
+    bottom: 40px;
+    left: 5%;
+    right: 5%;
+  }
+
+  .loading-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 15px;
+  }
+
+  .loading-label {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--color-accent);
+  }
+
+  .loading-percentage {
+    font-family: var(--font-heading);
+    font-size: 32px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .loading-track {
+    width: 100%;
+    height: 2px;
+    background: rgba(248, 233, 210, 0.15);
+  }
+
+  .loading-bar {
+    width: 100%;
+    height: 100%;
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+
+  :global(html.is-loading),
+  :global(html.is-loading body) {
+    overflow: hidden;
+  }
+
+  @media (max-width: 600px) {
+
+    .preloader-brand {
+      font-size: 9px;
+      letter-spacing: 0.12em;
+    }
+
+    .loading-footer {
+      bottom: 25px;
+    }
+
+    .loading-label {
+      font-size: 9px;
+    }
+
+  }
+
+</style>
+
+<noscript>
+  <style>
+    .preloader {
+      display: none !important;
+    }
+  </style>
+</noscript>

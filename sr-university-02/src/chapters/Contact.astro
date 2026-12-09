@@ -1,0 +1,1481 @@
+---
+const college = {
+  name: "S.R. Medical College & Hospital",
+
+  address:
+    "Vill. Bandha Post Hetampur, Milestone No. 13, Morena Dholpur Road, NH-44, Morena - 476001, Madhya Pradesh, India",
+
+  phone: "+91 94122 80842",
+
+  email: "info@srmedicalcollege.in",
+};
+
+const mapQuery = encodeURIComponent(
+  `${college.name}, ${college.address}`
+);
+
+const mapUrl =
+  `https://maps.google.com/maps?q=${mapQuery}&z=15&output=embed`;
+
+const directionsUrl =
+  `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
+---
+
+<section id="contact" class="contact-section">
+
+  <!-- Ambient Background -->
+
+  <div
+    class="contact-orb"
+    aria-hidden="true"
+  ></div>
+
+  <div
+    class="contact-background"
+    aria-hidden="true"
+  >
+    SR
+  </div>
+
+  <!-- Section Header -->
+
+  <header class="contact-header">
+
+    <span>
+      ━━━━ THE NEXT STEP
+    </span>
+
+    <span>
+      GET IN TOUCH
+    </span>
+
+  </header>
+
+  <!-- Main Heading -->
+
+  <div class="contact-title">
+
+    <span class="eyebrow">
+      LET'S BEGIN A CONVERSATION
+    </span>
+
+    <h2 class="contact-heading">
+
+      Your future starts
+
+      <em>with a conversation.</em>
+
+    </h2>
+
+    <p class="contact-intro">
+
+      Have questions about medical education,
+      admissions or our campus? Connect with us
+      and take the next step in your journey.
+
+    </p>
+
+  </div>
+
+  <!-- Contact Layout -->
+
+  <div class="contact-layout">
+
+    <!-- Contact Information -->
+
+    <div class="contact-information">
+
+      <span class="eyebrow">
+        WE ARE HERE TO HELP
+      </span>
+
+      <h3>
+
+        Visit our
+
+        <em>campus.</em>
+
+      </h3>
+
+      <!-- Address -->
+
+      <article class="contact-item">
+
+        <div class="contact-icon">
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            aria-hidden="true"
+          >
+
+            <path
+              d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"
+            />
+
+            <circle cx="12" cy="10" r="2.5" />
+
+          </svg>
+
+        </div>
+
+        <div>
+
+          <span class="contact-label">
+            CAMPUS ADDRESS
+          </span>
+
+          <p>{college.address}</p>
+
+          <a
+            href={directionsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Get Directions ↗
+          </a>
+
+        </div>
+
+      </article>
+
+      <!-- Phone -->
+
+      <article class="contact-item">
+
+        <div class="contact-icon">
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            aria-hidden="true"
+          >
+
+            <path
+              d="M8 3H5a2 2 0 0 0-2 2c0 9 7 16 16 16a2 2 0 0 0 2-2v-3l-5-2-2 3a13 13 0 0 1-7-7l3-2-2-5Z"
+            />
+
+          </svg>
+
+        </div>
+
+        <div>
+
+          <span class="contact-label">
+            CALL US
+          </span>
+
+          <p>
+
+            <a href="tel:+919412280842">
+
+              {college.phone}
+
+            </a>
+
+          </p>
+
+        </div>
+
+      </article>
+
+      <!-- Email -->
+
+      <article class="contact-item">
+
+        <div class="contact-icon">
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            aria-hidden="true"
+          >
+
+            <rect
+              x="3"
+              y="5"
+              width="18"
+              height="14"
+              rx="2"
+            />
+
+            <path d="m3 7 9 6 9-6" />
+
+          </svg>
+
+        </div>
+
+        <div>
+
+          <span class="contact-label">
+            EMAIL US
+          </span>
+
+          <p>
+
+            <a href={`mailto:${college.email}`}>
+
+              {college.email}
+
+            </a>
+
+          </p>
+
+        </div>
+
+      </article>
+
+      <div class="contact-message">
+
+        <span class="message-dot"></span>
+
+        Every great journey begins
+        with a simple hello.
+
+      </div>
+
+    </div>
+
+    <!-- Glassmorphism Enquiry Form -->
+
+    <form
+      id="enquiry-form"
+      class="contact-form"
+    >
+
+      <div class="form-heading">
+
+        <span class="eyebrow">
+          YOUR NEXT CHAPTER
+        </span>
+
+        <h3>Admission Enquiry</h3>
+
+        <p>
+
+          Share your details to prepare
+          an enquiry for our admission team.
+
+        </p>
+
+      </div>
+
+      <div class="form-grid">
+
+        <!-- Name -->
+
+        <div class="form-field">
+
+          <input
+            type="text"
+            id="full-name"
+            name="fullName"
+            placeholder=" "
+            autocomplete="name"
+            minlength="2"
+            maxlength="100"
+            required
+          />
+
+          <label for="full-name">
+            Full Name *
+          </label>
+
+        </div>
+
+        <!-- Phone -->
+
+        <div class="form-field">
+
+          <input
+            type="tel"
+            id="mobile-number"
+            name="mobile"
+            placeholder=" "
+            autocomplete="tel"
+            pattern="[0-9+() \-]{10,18}"
+            maxlength="18"
+            required
+          />
+
+          <label for="mobile-number">
+            Mobile Number *
+          </label>
+
+        </div>
+
+        <!-- Email -->
+
+        <div class="form-field full-width">
+
+          <input
+            type="email"
+            id="email-address"
+            name="email"
+            placeholder=" "
+            autocomplete="email"
+            maxlength="150"
+            required
+          />
+
+          <label for="email-address">
+            Email Address *
+          </label>
+
+        </div>
+
+        <!-- Subject -->
+
+        <div class="form-field full-width select-field">
+
+          <label for="enquiry-subject">
+            Enquiry Type *
+          </label>
+
+          <select
+            id="enquiry-subject"
+            name="subject"
+            required
+          >
+
+            <option value="">
+              Select an enquiry type
+            </option>
+
+            <option value="MBBS Admission">
+              MBBS Admission
+            </option>
+
+            <option value="Campus Visit">
+              Campus Visit
+            </option>
+
+            <option value="Academic Information">
+              Academic Information
+            </option>
+
+            <option value="General Enquiry">
+              General Enquiry
+            </option>
+
+          </select>
+
+        </div>
+
+        <!-- Message -->
+
+        <div class="form-field full-width">
+
+          <textarea
+            id="enquiry-message"
+            name="message"
+            placeholder=" "
+            rows="5"
+            maxlength="1000"
+            required
+          ></textarea>
+
+          <label for="enquiry-message">
+            Your Message *
+          </label>
+
+        </div>
+
+      </div>
+
+      <!-- Consent -->
+
+      <label class="consent-field">
+
+        <input
+          type="checkbox"
+          name="consent"
+          required
+        />
+
+        <span>
+
+          I agree to share these details
+          with the college for my enquiry.
+
+        </span>
+
+      </label>
+
+      <!-- Submit Button -->
+
+      <button
+        type="submit"
+        class="contact-submit"
+      >
+
+        <span class="submit-inner">
+
+          Prepare Enquiry
+
+          <span aria-hidden="true">
+            ↗
+          </span>
+
+        </span>
+
+      </button>
+
+      <p class="form-note">
+
+        This form opens your email application.
+        Your enquiry is sent only when you send
+        the email yourself.
+
+      </p>
+
+      <p
+        id="form-status"
+        class="form-status"
+        role="status"
+        aria-live="polite"
+        hidden
+      ></p>
+
+    </form>
+
+  </div>
+
+  <!-- Google Map -->
+
+  <div class="map-heading">
+
+    <div>
+
+      <span class="eyebrow">
+        FIND YOUR WAY
+      </span>
+
+      <h3>
+        Where your journey begins.
+      </h3>
+
+    </div>
+
+    <a
+      href={directionsUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="map-link"
+    >
+
+      Open Google Maps ↗
+
+    </a>
+
+  </div>
+
+  <div class="contact-map">
+
+    <iframe
+      src={mapUrl}
+      title="Location of S.R. Medical College and Hospital"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      allowfullscreen
+    ></iframe>
+
+  </div>
+
+</section>
+
+<script>
+
+  import {
+    initializeContact
+  } from "../animations/contactAnimation.js";
+
+  const section =
+    document.querySelector("#contact");
+
+  const form =
+    document.querySelector("#enquiry-form");
+
+  const status =
+    document.querySelector("#form-status");
+
+  let cleanup = null;
+
+  let disposed = false;
+
+  // =========================================
+  // INITIALIZE ANIMATIONS
+  // =========================================
+
+  async function initialize() {
+
+    await document.fonts.ready;
+
+    if (disposed || !section) return;
+
+    cleanup = initializeContact(section);
+
+  }
+
+  initialize();
+
+  // =========================================
+  // ENQUIRY FORM
+  // =========================================
+
+  function handleSubmit(event) {
+
+    event.preventDefault();
+
+    if (!(form instanceof HTMLFormElement)) {
+      return;
+    }
+
+    if (!form.reportValidity()) {
+      return;
+    }
+
+    const formData = new FormData(form);
+
+    const fullName =
+      String(formData.get("fullName") || "").trim();
+
+    const mobile =
+      String(formData.get("mobile") || "").trim();
+
+    const email =
+      String(formData.get("email") || "").trim();
+
+    const subject =
+      String(formData.get("subject") || "").trim();
+
+    const message =
+      String(formData.get("message") || "").trim();
+
+    if (!fullName || !message) {
+
+      if (status) {
+
+        status.hidden = false;
+
+        status.textContent =
+          "Please enter your name and message.";
+
+      }
+
+      return;
+
+    }
+
+    const emailBody = [
+      `Name: ${fullName}`,
+      `Mobile: ${mobile}`,
+      `Email: ${email}`,
+      `Enquiry Type: ${subject}`,
+      "",
+      `Message: ${message}`,
+    ].join("\n");
+
+    const mailtoUrl =
+      "mailto:info@srmedicalcollege.in" +
+      "?subject=" +
+      encodeURIComponent(subject) +
+      "&body=" +
+      encodeURIComponent(emailBody);
+
+    if (status) {
+
+      status.hidden = false;
+
+      status.textContent =
+        "Your enquiry is prepared. Please send it from your email application.";
+
+    }
+
+    window.location.href = mailtoUrl;
+
+  }
+
+  form?.addEventListener(
+    "submit",
+    handleSubmit
+  );
+
+  // =========================================
+  // CLEANUP
+  // =========================================
+
+  function destroy() {
+
+    disposed = true;
+
+    cleanup?.();
+
+    form?.removeEventListener(
+      "submit",
+      handleSubmit
+    );
+
+  }
+
+  document.addEventListener(
+    "astro:before-swap",
+    destroy,
+    { once: true }
+  );
+
+  if (import.meta.hot) {
+
+    import.meta.hot.dispose(() => {
+
+      document.removeEventListener(
+        "astro:before-swap",
+        destroy
+      );
+
+      destroy();
+
+    });
+
+  }
+
+</script>
+
+<style>
+
+  /* ========================================
+     MAIN SECTION
+  ======================================== */
+
+  .contact-section {
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    padding: 120px 7vw 100px;
+
+    background: #f8e9d2;
+
+    color: #651e32;
+
+    scroll-margin-top: 90px;
+
+  }
+
+  .contact-orb {
+
+    position: absolute;
+    top: 10%;
+    right: -20%;
+
+    width: 80vw;
+    height: 80vw;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+      circle,
+      rgba(196, 154, 128, 0.4),
+      transparent 65%
+    );
+
+    pointer-events: none;
+    z-index: -1;
+
+  }
+
+  .contact-background {
+
+    position: absolute;
+    top: 0;
+    right: -4vw;
+
+    font-family: var(--font-heading);
+    font-size: 40vw;
+    line-height: 1;
+
+    color: rgba(101, 30, 50, 0.035);
+
+    pointer-events: none;
+    z-index: -1;
+
+  }
+
+  /* ========================================
+     HEADER
+  ======================================== */
+
+  .contact-header {
+
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+
+    font-size: 11px;
+    letter-spacing: 0.18em;
+
+  }
+
+  .eyebrow {
+
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    color: #956e59;
+
+  }
+
+  .contact-title {
+
+    text-align: center;
+
+    max-width: 1100px;
+
+    margin: 100px auto 90px;
+
+    perspective: 1000px;
+
+  }
+
+  .contact-heading {
+
+    font-family: var(--font-heading);
+
+    font-size: clamp(48px, 7vw, 110px);
+
+    font-weight: 400;
+
+    line-height: 1.05;
+
+    letter-spacing: -0.045em;
+
+    margin: 25px 0;
+
+  }
+
+  .contact-heading em {
+
+    display: block;
+    color: #956e59;
+    font-weight: 400;
+
+  }
+
+  .contact-intro {
+
+    max-width: 650px;
+    margin: auto;
+
+    font-size: 17px;
+    line-height: 1.8;
+
+    color: rgba(101, 30, 50, 0.75);
+
+  }
+
+  /* ========================================
+     CONTACT GRID
+  ======================================== */
+
+  .contact-layout {
+
+    display: grid;
+
+    grid-template-columns:
+      minmax(0, 0.85fr)
+      minmax(0, 1.15fr);
+
+    align-items: start;
+
+    gap: 6vw;
+
+    max-width: 1400px;
+
+    margin: auto;
+
+  }
+
+  .contact-information h3 {
+
+    font-family: var(--font-heading);
+
+    font-size: clamp(42px, 5vw, 75px);
+
+    font-weight: 400;
+
+    line-height: 1.1;
+
+    margin: 20px 0 45px;
+
+  }
+
+  .contact-information h3 em {
+
+    display: block;
+
+    color: #956e59;
+
+    font-weight: 400;
+
+  }
+
+  /* ========================================
+     CONTACT ITEMS
+  ======================================== */
+
+  .contact-item {
+
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+
+    padding: 25px 0;
+
+    border-bottom:
+      1px solid rgba(101, 30, 50, 0.15);
+
+  }
+
+  .contact-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 50px;
+    height: 50px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.3);
+
+    border:
+      1px solid rgba(101, 30, 50, 0.15);
+
+  }
+
+  .contact-icon svg {
+
+    width: 23px;
+    height: 23px;
+
+  }
+
+  .contact-label {
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+    letter-spacing: 0.15em;
+
+    color: #956e59;
+
+  }
+
+  .contact-item p {
+
+    margin: 10px 0;
+
+    font-size: 16px;
+
+    line-height: 1.75;
+
+    overflow-wrap: anywhere;
+
+  }
+
+  .contact-item a {
+
+    color: inherit;
+
+    text-decoration: none;
+
+  }
+
+  .contact-item a:hover {
+
+    text-decoration: underline;
+
+  }
+
+  .contact-item div > a {
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+  }
+
+  .contact-message {
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 35px;
+
+    font-size: 13px;
+
+    color: #956e59;
+
+  }
+
+  .message-dot {
+
+    width: 8px;
+    height: 8px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #956e59;
+
+  }
+
+  /* ========================================
+     GLASSMORPHISM FORM
+  ======================================== */
+
+  .contact-form {
+
+    position: relative;
+
+    padding: 40px;
+
+    border-radius: 30px;
+
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.5),
+      rgba(255, 255, 255, 0.18)
+    );
+
+    backdrop-filter: blur(16px);
+
+    -webkit-backdrop-filter: blur(16px);
+
+    border:
+      1px solid rgba(255, 255, 255, 0.75);
+
+    box-shadow:
+      0 25px 65px rgba(101, 30, 50, 0.08);
+
+  }
+
+  .form-heading {
+
+    margin-bottom: 35px;
+
+  }
+
+  .form-heading h3 {
+
+    font-family: var(--font-heading);
+
+    font-size: clamp(30px, 3.5vw, 50px);
+
+    font-weight: 400;
+
+    margin: 12px 0;
+
+  }
+
+  .form-heading p {
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+    color: rgba(101, 30, 50, 0.7);
+
+  }
+
+  /* ========================================
+     FORM FIELDS
+  ======================================== */
+
+  .form-grid {
+
+    display: grid;
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+
+  }
+
+  .form-field {
+
+    position: relative;
+
+    min-width: 0;
+
+  }
+
+  .full-width {
+
+    grid-column: 1 / -1;
+
+  }
+
+  .form-field input,
+  .form-field textarea,
+  .form-field select {
+
+    display: block;
+
+    width: 100%;
+
+    min-height: 60px;
+
+    padding: 22px 16px 10px;
+
+    font: inherit;
+
+    font-size: 15px;
+
+    color: #651e32;
+
+    background: rgba(255, 255, 255, 0.3);
+
+    border:
+      1px solid rgba(101, 30, 50, 0.2);
+
+    border-radius: 12px;
+
+    outline: none;
+
+    transition:
+      border-color 0.3s ease,
+      background 0.3s ease,
+      box-shadow 0.3s ease;
+
+  }
+
+  .form-field textarea {
+
+    min-height: 140px;
+
+    resize: vertical;
+
+    padding-top: 25px;
+
+  }
+
+  .form-field input:focus,
+  .form-field textarea:focus,
+  .form-field select:focus {
+
+    border-color: #651e32;
+
+    background: rgba(255, 255, 255, 0.65);
+
+    box-shadow:
+      0 0 0 3px rgba(101, 30, 50, 0.08);
+
+  }
+
+  /* ========================================
+     FLOATING LABELS
+  ======================================== */
+
+  .form-field label {
+
+    position: absolute;
+
+    top: 20px;
+    left: 16px;
+
+    font-size: 14px;
+
+    color: rgba(101, 30, 50, 0.7);
+
+    pointer-events: none;
+
+    transition:
+      top 0.25s ease,
+      font-size 0.25s ease,
+      color 0.25s ease;
+
+  }
+
+  .form-field input:focus + label,
+  .form-field input:not(:placeholder-shown) + label,
+  .form-field textarea:focus + label,
+  .form-field textarea:not(:placeholder-shown) + label {
+
+    top: 7px;
+
+    font-size: 10px;
+
+    color: #651e32;
+
+  }
+
+  .select-field label {
+
+    top: 7px;
+
+    font-size: 10px;
+
+  }
+
+  .select-field select {
+
+    cursor: pointer;
+
+  }
+
+  .select-field option {
+
+    background: #f8e9d2;
+
+    color: #651e32;
+
+  }
+
+  /* ========================================
+     CONSENT
+  ======================================== */
+
+  .consent-field {
+
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    margin: 25px 0;
+
+    font-size: 12px;
+
+    line-height: 1.6;
+
+    cursor: pointer;
+
+  }
+
+  .consent-field input {
+
+    accent-color: #651e32;
+
+    width: 16px;
+    height: 16px;
+
+    flex-shrink: 0;
+
+    margin-top: 2px;
+
+  }
+
+  /* ========================================
+     SUBMIT BUTTON
+  ======================================== */
+
+  .contact-submit {
+
+    width: 100%;
+
+    padding: 0;
+
+    border: none;
+
+    border-radius: 50px;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    font: inherit;
+
+  }
+
+  .submit-inner {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+
+    padding: 19px 25px;
+
+    border-radius: 50px;
+
+    background: #651e32;
+
+    color: #f8e9d2;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    transition: background 0.3s ease;
+
+  }
+
+  .submit-inner > span {
+
+    font-size: 20px;
+
+  }
+
+  .contact-submit:hover .submit-inner {
+
+    background: #291019;
+
+  }
+
+  .contact-submit:focus-visible {
+
+    outline: 2px solid #651e32;
+
+    outline-offset: 5px;
+
+  }
+
+  .form-note {
+
+    margin-top: 15px;
+
+    font-size: 11px;
+
+    line-height: 1.6;
+
+    color: rgba(101, 30, 50, 0.7);
+
+  }
+
+  .form-status {
+
+    margin-top: 15px;
+
+    padding: 15px;
+
+    border-radius: 10px;
+
+    background: rgba(101, 30, 50, 0.08);
+
+    font-size: 13px;
+
+    line-height: 1.6;
+
+  }
+
+  /* ========================================
+     GOOGLE MAP
+  ======================================== */
+
+  .map-heading {
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+
+    gap: 25px;
+
+    margin: 110px 0 30px;
+
+  }
+
+  .map-heading h3 {
+
+    font-family: var(--font-heading);
+
+    font-size: clamp(30px, 4vw, 60px);
+
+    font-weight: 400;
+
+    margin-top: 15px;
+
+  }
+
+  .map-link {
+
+    font-size: 13px;
+
+    color: #651e32;
+
+    text-decoration: none;
+
+    white-space: nowrap;
+
+  }
+
+  .map-link:hover {
+
+    text-decoration: underline;
+
+  }
+
+  .contact-map {
+
+    width: 100%;
+
+    height: 450px;
+
+    border-radius: 25px;
+
+    overflow: hidden;
+
+    background: #dfcdb8;
+
+    border:
+      1px solid rgba(101, 30, 50, 0.12);
+
+  }
+
+  .contact-map iframe {
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    border: 0;
+
+  }
+
+  /* ========================================
+     TABLET
+  ======================================== */
+
+  @media (max-width: 900px) {
+
+    .contact-section {
+
+      padding: 100px 6vw 70px;
+
+    }
+
+    .contact-title {
+
+      margin: 65px auto 55px;
+
+    }
+
+    .contact-layout {
+
+      grid-template-columns: 1fr;
+
+      gap: 50px;
+
+    }
+
+    .contact-form {
+
+      padding: 30px;
+
+    }
+
+    .map-heading {
+
+      margin-top: 80px;
+
+    }
+
+  }
+
+  /* ========================================
+     MOBILE
+  ======================================== */
+
+  @media (max-width: 650px) {
+
+    .contact-header {
+
+      font-size: 9px;
+
+    }
+
+    .contact-heading {
+
+      font-size: clamp(42px, 10vw, 70px);
+
+    }
+
+    .contact-intro {
+
+      font-size: 15px;
+
+    }
+
+    .contact-form {
+
+      padding: 22px;
+
+      border-radius: 20px;
+
+      backdrop-filter: blur(8px);
+
+    }
+
+    .form-grid {
+
+      grid-template-columns: 1fr;
+
+      gap: 15px;
+
+    }
+
+    .contact-item {
+
+      gap: 15px;
+
+    }
+
+    .contact-item p {
+
+      font-size: 14px;
+
+    }
+
+    .contact-icon {
+
+      width: 42px;
+      height: 42px;
+
+    }
+
+    .map-heading {
+
+      align-items: flex-start;
+
+      flex-direction: column;
+
+    }
+
+    .contact-map {
+
+      height: 330px;
+
+    }
+
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .form-field input,
+    .form-field textarea,
+    .form-field select,
+    .form-field label,
+    .submit-inner {
+
+      transition: none;
+
+    }
+
+  }
+
+</style>
